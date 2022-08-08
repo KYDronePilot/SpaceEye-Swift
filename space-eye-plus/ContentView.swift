@@ -72,7 +72,8 @@ struct SatelliteViewTile: View {
                         .shadow(radius: 10)
                         .animation(.easeOut, value: selected)
                 } placeholder: {
-                    Text("No image")
+                    Text("Loading").frame(width: 200, height: 120)
+                        .background(Color.black).cornerRadius(10)
                 }.frame(width: 200, height: 120)
 //                Image("continental_us_thumb")
             }.buttonStyle(.plain)
