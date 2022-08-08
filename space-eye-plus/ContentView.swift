@@ -112,10 +112,36 @@ struct SatelliteConfig: Codable {
     var satellites: [Satellite]
 }
 
+struct SettingsView: View {
+    @State private var startOnLogin: Bool = false
+    var dismiss: () -> Void
+
+    var body: some View {
+        VStack {
+            Form {
+                Toggle("Start on login", isOn: $startOnLogin)
+    //            Slider(value: $fontSize, in: 9...96) {
+    //                Text("Font Size (\(fontSize, specifier: "%.0f") pts)")
+    //            }
+            }
+            .padding(20)
+            .frame(width: 350, height: 200)
+            Divider()
+            HStack {
+                Spacer()
+                Button("Done") {
+                    dismiss()
+                }.padding()
+            }
+        }
+    }
+}
+
 struct ContentView: View {
 //    @State private var showSheet = false
     @State private var satellitesConfig: [Satellite] = []
     @State private var selectedView: Optional<Int> = nil
+    @State private var settingsOpened: Bool = false
 
     func loadSatelliteConfig() async {
         let url = URL(string: "https://spaceeye-satellite-configs.s3.us-east-2.amazonaws.com/1.2.0/config.json")!
@@ -136,7 +162,19 @@ struct ContentView: View {
         VStack {
             HStack {
                 Spacer()
-                Image(systemName: "gearshape").font(Font.system(size: 20)).padding()
+                Button(action: {
+                    settingsOpened = true
+                }) {
+                    Image(systemName: "gearshape").font(Font.system(size: 20)).padding()
+                }.buttonStyle(.plain).onHover { isHovered in
+                    DispatchQueue.main.async {
+                        if (isHovered) {
+                            NSCursor.pointingHand.push()
+                        } else {
+                            NSCursor.pop()
+                        }
+                    }
+                }
             }
             ScrollView(.vertical) {
                 LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 20) {
@@ -151,6 +189,8 @@ struct ContentView: View {
                     await loadSatelliteConfig()
                 }
             }
+        }.sheet(isPresented: $settingsOpened) {
+            SettingsView { settingsOpened = false }
         }
     }
 }
