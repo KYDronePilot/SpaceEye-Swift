@@ -15,7 +15,7 @@ struct SatelliteViewTile: View {
     var selected: Bool
     var viewDetail: SatelliteView
     var satelliteDetail: Satellite
-    @Binding var showDetailSheet: Bool
+    @State private var showDetailSheet: Bool = false
 
     static let status_bubble_s: CGFloat = 8
 
@@ -31,7 +31,15 @@ struct SatelliteViewTile: View {
                     image
                         .renderingMode(.original)
                         .resizable().scaledToFit()
-                        .overlay(Circle().fill(.green).frame(width: Self.status_bubble_s, height: Self.status_bubble_s).padding(10).shadow(radius: 5), alignment: .topLeading)
+                        .overlay(
+                            Button(action: {
+                                showDetailSheet = true
+                                print("Clicked green circle")
+                            }) {
+                                Circle().fill(.green).frame(width: Self.status_bubble_s, height: Self.status_bubble_s).padding(10).shadow(radius: 5)
+                            }.buttonStyle(.plain)
+                            , alignment: .topLeading
+                        )
                         .overlay(Image(systemName: "arrow.clockwise").font(Font.system(size: 18)).padding(5).shadow(radius: 5), alignment: .topTrailing)
                         .cornerRadius(10)
                         .overlay(
@@ -43,17 +51,16 @@ struct SatelliteViewTile: View {
                     Text("No image")
                 }.frame(height: 200)
 //                Image("continental_us_thumb")
-                    
             }.buttonStyle(.plain)
             Text(title)
                 .padding()
         }.padding().sheet(isPresented: $showDetailSheet, content: {
             VStack {
-                SatelliteViewDetailDialog(name: "", status: "")
+                SatelliteViewDetailDialog(satelliteName: satelliteDetail.name, viewName: viewDetail.name, status: "")
                 Button("Dismiss") {
                     showDetailSheet = false
                 }
-            }.frame(width: 400, height: 200)
+            }.frame(width: 400, height: 300)
         })
     }
 }
@@ -92,7 +99,7 @@ struct SatelliteConfig: Codable {
 }
 
 struct ContentView: View {
-    @State private var showSheet = false
+//    @State private var showSheet = false
     @State private var satellitesConfig: [Satellite] = []
 
     func loadSatelliteConfig() async {
@@ -117,14 +124,14 @@ struct ContentView: View {
                 Image(systemName: "gearshape").font(Font.system(size: 20)).padding()
             }
             Button("Testing") {
-                showSheet = true
+//                showSheet = true
 //                setWallpaper(url: "https://imagery.spaceeye.app/goes-16/continental-us/5k.jpg")
             }
             ScrollView(.vertical) {
                 LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 20) {
                     ForEach(satellitesConfig, id: \.id) { satellite in
                         ForEach(satellite.views, id: \.id) { view in
-                            SatelliteViewTile(title: "\(satellite.name) - \(view.name)", selected: true, viewDetail: view, satelliteDetail: satellite, showDetailSheet: $showSheet)
+                            SatelliteViewTile(title: "\(satellite.name) - \(view.name)", selected: true, viewDetail: view, satelliteDetail: satellite)
                         }
                     }
 //                    SatelliteViewTile(title: "GOES-East - Continental US", selected: true, showDetailSheet: $showSheet)

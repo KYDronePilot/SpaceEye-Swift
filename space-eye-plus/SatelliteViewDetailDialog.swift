@@ -8,12 +8,15 @@
 import SwiftUI
 
 struct SatelliteViewDetailDialog: View {
-    var name: String
+    var satelliteName: String
+    var viewName: String
     var status: String
 
     var body: some View {
         VStack {
-            Text("GOES-East - Continental US").font(.largeTitle)
+            Text(satelliteName).font(.largeTitle)
+            Text(viewName).font(.headline)
+            Divider()
             HStack {
                 VStack(alignment: .trailing) {
                     Text("Status:")
@@ -37,6 +40,6 @@ struct SatelliteViewDetailDialog: View {
 
 struct SatelliteViewDetailDialog_Previews: PreviewProvider {
     static var previews: some View {
-        SatelliteViewDetailDialog(name: "", status: "")
+        SatelliteViewDetailDialog(satelliteName: "", viewName: "", status: "")
     }
 }
