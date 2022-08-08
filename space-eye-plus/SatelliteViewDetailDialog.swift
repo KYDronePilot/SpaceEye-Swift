@@ -28,7 +28,7 @@ struct SatelliteViewDetailDialog: View {
                     Text("Nominal")
                     Text("9 minutes ago")
                     Text("26 minutes ago")
-                    Text("20 minutes")
+                    Text("10 minutes")
                 }
             }
         }.padding().padding()
