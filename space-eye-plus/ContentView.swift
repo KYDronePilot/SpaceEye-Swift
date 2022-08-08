@@ -112,7 +112,7 @@ struct ContentView: View {
             }
             Button("Testing") {
                 showSheet = true
-                setWallpaper()
+                setWallpaper(url: "https://imagery.spaceeye.app/goes-16/continental-us/5k.jpg")
             }
             ScrollView(.vertical) {
                 LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 20) {
