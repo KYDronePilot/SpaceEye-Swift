@@ -138,10 +138,6 @@ struct ContentView: View {
                 Spacer()
                 Image(systemName: "gearshape").font(Font.system(size: 20)).padding()
             }
-            Button("Testing") {
-//                showSheet = true
-//                setWallpaper(url: "https://imagery.spaceeye.app/goes-16/continental-us/5k.jpg")
-            }
             ScrollView(.vertical) {
                 LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 20) {
                     ForEach(satellitesConfig, id: \.id) { satellite in
@@ -151,33 +147,10 @@ struct ContentView: View {
                             })
                         }
                     }
-//                    SatelliteViewTile(title: "GOES-East - Continental US", selected: true, showDetailSheet: $showSheet)
-//                    SatelliteViewTile(title: "GOES-East - Continental US", selected: true, showDetailSheet: $showSheet)
-//                    SatelliteViewTile(title: "GOES-East - Continental US", selected: true, showDetailSheet: $showSheet)
                 }.task {
                     await loadSatelliteConfig()
                 }
             }
-//            ScrollView(.vertical) {
-//                VStack {
-//                    HStack {
-//                        SatelliteViewTile(title: "GOES-East - Continental US", selected: true, showDetailSheet: $showSheet)
-////                        SatelliteViewTile(title: "GOES-East - Continental US", selected: false)
-//                    }
-////                    HStack {
-////                        SatelliteViewTile(title: "GOES-East - Continental US", selected: false)
-////                        SatelliteViewTile(title: "GOES-East - Continental US", selected: false)
-////                    }
-////                    HStack {
-////                        SatelliteViewTile(title: "GOES-East - Continental US", selected: false)
-////                        SatelliteViewTile(title: "GOES-East - Continental US", selected: false)
-////                    }
-////                    HStack {
-////                        SatelliteViewTile(title: "GOES-East - Continental US", selected: false)
-////                        SatelliteViewTile(title: "GOES-East - Continental US", selected: false)
-////                    }
-//                }.padding().padding()
-//            }
         }
     }
 }
