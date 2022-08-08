@@ -42,6 +42,8 @@ struct SatelliteViewTile: View {
                     image
                         .renderingMode(.original)
                         .resizable().scaledToFit()
+                        .frame(width: 200, height: 120)
+                        .background(Color.black)
                         .overlay(
                             Button(action: {
                                 showDetailSheet = true
@@ -71,7 +73,7 @@ struct SatelliteViewTile: View {
                         .animation(.easeOut, value: selected)
                 } placeholder: {
                     Text("No image")
-                }.frame(height: 200)
+                }.frame(width: 200, height: 120)
 //                Image("continental_us_thumb")
             }.buttonStyle(.plain)
             Text(title)
