@@ -25,6 +25,7 @@ struct SatelliteViewTile: View {
         VStack {
             Button(action: {
                 print("Pressed")
+                setWallpaper(url: viewDetail.imageSources[2].url, viewId: viewDetail.id)
             }) {
                 Image("continental_us_thumb")
                     .renderingMode(.original)
@@ -112,7 +113,7 @@ struct ContentView: View {
             }
             Button("Testing") {
                 showSheet = true
-                setWallpaper(url: "https://imagery.spaceeye.app/goes-16/continental-us/5k.jpg")
+//                setWallpaper(url: "https://imagery.spaceeye.app/goes-16/continental-us/5k.jpg")
             }
             ScrollView(.vertical) {
                 LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 20) {

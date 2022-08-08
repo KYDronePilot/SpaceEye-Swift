@@ -9,7 +9,7 @@ import AppKit
 import Foundation
 
 
-func setWallpaper(url: String) {
+func setWallpaper(url: String, viewId: Int) {
     let imageUrl = URL(string: url)!
 
     let downloadTask = URLSession.shared.downloadTask(with: imageUrl) {
@@ -27,7 +27,7 @@ func setWallpaper(url: String) {
                                         appropriateFor: nil,
                                         create: false)
             print(documentsURL)
-            let savedURL = documentsURL.appendingPathComponent(imageUrl.lastPathComponent)
+            let savedURL = documentsURL.appendingPathComponent("\(viewId).jpg")
             try? FileManager.default.removeItem(at: savedURL)
             try FileManager.default.moveItem(at: fileURL, to: savedURL)
             print(savedURL)
