@@ -49,6 +49,7 @@
 		4C33752A28A095D2006A3701 /* space_eye_plusUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = space_eye_plusUITestsLaunchTests.swift; sourceTree = "<group>"; };
 		4C33753728A0B3ED006A3701 /* SatelliteViewDetailDialog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SatelliteViewDetailDialog.swift; sourceTree = "<group>"; };
 		4C33753928A147BC006A3701 /* WallpaperManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WallpaperManager.swift; sourceTree = "<group>"; };
+		4C33753B28A164BF006A3701 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -99,6 +100,7 @@
 		4C33750B28A095D1006A3701 /* space-eye-plus */ = {
 			isa = PBXGroup;
 			children = (
+				4C33753B28A164BF006A3701 /* Info.plist */,
 				4C33750C28A095D1006A3701 /* space_eye_plusApp.swift */,
 				4C33750E28A095D1006A3701 /* ContentView.swift */,
 				4C33751028A095D2006A3701 /* Assets.xcassets */,
@@ -432,6 +434,7 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "space-eye-plus/Info.plist";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -459,6 +462,7 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "space-eye-plus/Info.plist";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

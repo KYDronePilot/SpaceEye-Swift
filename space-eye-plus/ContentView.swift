@@ -41,8 +41,57 @@ struct SatelliteViewTile: View {
     }
 }
 
+enum ImageScaling: String, Codable {
+    case Fit = "fit"
+    case Fill = "fill"
+}
+
+struct ImageSource: Codable {
+    var id: Int
+    var url: String
+    var estimatedSize: String
+    var updateInterval: Int
+    var dimensions: [Int]
+//    var #[serde(default)]
+    var isThumbnail: Bool?
+    var defaultScaling: ImageScaling
+}
+
+struct SatelliteView: Codable {
+    var id: Int
+    var name: String
+    var imageSources: [ImageSource]
+}
+
+struct Satellite: Codable {
+    var id: Int
+    var name: String
+    var views: [SatelliteView]
+}
+
+struct SatelliteConfig: Codable {
+    var dnsHttpProbeOverride: [String]
+    var satellites: [Satellite]
+}
+
 struct ContentView: View {
     @State private var showSheet = false
+    @State private var satellitesConfig: [Satellite] = []
+
+    func loadSatelliteConfig() async {
+        let url = URL(string: "https://spaceeye-satellite-configs.s3.us-east-2.amazonaws.com/1.2.0/config.json")!
+        do {
+            let (data, _) = try await URLSession.shared.data(from: url)
+            let decodedResponse = try JSONDecoder().decode(SatelliteConfig.self, from: data)
+            satellitesConfig = decodedResponse.satellites
+//            satelliteViews = decodedResponse.satellites.flatMap { satelliteView in
+//                satelliteView.views
+//            }
+//            print(views)
+        } catch {
+            print("Error info: \(error)")
+        }
+    }
 
     var body: some View {
         VStack {
@@ -56,9 +105,16 @@ struct ContentView: View {
             }
             ScrollView(.vertical) {
                 LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 20) {
-                    SatelliteViewTile(title: "GOES-East - Continental US", selected: true, showDetailSheet: $showSheet)
-                    SatelliteViewTile(title: "GOES-East - Continental US", selected: true, showDetailSheet: $showSheet)
-                    SatelliteViewTile(title: "GOES-East - Continental US", selected: true, showDetailSheet: $showSheet)
+                    ForEach(satellitesConfig, id: \.id) { satellite in
+                        ForEach(satellite.views, id: \.id) { view in
+                            SatelliteViewTile(title: "\(satellite.name) - \(view.name)", selected: true, showDetailSheet: $showSheet)
+                        }
+                    }
+//                    SatelliteViewTile(title: "GOES-East - Continental US", selected: true, showDetailSheet: $showSheet)
+//                    SatelliteViewTile(title: "GOES-East - Continental US", selected: true, showDetailSheet: $showSheet)
+//                    SatelliteViewTile(title: "GOES-East - Continental US", selected: true, showDetailSheet: $showSheet)
+                }.task {
+                    await loadSatelliteConfig()
                 }
             }
 //            ScrollView(.vertical) {
