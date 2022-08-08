@@ -11,7 +11,7 @@ import SwiftUI
 struct space_eye_plusApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ContentView().frame(width: 550, height: 600)
         }
     }
 }
