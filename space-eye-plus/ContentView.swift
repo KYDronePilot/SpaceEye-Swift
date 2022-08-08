@@ -55,25 +55,32 @@ struct ContentView: View {
                 setWallpaper()
             }
             ScrollView(.vertical) {
-                VStack {
-                    HStack {
-                        SatelliteViewTile(title: "GOES-East - Continental US", selected: true, showDetailSheet: $showSheet)
-//                        SatelliteViewTile(title: "GOES-East - Continental US", selected: false)
-                    }
-//                    HStack {
-//                        SatelliteViewTile(title: "GOES-East - Continental US", selected: false)
-//                        SatelliteViewTile(title: "GOES-East - Continental US", selected: false)
-//                    }
-//                    HStack {
-//                        SatelliteViewTile(title: "GOES-East - Continental US", selected: false)
-//                        SatelliteViewTile(title: "GOES-East - Continental US", selected: false)
-//                    }
-//                    HStack {
-//                        SatelliteViewTile(title: "GOES-East - Continental US", selected: false)
-//                        SatelliteViewTile(title: "GOES-East - Continental US", selected: false)
-//                    }
-                }.padding().padding()
+                LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 20) {
+                    SatelliteViewTile(title: "GOES-East - Continental US", selected: true, showDetailSheet: $showSheet)
+                    SatelliteViewTile(title: "GOES-East - Continental US", selected: true, showDetailSheet: $showSheet)
+                    SatelliteViewTile(title: "GOES-East - Continental US", selected: true, showDetailSheet: $showSheet)
+                }
             }
+//            ScrollView(.vertical) {
+//                VStack {
+//                    HStack {
+//                        SatelliteViewTile(title: "GOES-East - Continental US", selected: true, showDetailSheet: $showSheet)
+////                        SatelliteViewTile(title: "GOES-East - Continental US", selected: false)
+//                    }
+////                    HStack {
+////                        SatelliteViewTile(title: "GOES-East - Continental US", selected: false)
+////                        SatelliteViewTile(title: "GOES-East - Continental US", selected: false)
+////                    }
+////                    HStack {
+////                        SatelliteViewTile(title: "GOES-East - Continental US", selected: false)
+////                        SatelliteViewTile(title: "GOES-East - Continental US", selected: false)
+////                    }
+////                    HStack {
+////                        SatelliteViewTile(title: "GOES-East - Continental US", selected: false)
+////                        SatelliteViewTile(title: "GOES-East - Continental US", selected: false)
+////                    }
+//                }.padding().padding()
+//            }
         }
     }
 }
