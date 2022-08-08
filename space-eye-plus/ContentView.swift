@@ -31,7 +31,12 @@ struct SatelliteViewTile: View {
             Text(title)
                 .padding()
         }.padding().sheet(isPresented: $showDetailSheet, content: {
-            SatelliteViewDetailDialog(name: "", status: "").frame(width: 400, height: 200)
+            VStack {
+                SatelliteViewDetailDialog(name: "", status: "")
+                Button("Dismiss") {
+                    showDetailSheet = false
+                }
+            }.frame(width: 400, height: 200)
         })
     }
 }
