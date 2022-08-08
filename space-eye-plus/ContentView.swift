@@ -60,6 +60,7 @@ struct SatelliteViewTile: View {
                             }
                         }
                         .shadow(radius: 10)
+                        .animation(.easeOut, value: selected)
                 } placeholder: {
                     Text("No image")
                 }.frame(height: 200)
