@@ -27,18 +27,23 @@ struct SatelliteViewTile: View {
                 print("Pressed")
                 setWallpaper(url: viewDetail.imageSources[2].url, viewId: viewDetail.id, scaling: viewDetail.imageSources[2].defaultScaling)
             }) {
-                Image("continental_us_thumb")
-                    .renderingMode(.original)
-                    .resizable().scaledToFit()
-                    .frame(width: 200)
-                    .overlay(Circle().fill(.green).frame(width: Self.status_bubble_s, height: Self.status_bubble_s).padding(10).shadow(radius: 5), alignment: .topLeading)
-                    .overlay(Image(systemName: "arrow.clockwise").font(Font.system(size: 18)).padding(5).shadow(radius: 5), alignment: .topTrailing)
-                    .cornerRadius(10)
-                    .overlay(
-                        selected ? RoundedRectangle(cornerRadius: 10)
-                            .stroke(.blue, lineWidth: 4) : nil
-                    )
-                    .shadow(radius: 10)
+                AsyncImage(url: URL(string: viewDetail.imageSources[0].url)) { image in
+                    image
+                        .renderingMode(.original)
+                        .resizable().scaledToFit()
+                        .overlay(Circle().fill(.green).frame(width: Self.status_bubble_s, height: Self.status_bubble_s).padding(10).shadow(radius: 5), alignment: .topLeading)
+                        .overlay(Image(systemName: "arrow.clockwise").font(Font.system(size: 18)).padding(5).shadow(radius: 5), alignment: .topTrailing)
+                        .cornerRadius(10)
+                        .overlay(
+                            selected ? RoundedRectangle(cornerRadius: 10)
+                                .stroke(.blue, lineWidth: 4) : nil
+                        )
+                        .shadow(radius: 10)
+                } placeholder: {
+                    Text("No image")
+                }.frame(height: 200)
+//                Image("continental_us_thumb")
+                    
             }.buttonStyle(.plain)
             Text(title)
                 .padding()
