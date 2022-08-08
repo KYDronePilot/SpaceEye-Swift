@@ -116,7 +116,7 @@ struct SatelliteConfig: Codable {
 }
 
 struct SettingsView: View {
-    @State private var startOnLogin: Bool = false
+    @AppStorage("startOnLogin") private var startOnLogin: Bool = false
     var dismiss: () -> Void
 
     var body: some View {
@@ -133,6 +133,8 @@ struct SettingsView: View {
             HStack {
                 Spacer()
                 Button("Done") {
+//                    let defaults = UserDefaults.standard
+//                    print(defaults.bool(forKey: "startOnLogin"))
                     dismiss()
                 }.padding()
             }
