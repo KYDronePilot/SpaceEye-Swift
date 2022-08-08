@@ -26,6 +26,9 @@ struct SatelliteViewTile: View {
 //        let thumbnailDim = (thumnail.dimensions[0], thumnail.dimensions[1])
         VStack {
             Button(action: {
+                if selected {
+                    return
+                }
                 print("Pressed")
                 selectView(viewDetail.id)
                 setWallpaper(url: viewDetail.imageSources[2].url, viewId: viewDetail.id, scaling: viewDetail.imageSources[2].defaultScaling)
