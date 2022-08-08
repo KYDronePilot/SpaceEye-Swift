@@ -16,6 +16,7 @@ struct SatelliteViewTile: View {
     var viewDetail: SatelliteView
     var satelliteDetail: Satellite
     @State private var showDetailSheet: Bool = false
+    @State private var hover: Bool = false
 
     static let status_bubble_s: CGFloat = 8
 
@@ -46,6 +47,16 @@ struct SatelliteViewTile: View {
                             selected ? RoundedRectangle(cornerRadius: 10)
                                 .stroke(.blue, lineWidth: 4) : nil
                         )
+                        .onHover { isHovered in
+                            self.hover = isHovered
+                            DispatchQueue.main.async {
+                                if (self.hover) {
+                                    NSCursor.pointingHand.push()
+                                } else {
+                                    NSCursor.pop()
+                                }
+                            }
+                        }
                         .shadow(radius: 10)
                 } placeholder: {
                     Text("No image")
