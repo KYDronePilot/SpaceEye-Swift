@@ -15,6 +15,7 @@ struct SatelliteViewTile: View {
     var selected: Bool
     var viewDetail: SatelliteView
     var satelliteDetail: Satellite
+    var selectView: (Int) -> Void
     @State private var showDetailSheet: Bool = false
     @State private var hover: Bool = false
 
@@ -26,6 +27,7 @@ struct SatelliteViewTile: View {
         VStack {
             Button(action: {
                 print("Pressed")
+                selectView(viewDetail.id)
                 setWallpaper(url: viewDetail.imageSources[2].url, viewId: viewDetail.id, scaling: viewDetail.imageSources[2].defaultScaling)
             }) {
                 AsyncImage(url: URL(string: viewDetail.imageSources[0].url)) { image in
@@ -50,7 +52,7 @@ struct SatelliteViewTile: View {
                         .onHover { isHovered in
                             self.hover = isHovered
                             DispatchQueue.main.async {
-                                if (self.hover) {
+                                if (self.hover && !selected) {
                                     NSCursor.pointingHand.push()
                                 } else {
                                     NSCursor.pop()
@@ -112,6 +114,7 @@ struct SatelliteConfig: Codable {
 struct ContentView: View {
 //    @State private var showSheet = false
     @State private var satellitesConfig: [Satellite] = []
+    @State private var selectedView: Optional<Int> = nil
 
     func loadSatelliteConfig() async {
         let url = URL(string: "https://spaceeye-satellite-configs.s3.us-east-2.amazonaws.com/1.2.0/config.json")!
@@ -142,7 +145,9 @@ struct ContentView: View {
                 LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 20) {
                     ForEach(satellitesConfig, id: \.id) { satellite in
                         ForEach(satellite.views, id: \.id) { view in
-                            SatelliteViewTile(title: "\(satellite.name) - \(view.name)", selected: true, viewDetail: view, satelliteDetail: satellite)
+                            SatelliteViewTile(title: "\(satellite.name) - \(view.name)", selected: selectedView == view.id, viewDetail: view, satelliteDetail: satellite, selectView: { viewId in
+                                selectedView = viewId
+                            })
                         }
                     }
 //                    SatelliteViewTile(title: "GOES-East - Continental US", selected: true, showDetailSheet: $showSheet)
