@@ -13,6 +13,7 @@ import Combine
 struct SatelliteViewTile: View {
     var title: String
     var selected: Bool
+    @Binding var showDetailSheet: Bool
 
     static let status_bubble_s: CGFloat = 8
 
@@ -29,35 +30,42 @@ struct SatelliteViewTile: View {
                 .shadow(radius: 10)
             Text(title)
                 .padding()
-        }.padding()
+        }.padding().sheet(isPresented: $showDetailSheet, content: {
+            SatelliteViewDetailDialog(name: "", status: "").frame(width: 400, height: 200)
+        })
     }
 }
 
 struct ContentView: View {
+    @State private var showSheet = false
+
     var body: some View {
         VStack {
             HStack {
                 Spacer()
                 Image(systemName: "gearshape").font(Font.system(size: 20)).padding()
             }
+            Button("Testing") {
+                showSheet = true
+            }
             ScrollView(.vertical) {
                 VStack {
                     HStack {
-                        SatelliteViewTile(title: "GOES-East - Continental US", selected: true)
-                        SatelliteViewTile(title: "GOES-East - Continental US", selected: false)
+                        SatelliteViewTile(title: "GOES-East - Continental US", selected: true, showDetailSheet: $showSheet)
+//                        SatelliteViewTile(title: "GOES-East - Continental US", selected: false)
                     }
-                    HStack {
-                        SatelliteViewTile(title: "GOES-East - Continental US", selected: false)
-                        SatelliteViewTile(title: "GOES-East - Continental US", selected: false)
-                    }
-                    HStack {
-                        SatelliteViewTile(title: "GOES-East - Continental US", selected: false)
-                        SatelliteViewTile(title: "GOES-East - Continental US", selected: false)
-                    }
-                    HStack {
-                        SatelliteViewTile(title: "GOES-East - Continental US", selected: false)
-                        SatelliteViewTile(title: "GOES-East - Continental US", selected: false)
-                    }
+//                    HStack {
+//                        SatelliteViewTile(title: "GOES-East - Continental US", selected: false)
+//                        SatelliteViewTile(title: "GOES-East - Continental US", selected: false)
+//                    }
+//                    HStack {
+//                        SatelliteViewTile(title: "GOES-East - Continental US", selected: false)
+//                        SatelliteViewTile(title: "GOES-East - Continental US", selected: false)
+//                    }
+//                    HStack {
+//                        SatelliteViewTile(title: "GOES-East - Continental US", selected: false)
+//                        SatelliteViewTile(title: "GOES-East - Continental US", selected: false)
+//                    }
                 }.padding().padding()
             }
         }
