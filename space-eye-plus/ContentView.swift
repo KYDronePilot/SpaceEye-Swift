@@ -25,7 +25,7 @@ struct SatelliteViewTile: View {
         VStack {
             Button(action: {
                 print("Pressed")
-                setWallpaper(url: viewDetail.imageSources[2].url, viewId: viewDetail.id)
+                setWallpaper(url: viewDetail.imageSources[2].url, viewId: viewDetail.id, scaling: viewDetail.imageSources[2].defaultScaling)
             }) {
                 Image("continental_us_thumb")
                     .renderingMode(.original)

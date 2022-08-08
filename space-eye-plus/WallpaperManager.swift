@@ -9,7 +9,7 @@ import AppKit
 import Foundation
 
 
-func setWallpaper(url: String, viewId: Int) {
+func setWallpaper(url: String, viewId: Int, scaling: ImageScaling) {
     let imageUrl = URL(string: url)!
 
     let downloadTask = URLSession.shared.downloadTask(with: imageUrl) {
@@ -44,7 +44,7 @@ func setWallpaper(url: String, viewId: Int) {
                   try workspace.setDesktopImageURL(
                     savedURL, for: screen,
                     options: [
-                      NSWorkspace.DesktopImageOptionKey.allowClipping: true,
+                        NSWorkspace.DesktopImageOptionKey.allowClipping: scaling == ImageScaling.Fill,
                       NSWorkspace.DesktopImageOptionKey.imageScaling: NSImageScaling.scaleProportionallyUpOrDown.rawValue,
                       NSWorkspace.DesktopImageOptionKey.fillColor: NSColor(
                         red: 0.0, green: 0.0, blue: 0.0, alpha: 1.0),
