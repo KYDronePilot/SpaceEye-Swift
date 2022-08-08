@@ -27,6 +27,7 @@ func setWallpaper(url: String, viewId: Int, scaling: ImageScaling) {
                                         appropriateFor: nil,
                                         create: false)
             print(documentsURL)
+//            let unixTimestamp = Int(Date().timeIntervalSince1970)
             let savedURL = documentsURL.appendingPathComponent("\(viewId).jpg")
             try? FileManager.default.removeItem(at: savedURL)
             try FileManager.default.moveItem(at: fileURL, to: savedURL)

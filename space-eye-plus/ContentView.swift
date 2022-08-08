@@ -30,8 +30,13 @@ struct SatelliteViewTile: View {
                     return
                 }
                 print("Pressed")
+                let defaults = UserDefaults.standard
+                defaults.set(viewDetail.id, forKey: "selectedViewId")
+                defaults.set(viewDetail.imageSources[2].url, forKey: "selectedViewUrl")
+                defaults.set(viewDetail.imageSources[2].defaultScaling.rawValue, forKey: "selectedViewScaling")
+                print(defaults.bool(forKey: "startOnLogin"))
                 selectView(viewDetail.id)
-                setWallpaper(url: viewDetail.imageSources[2].url, viewId: viewDetail.id, scaling: viewDetail.imageSources[2].defaultScaling)
+//                setWallpaper(url: viewDetail.imageSources[2].url, viewId: viewDetail.id, scaling: viewDetail.imageSources[2].defaultScaling)
             }) {
                 AsyncImage(url: URL(string: viewDetail.imageSources[0].url)) { image in
                     image
