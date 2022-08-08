@@ -47,6 +47,7 @@ struct ContentView: View {
             }
             Button("Testing") {
                 showSheet = true
+                setWallpaper()
             }
             ScrollView(.vertical) {
                 VStack {

@@ -15,6 +15,7 @@
 		4C33752928A095D2006A3701 /* space_eye_plusUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C33752828A095D2006A3701 /* space_eye_plusUITests.swift */; };
 		4C33752B28A095D2006A3701 /* space_eye_plusUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C33752A28A095D2006A3701 /* space_eye_plusUITestsLaunchTests.swift */; };
 		4C33753828A0B3ED006A3701 /* SatelliteViewDetailDialog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C33753728A0B3ED006A3701 /* SatelliteViewDetailDialog.swift */; };
+		4C33753A28A147BC006A3701 /* WallpaperManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C33753928A147BC006A3701 /* WallpaperManager.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -47,6 +48,7 @@
 		4C33752828A095D2006A3701 /* space_eye_plusUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = space_eye_plusUITests.swift; sourceTree = "<group>"; };
 		4C33752A28A095D2006A3701 /* space_eye_plusUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = space_eye_plusUITestsLaunchTests.swift; sourceTree = "<group>"; };
 		4C33753728A0B3ED006A3701 /* SatelliteViewDetailDialog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SatelliteViewDetailDialog.swift; sourceTree = "<group>"; };
+		4C33753928A147BC006A3701 /* WallpaperManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WallpaperManager.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -103,6 +105,7 @@
 				4C33751528A095D2006A3701 /* space_eye_plus.entitlements */,
 				4C33751228A095D2006A3701 /* Preview Content */,
 				4C33753728A0B3ED006A3701 /* SatelliteViewDetailDialog.swift */,
+				4C33753928A147BC006A3701 /* WallpaperManager.swift */,
 			);
 			path = "space-eye-plus";
 			sourceTree = "<group>";
@@ -262,6 +265,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4C33753A28A147BC006A3701 /* WallpaperManager.swift in Sources */,
 				4C33750F28A095D1006A3701 /* ContentView.swift in Sources */,
 				4C33753828A0B3ED006A3701 /* SatelliteViewDetailDialog.swift in Sources */,
 				4C33750D28A095D1006A3701 /* space_eye_plusApp.swift in Sources */,
