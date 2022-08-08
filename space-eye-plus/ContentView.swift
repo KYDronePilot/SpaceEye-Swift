@@ -13,21 +13,32 @@ import Combine
 struct SatelliteViewTile: View {
     var title: String
     var selected: Bool
+    var viewDetail: SatelliteView
+    var satelliteDetail: Satellite
     @Binding var showDetailSheet: Bool
 
     static let status_bubble_s: CGFloat = 8
 
     var body: some View {
+//        let thumnail = viewDetail.imageSources[0]
+//        let thumbnailDim = (thumnail.dimensions[0], thumnail.dimensions[1])
         VStack {
-            Image("continental_us_thumb").resizable().scaledToFit().frame(width: 200)
-                .overlay(Circle().fill(.green).frame(width: Self.status_bubble_s, height: Self.status_bubble_s).padding(10).shadow(radius: 5), alignment: .topLeading)
-                .overlay(Image(systemName: "arrow.clockwise").font(Font.system(size: 18)).padding(5).shadow(radius: 5), alignment: .topTrailing)
-                .cornerRadius(10)
-                .overlay(
-                    selected ? RoundedRectangle(cornerRadius: 10)
-                        .stroke(.blue, lineWidth: 4) : nil
-                )
-                .shadow(radius: 10)
+            Button(action: {
+                print("Pressed")
+            }) {
+                Image("continental_us_thumb")
+                    .renderingMode(.original)
+                    .resizable().scaledToFit()
+                    .frame(width: 200)
+                    .overlay(Circle().fill(.green).frame(width: Self.status_bubble_s, height: Self.status_bubble_s).padding(10).shadow(radius: 5), alignment: .topLeading)
+                    .overlay(Image(systemName: "arrow.clockwise").font(Font.system(size: 18)).padding(5).shadow(radius: 5), alignment: .topTrailing)
+                    .cornerRadius(10)
+                    .overlay(
+                        selected ? RoundedRectangle(cornerRadius: 10)
+                            .stroke(.blue, lineWidth: 4) : nil
+                    )
+                    .shadow(radius: 10)
+            }.buttonStyle(.plain)
             Text(title)
                 .padding()
         }.padding().sheet(isPresented: $showDetailSheet, content: {
@@ -107,7 +118,7 @@ struct ContentView: View {
                 LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 20) {
                     ForEach(satellitesConfig, id: \.id) { satellite in
                         ForEach(satellite.views, id: \.id) { view in
-                            SatelliteViewTile(title: "\(satellite.name) - \(view.name)", selected: true, showDetailSheet: $showSheet)
+                            SatelliteViewTile(title: "\(satellite.name) - \(view.name)", selected: true, viewDetail: view, satelliteDetail: satellite, showDetailSheet: $showSheet)
                         }
                     }
 //                    SatelliteViewTile(title: "GOES-East - Continental US", selected: true, showDetailSheet: $showSheet)
