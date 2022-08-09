@@ -77,8 +77,16 @@ struct SatelliteViewTile: View {
                 }.frame(width: 200, height: 120)
 //                Image("continental_us_thumb")
             }.buttonStyle(.plain)
-            Text(title)
-                .padding()
+//            Divider()
+            VStack {
+                Text(satelliteDetail.name).font(.subheadline).foregroundColor(.gray)
+                Text(viewDetail.name).font(.title2)
+            }.frame(width: 200).padding(.leading, 10)
+//            Text(title)
+//                .multilineTextAlignment(.center)
+//                .font(.title3)
+////                .frame(maxWidth: .infinity, alignment: .center)
+//                .padding()
         }.padding().sheet(isPresented: $showDetailSheet, content: {
             VStack {
                 SatelliteViewDetailDialog(satelliteName: satelliteDetail.name, viewName: viewDetail.name, status: "")
