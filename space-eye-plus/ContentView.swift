@@ -218,6 +218,12 @@ struct ContentView: View {
                     }
                 }.task {
                     await loadSatelliteConfig()
+                }.task {
+                    let defaults = UserDefaults.standard
+                    let selectedViewId = defaults.integer(forKey: "selectedViewId")
+                    if selectedViewId != -1 {
+                        selectedView = selectedViewId
+                    }
                 }
             }
         }.sheet(isPresented: $settingsOpened) {
