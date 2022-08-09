@@ -1,0 +1,11 @@
+cp ~/Documents/SpaceEyePlusIcon.png 'icons/SpaceEye512x512@2x.png'
+convert ~/Documents/SpaceEyePlusIcon.png -resize 512x512 'icons/SpaceEye512x512.png'
+convert ~/Documents/SpaceEyePlusIcon.png -resize 512x512 'icons/SpaceEye256x256@2x.png'
+convert ~/Documents/SpaceEyePlusIcon.png -resize 256x256 'icons/SpaceEye256x256.png'
+convert ~/Documents/SpaceEyePlusIcon.png -resize 256x256 'icons/SpaceEye128x128@2x.png'
+convert ~/Documents/SpaceEyePlusIcon.png -resize 128x128 'icons/SpaceEye128x128.png'
+convert ~/Documents/SpaceEyePlusIcon.png -resize 64x64 'icons/SpaceEye32x32@2x.png'
+convert ~/Documents/SpaceEyePlusIcon.png -resize 32x32 'icons/SpaceEye32x32.png'
+convert ~/Documents/SpaceEyePlusIcon.png -resize 32x32 'icons/SpaceEye16x16@2x.png'
+convert ~/Documents/SpaceEyePlusIcon.png -resize 16x16 'icons/SpaceEye16x16.png'
+
