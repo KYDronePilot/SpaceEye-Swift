@@ -81,7 +81,7 @@ struct SatelliteViewTile: View {
             }.buttonStyle(.plain)
 //            Divider()
             VStack {
-                Text(satelliteDetail.name).font(.subheadline).foregroundColor(.gray)
+                Text(satelliteDetail.name).font(.callout).foregroundColor(.gray)
                 Text(viewDetail.name).font(.title2)
             }.frame(width: 200).padding(.leading, 10)
 //            Text(title)
