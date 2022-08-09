@@ -16,6 +16,7 @@ struct SatelliteViewTile: View {
     var viewDetail: SatelliteView
     var satelliteDetail: Satellite
     var selectView: (Int) -> Void
+    var setPopoverDismissable: (Bool) -> Void
     @State private var showDetailSheet: Bool = false
     @State private var hover: Bool = false
 
@@ -46,6 +47,7 @@ struct SatelliteViewTile: View {
                         .background(Color.black)
                         .overlay(
                             Button(action: {
+                                setPopoverDismissable(false)
                                 showDetailSheet = true
                                 print("Clicked green circle")
                             }) {
@@ -92,6 +94,7 @@ struct SatelliteViewTile: View {
                 SatelliteViewDetailDialog(satelliteName: satelliteDetail.name, viewName: viewDetail.name, status: "")
                 Button("Dismiss") {
                     showDetailSheet = false
+                    setPopoverDismissable(true)
                 }
             }.frame(width: 400, height: 300)
         })
@@ -164,6 +167,11 @@ struct ContentView: View {
     @State private var selectedView: Optional<Int> = nil
     @State private var settingsOpened: Bool = false
 
+    var setPopoverDismissable: (Bool) -> Void
+
+//    var setTransient: () -> Void
+//    var setSemiTransient: () -> Void
+
     func loadSatelliteConfig() async {
         let url = URL(string: "https://spaceeye-satellite-configs.s3.us-east-2.amazonaws.com/1.2.0/config.json")!
         do {
@@ -184,10 +192,12 @@ struct ContentView: View {
             HStack {
                 Spacer()
                 Button(action: {
+                    setPopoverDismissable(false)
                     settingsOpened = true
                 }) {
                     Image(systemName: "gearshape.fill").font(Font.system(size: 16)).padding()
-                }.buttonStyle(.plain).onHover { isHovered in
+                }.buttonStyle(.plain)
+                    .onHover { isHovered in
                     DispatchQueue.main.async {
                         if (isHovered) {
                             NSCursor.pointingHand.push()
@@ -203,7 +213,7 @@ struct ContentView: View {
                         ForEach(satellite.views, id: \.id) { view in
                             SatelliteViewTile(title: "\(satellite.name) - \(view.name)", selected: selectedView == view.id, viewDetail: view, satelliteDetail: satellite, selectView: { viewId in
                                 selectedView = viewId
-                            })
+                            }, setPopoverDismissable: setPopoverDismissable)
                         }
                     }
                 }.task {
@@ -211,13 +221,16 @@ struct ContentView: View {
                 }
             }
         }.sheet(isPresented: $settingsOpened) {
-            SettingsView { settingsOpened = false }
+            SettingsView {
+                settingsOpened = false
+                setPopoverDismissable(true)
+            }
         }
     }
 }
 
-struct ContentView_Previews: PreviewProvider {
-    static var previews: some View {
-        ContentView()
-    }
-}
+//struct ContentView_Previews: PreviewProvider {
+//    static var previews: some View {
+//        ContentView()
+//    }
+//}

@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		4C33750D28A095D1006A3701 /* space_eye_plusApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C33750C28A095D1006A3701 /* space_eye_plusApp.swift */; };
+		4C33750D28A095D1006A3701 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C33750C28A095D1006A3701 /* AppDelegate.swift */; };
 		4C33750F28A095D1006A3701 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C33750E28A095D1006A3701 /* ContentView.swift */; };
 		4C33751128A095D2006A3701 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4C33751028A095D2006A3701 /* Assets.xcassets */; };
 		4C33751428A095D2006A3701 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4C33751328A095D2006A3701 /* Preview Assets.xcassets */; };
@@ -16,6 +16,7 @@
 		4C33752B28A095D2006A3701 /* space_eye_plusUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C33752A28A095D2006A3701 /* space_eye_plusUITestsLaunchTests.swift */; };
 		4C33753828A0B3ED006A3701 /* SatelliteViewDetailDialog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C33753728A0B3ED006A3701 /* SatelliteViewDetailDialog.swift */; };
 		4C33753A28A147BC006A3701 /* WallpaperManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C33753928A147BC006A3701 /* WallpaperManager.swift */; };
+		4C33754028A201CC006A3701 /* Application.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C33753F28A201CC006A3701 /* Application.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -37,7 +38,7 @@
 
 /* Begin PBXFileReference section */
 		4C33750928A095D1006A3701 /* space-eye-plus.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "space-eye-plus.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		4C33750C28A095D1006A3701 /* space_eye_plusApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = space_eye_plusApp.swift; sourceTree = "<group>"; };
+		4C33750C28A095D1006A3701 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		4C33750E28A095D1006A3701 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		4C33751028A095D2006A3701 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		4C33751328A095D2006A3701 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
@@ -50,6 +51,7 @@
 		4C33753728A0B3ED006A3701 /* SatelliteViewDetailDialog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SatelliteViewDetailDialog.swift; sourceTree = "<group>"; };
 		4C33753928A147BC006A3701 /* WallpaperManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WallpaperManager.swift; sourceTree = "<group>"; };
 		4C33753B28A164BF006A3701 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		4C33753F28A201CC006A3701 /* Application.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Application.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -101,13 +103,14 @@
 			isa = PBXGroup;
 			children = (
 				4C33753B28A164BF006A3701 /* Info.plist */,
-				4C33750C28A095D1006A3701 /* space_eye_plusApp.swift */,
+				4C33750C28A095D1006A3701 /* AppDelegate.swift */,
 				4C33750E28A095D1006A3701 /* ContentView.swift */,
 				4C33751028A095D2006A3701 /* Assets.xcassets */,
 				4C33751528A095D2006A3701 /* space_eye_plus.entitlements */,
 				4C33751228A095D2006A3701 /* Preview Content */,
 				4C33753728A0B3ED006A3701 /* SatelliteViewDetailDialog.swift */,
 				4C33753928A147BC006A3701 /* WallpaperManager.swift */,
+				4C33753F28A201CC006A3701 /* Application.swift */,
 			);
 			path = "space-eye-plus";
 			sourceTree = "<group>";
@@ -267,10 +270,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4C33754028A201CC006A3701 /* Application.swift in Sources */,
 				4C33753A28A147BC006A3701 /* WallpaperManager.swift in Sources */,
 				4C33750F28A095D1006A3701 /* ContentView.swift in Sources */,
 				4C33753828A0B3ED006A3701 /* SatelliteViewDetailDialog.swift in Sources */,
-				4C33750D28A095D1006A3701 /* space_eye_plusApp.swift in Sources */,
+				4C33750D28A095D1006A3701 /* AppDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
