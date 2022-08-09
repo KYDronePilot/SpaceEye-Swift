@@ -178,7 +178,7 @@ struct ContentView: View {
                 Button(action: {
                     settingsOpened = true
                 }) {
-                    Image(systemName: "gearshape").font(Font.system(size: 20)).padding()
+                    Image(systemName: "gearshape.fill").font(Font.system(size: 16)).padding()
                 }.buttonStyle(.plain).onHover { isHovered in
                     DispatchQueue.main.async {
                         if (isHovered) {
