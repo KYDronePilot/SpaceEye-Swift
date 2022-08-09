@@ -54,6 +54,18 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     }
 
  func applicationDidFinishLaunching(_ notification: Notification) {
+     // Initial background update on start
+     let defaults = UserDefaults.standard
+     defaults.register(defaults: ["selectedViewId": -1])
+     let viewId: Int = defaults.integer(forKey: "selectedViewId")
+     let viewUrl: Optional<String> = defaults.string(forKey: "selectedViewUrl")
+     let viewScaling: ImageScaling = ImageScaling.init(rawValue: defaults.string(forKey: "selectedViewScaling") ?? "fill")!
+     if viewId != -1 && viewUrl != nil {
+         setWallpaper(url: viewUrl!, viewId: viewId, scaling: viewScaling)
+         print("view auto triggered")
+     }
+
+     // Subsequent background updates
      let _ = Timer.scheduledTimer(withTimeInterval: 10 * 60, repeats: true) { timer in
          let defaults = UserDefaults.standard
          defaults.register(defaults: ["selectedViewId": -1])
