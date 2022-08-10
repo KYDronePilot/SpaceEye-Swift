@@ -18,6 +18,8 @@ struct SatelliteViewDetailDialog: View {
 //        defaults.set(["downloaded_at": Date()], forKey: "view_data_\(viewId)")
         let viewData = defaults.dictionary(forKey: "view_data_\(viewId)")
         let downloadedAt = viewData?["downloaded_at"] as? Date
+        let takenAt = viewData?["time_image_taken"] as? Date
+        let isBackup = viewData?["is_backup"] as? Bool
 //        let downloadedAgo = downloadedAt != nil ? Date().timeIntervalSinceReferenceDate - downloadedAt!.timeIntervalSinceReferenceDate : nil
         let formatter = RelativeDateTimeFormatter()
         formatter.dateTimeStyle = .named
@@ -32,15 +34,26 @@ struct SatelliteViewDetailDialog: View {
                     if downloadedAt != nil {
                         Text("Last downloaded:")
                     }
-                    Text("Image taken:")
+                    if takenAt != nil {
+                        Text("Image taken:")
+                    }
                     Text("Updates every:")
                 }
                 VStack(alignment: .leading) {
-                    Text("Nominal")
+                    switch isBackup {
+                    case .some(true):
+                        Text("Backup mode")
+                    case .some(false):
+                        Text("Nominal")
+                    case .none:
+                        Text("Nominal")
+                    }
                     if downloadedAt != nil {
                         Text(formatter.localizedString(for: downloadedAt!, relativeTo: Date.now))
                     }
-                    Text("26 minutes ago")
+                    if takenAt != nil {
+                        Text(formatter.localizedString(for: takenAt!, relativeTo: Date.now))
+                    }
                     Text("10 minutes")
                 }
             }

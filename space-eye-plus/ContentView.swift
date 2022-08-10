@@ -52,7 +52,12 @@ struct SatelliteViewTile: View {
     var body: some View {
 //        let thumnail = viewDetail.imageSources[0]
 //        let thumbnailDim = (thumnail.dimensions[0], thumnail.dimensions[1])
-        VStack {
+        let defaults1 = UserDefaults.standard
+        let viewData = defaults1.dictionary(forKey: "view_data_\(viewDetail.id)")
+//        let downloadedAt = viewData?["downloaded_at"] as? Date
+        let isBackup = viewData?["is_backup"] as? Bool ?? false
+
+        return VStack {
             Button(action: {
                 if selected {
                     return
@@ -78,7 +83,7 @@ struct SatelliteViewTile: View {
                                 showDetailSheet = true
                                 print("Clicked green circle")
                             }) {
-                                Circle().fill(.green).frame(width: Self.status_bubble_s, height: Self.status_bubble_s).padding(10).shadow(radius: 5)
+                                Circle().fill(isBackup ? .yellow : .green).frame(width: Self.status_bubble_s, height: Self.status_bubble_s).padding(10).shadow(radius: 5)
                             }.buttonStyle(.plain)
                             , alignment: .topLeading
                         )
