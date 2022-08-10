@@ -75,6 +75,7 @@
 		4C33755428A2DDF5006A3701 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		4C33755828A2DEF7006A3701 /* ServiceManagement.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ServiceManagement.framework; path = System/Library/Frameworks/ServiceManagement.framework; sourceTree = SDKROOT; };
 		4C33755A28A2F9C0006A3701 /* Application.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Application.swift; sourceTree = "<group>"; };
+		4C33755C28A3ED68006A3701 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -113,6 +114,7 @@
 		4C33750028A095D1006A3701 = {
 			isa = PBXGroup;
 			children = (
+				4C33755C28A3ED68006A3701 /* README.md */,
 				4C33750B28A095D1006A3701 /* space-eye-plus */,
 				4C33751D28A095D2006A3701 /* space-eye-plusTests */,
 				4C33752728A095D2006A3701 /* space-eye-plusUITests */,
