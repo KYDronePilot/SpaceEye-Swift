@@ -123,7 +123,7 @@ struct SatelliteViewTile: View {
 //                .padding()
         }.padding().sheet(isPresented: $showDetailSheet, content: {
             VStack {
-                SatelliteViewDetailDialog(satelliteName: satelliteDetail.name, viewName: viewDetail.name, status: "")
+                SatelliteViewDetailDialog(satelliteName: satelliteDetail.name, viewName: viewDetail.name, status: "", viewId: viewDetail.id)
                 Button("Dismiss") {
                     showDetailSheet = false
                     setPopoverDismissable(true)

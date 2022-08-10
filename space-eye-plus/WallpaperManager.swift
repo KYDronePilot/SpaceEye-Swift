@@ -43,6 +43,8 @@ func setWallpaper() {
             try FileManager.default.moveItem(at: fileURL, to: savedURL)
             print(savedURL)
 
+            defaults.set(["downloaded_at": Date.now], forKey: "view_data_\(viewId)")
+
 //                let imageUrl = URL(
 //                fileURLWithPath: "/Users/michael/Pictures/northern-lights-aurora-borealis-4k-fz.jpeg")
                 let workspace = NSWorkspace.shared

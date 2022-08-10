@@ -11,22 +11,35 @@ struct SatelliteViewDetailDialog: View {
     var satelliteName: String
     var viewName: String
     var status: String
+    var viewId: Int
 
     var body: some View {
-        VStack {
+        let defaults = UserDefaults.standard
+//        defaults.set(["downloaded_at": Date()], forKey: "view_data_\(viewId)")
+        let viewData = defaults.dictionary(forKey: "view_data_\(viewId)")
+        let downloadedAt = viewData?["downloaded_at"] as? Date
+//        let downloadedAgo = downloadedAt != nil ? Date().timeIntervalSinceReferenceDate - downloadedAt!.timeIntervalSinceReferenceDate : nil
+        let formatter = RelativeDateTimeFormatter()
+        formatter.dateTimeStyle = .named
+
+        return VStack {
             Text(satelliteName).font(.largeTitle)
             Text(viewName).font(.headline)
             Divider()
             HStack {
                 VStack(alignment: .trailing) {
                     Text("Status:")
-                    Text("Image downloaded:")
+                    if downloadedAt != nil {
+                        Text("Last downloaded:")
+                    }
                     Text("Image taken:")
                     Text("Updates every:")
                 }
                 VStack(alignment: .leading) {
                     Text("Nominal")
-                    Text("9 minutes ago")
+                    if downloadedAt != nil {
+                        Text(formatter.localizedString(for: downloadedAt!, relativeTo: Date.now))
+                    }
                     Text("26 minutes ago")
                     Text("10 minutes")
                 }
@@ -40,6 +53,6 @@ struct SatelliteViewDetailDialog: View {
 
 struct SatelliteViewDetailDialog_Previews: PreviewProvider {
     static var previews: some View {
-        SatelliteViewDetailDialog(satelliteName: "", viewName: "", status: "")
+        SatelliteViewDetailDialog(satelliteName: "", viewName: "", status: "", viewId: 1)
     }
 }
