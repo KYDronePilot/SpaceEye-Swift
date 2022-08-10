@@ -138,6 +138,7 @@ struct SettingsView: View {
     @AppStorage("startOnLogin") private var startOnLogin: Bool = false
     var dismiss: () -> Void
     var setStartOnLogin: (Bool) -> Void
+    @Binding var shouldQuit: Bool
 
     var body: some View {
         VStack {
@@ -154,6 +155,10 @@ struct SettingsView: View {
             .frame(width: 350, height: 200)
             Divider()
             HStack {
+                Button("Quit") {
+                    shouldQuit = true
+                    dismiss()
+                }.foregroundColor(.red).padding()
                 Spacer()
                 Button("Done") {
 //                    let defaults = UserDefaults.standard
@@ -170,6 +175,7 @@ struct ContentView: View {
     @State private var satellitesConfig: [Satellite] = []
     @State private var selectedView: Optional<Int> = nil
     @State private var settingsOpened: Bool = false
+    @State private var shouldQuit: Bool = false
 
     var setPopoverDismissable: (Bool) -> Void
     var setStartOnLogin: (Bool) -> Void
@@ -235,7 +241,12 @@ struct ContentView: View {
             SettingsView(dismiss: {
                 settingsOpened = false
                 setPopoverDismissable(true)
-            }, setStartOnLogin: setStartOnLogin)
+            }, setStartOnLogin: setStartOnLogin, shouldQuit: $shouldQuit).onDisappear {
+                print("I'm about to be gone!")
+                if shouldQuit {
+                    NSApplication.shared.terminate(nil)
+                }
+            }
         }
     }
 }
