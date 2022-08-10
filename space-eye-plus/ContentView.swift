@@ -10,6 +10,33 @@ import SwiftUI
 //import UIKit
 import Combine
 
+extension View {
+    /// Hide or show the view based on a boolean value.
+    ///
+    /// Example for visibility:
+    ///
+    ///     Text("Label")
+    ///         .isHidden(true)
+    ///
+    /// Example for complete removal:
+    ///
+    ///     Text("Label")
+    ///         .isHidden(true, remove: true)
+    ///
+    /// - Parameters:
+    ///   - hidden: Set to `false` to show the view. Set to `true` to hide the view.
+    ///   - remove: Boolean value indicating whether or not to remove the view.
+    @ViewBuilder func isHidden(_ hidden: Bool, remove: Bool = false) -> some View {
+        if hidden {
+            if !remove {
+                self.hidden()
+            }
+        } else {
+            self
+        }
+    }
+}
+
 struct SatelliteViewTile: View {
     var title: String
     var selected: Bool
@@ -55,7 +82,12 @@ struct SatelliteViewTile: View {
                             }.buttonStyle(.plain)
                             , alignment: .topLeading
                         )
-                        .overlay(Image(systemName: "arrow.clockwise").font(Font.system(size: 18)).padding(5).shadow(radius: 5), alignment: .topTrailing)
+                        .overlay(Button(action: {
+                            setWallpaper()
+                            print("Force set wallpaper")
+                        }) {
+                            Image(systemName: "arrow.clockwise").font(Font.system(size: 18)).padding(5).shadow(radius: 5).isHidden(!hover)
+                        }, alignment: .topTrailing).buttonStyle(.plain)
                         .cornerRadius(10)
                         .overlay(
                             selected ? RoundedRectangle(cornerRadius: 10)
