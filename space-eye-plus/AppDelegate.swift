@@ -7,6 +7,11 @@
 
 import SwiftUI
 import Cocoa
+import ServiceManagement
+
+//extension Notification.Name {
+//    static let killLauncher = Notification.Name("killLauncher")
+//}
 
 //@main
 //struct space_eye_plusApp: App {
@@ -53,6 +58,11 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         return popoverDismissable
     }
 
+    func setStartOnLogin(_ shouldStart: Bool) {
+        print("Should start on login: \(shouldStart)")
+        SMLoginItemSetEnabled("kydronepilot.SpaceEyePlusLauncher" as CFString, shouldStart)
+    }
+
  func applicationDidFinishLaunching(_ notification: Notification) {
      // Initial background update on start
      let defaults = UserDefaults.standard
@@ -64,6 +74,17 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
          setWallpaper(url: viewUrl!, viewId: viewId, scaling: viewScaling)
          print("view auto triggered")
      }
+
+//      let launcherAppId = "com.kydronepilot.SpaceEyePlusLauncher"
+//      let runningApps = NSWorkspace.shared.runningApplications
+//      let isRunning = !runningApps.filter { $0.bundleIdentifier == launcherAppId }.isEmpty
+ 
+//      SMLoginItemSetEnabled(launcherAppId as CFString, true)
+     setStartOnLogin(defaults.bool(forKey: "startOnLogin"))
+ 
+//      if isRunning {
+//          DistributedNotificationCenter.default().post(name: .killLauncher, object: Bundle.main.bundleIdentifier!)
+//      }
 
      // Subsequent background updates
      let _ = Timer.scheduledTimer(withTimeInterval: 10 * 60, repeats: true) { timer in
@@ -87,7 +108,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
      let contentView = ContentView(setPopoverDismissable: { dismissble in
          print("popover dismissable change: \(dismissble)")
          self.popoverDismissable = dismissble
-     }).frame(width: 550, height: 600)
+     }, setStartOnLogin: setStartOnLogin).frame(width: 550, height: 600)
 
 //     window = NSWindow(
 //         contentRect: NSRect(x: 0, y: 0, width: 480, height: 300),

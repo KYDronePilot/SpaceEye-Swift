@@ -137,11 +137,15 @@ struct SatelliteConfig: Codable {
 struct SettingsView: View {
     @AppStorage("startOnLogin") private var startOnLogin: Bool = false
     var dismiss: () -> Void
+    var setStartOnLogin: (Bool) -> Void
 
     var body: some View {
         VStack {
             Form {
                 Toggle("Start on login", isOn: $startOnLogin)
+                    .onChange(of: startOnLogin) { value in
+                        setStartOnLogin(value)
+                    }
     //            Slider(value: $fontSize, in: 9...96) {
     //                Text("Font Size (\(fontSize, specifier: "%.0f") pts)")
     //            }
@@ -168,6 +172,7 @@ struct ContentView: View {
     @State private var settingsOpened: Bool = false
 
     var setPopoverDismissable: (Bool) -> Void
+    var setStartOnLogin: (Bool) -> Void
 
 //    var setTransient: () -> Void
 //    var setSemiTransient: () -> Void
@@ -227,10 +232,10 @@ struct ContentView: View {
                 }
             }
         }.sheet(isPresented: $settingsOpened) {
-            SettingsView {
+            SettingsView(dismiss: {
                 settingsOpened = false
                 setPopoverDismissable(true)
-            }
+            }, setStartOnLogin: setStartOnLogin)
         }
     }
 }
