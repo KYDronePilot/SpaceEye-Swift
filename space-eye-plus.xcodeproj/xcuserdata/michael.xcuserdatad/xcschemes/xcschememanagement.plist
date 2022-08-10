@@ -4,10 +4,38 @@
 <dict>
 	<key>SchemeUserState</key>
 	<dict>
+		<key>SpaceEyePlusLauncher.xcscheme_^#shared#^_</key>
+		<dict>
+			<key>orderHint</key>
+			<integer>1</integer>
+		</dict>
 		<key>space-eye-plus.xcscheme_^#shared#^_</key>
 		<dict>
 			<key>orderHint</key>
 			<integer>0</integer>
+		</dict>
+	</dict>
+	<key>SuppressBuildableAutocreation</key>
+	<dict>
+		<key>4C33750828A095D1006A3701</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
+		<key>4C33751928A095D2006A3701</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
+		<key>4C33752328A095D2006A3701</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
+		<key>4C33754428A2DCC9006A3701</key>
+		<dict>
+			<key>primary</key>
+			<true/>
 		</dict>
 	</dict>
 </dict>
