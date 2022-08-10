@@ -12,3 +12,7 @@
   - When image was taken (if available)
   - Update frequency
 - Refresh button to force-redownload the selected image
+
+## Core features
+
+- Optionally start on login
