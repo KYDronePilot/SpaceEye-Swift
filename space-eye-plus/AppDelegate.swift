@@ -63,6 +63,22 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         SMLoginItemSetEnabled("kydronepilot.SpaceEyePlusLauncher" as CFString, shouldStart)
     }
 
+    @objc func onSpaceChange() {
+        let defaults = UserDefaults.standard
+//        defaults.register(defaults: ["selectedViewId": -1])
+        let viewId: Int = defaults.integer(forKey: "selectedViewId")
+        let viewUrl: Optional<String> = defaults.string(forKey: "selectedViewUrl")
+        let viewScaling: ImageScaling = ImageScaling.init(rawValue: defaults.string(forKey: "selectedViewScaling") ?? "fill")!
+        if viewId != -1 && viewUrl != nil {
+            setWallpaper(url: viewUrl!, viewId: viewId, scaling: viewScaling)
+            print("space changed, update triggered")
+        }
+    }
+
+    func applicationWillTerminate(_ notification: Notification) {
+        NSWorkspace.shared.notificationCenter.removeObserver(self)
+    }
+
  func applicationDidFinishLaunching(_ notification: Notification) {
      // Initial background update on start
      let defaults = UserDefaults.standard
@@ -89,7 +105,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
      // Subsequent background updates
      let _ = Timer.scheduledTimer(withTimeInterval: 10 * 60, repeats: true) { timer in
          let defaults = UserDefaults.standard
-         defaults.register(defaults: ["selectedViewId": -1])
+//         defaults.register(defaults: ["selectedViewId": -1])
          let viewId: Int = defaults.integer(forKey: "selectedViewId")
          let viewUrl: Optional<String> = defaults.string(forKey: "selectedViewUrl")
          let viewScaling: ImageScaling = ImageScaling.init(rawValue: defaults.string(forKey: "selectedViewScaling") ?? "fill")!
@@ -104,6 +120,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
 //            defaults.set(viewDetail.imageSources[2].url, forKey: "selectedViewUrl")
 //            defaults.set(viewDetail.imageSources[2].defaultScaling, forKey: "selectedViewScaling")
      }
+
+//     NSWorkspace.shared.notificationCenter.addObserver(forName: , object: , queue: , using: )
+     NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(self.onSpaceChange), name: NSWorkspace.activeSpaceDidChangeNotification, object: nil)
 
      let contentView = ContentView(setPopoverDismissable: { dismissble in
          print("popover dismissable change: \(dismissble)")
