@@ -64,15 +64,17 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     }
 
     @objc func onSpaceChange() {
-        let defaults = UserDefaults.standard
+//        let defaults = UserDefaults.standard
 //        defaults.register(defaults: ["selectedViewId": -1])
-        let viewId: Int = defaults.integer(forKey: "selectedViewId")
-        let viewUrl: Optional<String> = defaults.string(forKey: "selectedViewUrl")
-        let viewScaling: ImageScaling = ImageScaling.init(rawValue: defaults.string(forKey: "selectedViewScaling") ?? "fill")!
-        if viewId != -1 && viewUrl != nil {
-            setWallpaper(url: viewUrl!, viewId: viewId, scaling: viewScaling)
-            print("space changed, update triggered")
-        }
+//        let viewId: Int = defaults.integer(forKey: "selectedViewId")
+//        let viewUrl: Optional<String> = defaults.string(forKey: "selectedViewUrl")
+//        let viewScaling: ImageScaling = ImageScaling.init(rawValue: defaults.string(forKey: "selectedViewScaling") ?? "fill")!
+        setWallpaper()
+        print("space changed, update triggered")
+//        if viewId != -1 && viewUrl != nil {
+//            setWallpaper()
+//            print("space changed, update triggered")
+//        }
     }
 
     func applicationWillTerminate(_ notification: Notification) {
@@ -83,13 +85,14 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
      // Initial background update on start
      let defaults = UserDefaults.standard
      defaults.register(defaults: ["selectedViewId": -1])
-     let viewId: Int = defaults.integer(forKey: "selectedViewId")
-     let viewUrl: Optional<String> = defaults.string(forKey: "selectedViewUrl")
-     let viewScaling: ImageScaling = ImageScaling.init(rawValue: defaults.string(forKey: "selectedViewScaling") ?? "fill")!
-     if viewId != -1 && viewUrl != nil {
-         setWallpaper(url: viewUrl!, viewId: viewId, scaling: viewScaling)
-         print("view auto triggered")
-     }
+//     let viewId: Int = defaults.integer(forKey: "selectedViewId")
+//     let viewUrl: Optional<String> = defaults.string(forKey: "selectedViewUrl")
+//     let viewScaling: ImageScaling = ImageScaling.init(rawValue: defaults.string(forKey: "selectedViewScaling") ?? "fill")!
+     setWallpaper()
+     print("view auto triggered")
+//     if viewId != -1 && viewUrl != nil {
+            
+//     }
 
 //      let launcherAppId = "com.kydronepilot.SpaceEyePlusLauncher"
 //      let runningApps = NSWorkspace.shared.runningApplications
@@ -104,15 +107,17 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
 
      // Subsequent background updates
      let _ = Timer.scheduledTimer(withTimeInterval: 10 * 60, repeats: true) { timer in
-         let defaults = UserDefaults.standard
+//         let defaults = UserDefaults.standard
 //         defaults.register(defaults: ["selectedViewId": -1])
-         let viewId: Int = defaults.integer(forKey: "selectedViewId")
-         let viewUrl: Optional<String> = defaults.string(forKey: "selectedViewUrl")
-         let viewScaling: ImageScaling = ImageScaling.init(rawValue: defaults.string(forKey: "selectedViewScaling") ?? "fill")!
-         if viewId != -1 && viewUrl != nil {
-             setWallpaper(url: viewUrl!, viewId: viewId, scaling: viewScaling)
-             print("view auto triggered")
-         }
+//         let viewId: Int = defaults.integer(forKey: "selectedViewId")
+//         let viewUrl: Optional<String> = defaults.string(forKey: "selectedViewUrl")
+//         let viewScaling: ImageScaling = ImageScaling.init(rawValue: defaults.string(forKey: "selectedViewScaling") ?? "fill")!
+         setWallpaper()
+         print("view auto triggered")
+//         if viewId != -1 && viewUrl != nil {
+//             setWallpaper(url: viewUrl!, viewId: viewId, scaling: viewScaling)
+//             print("view auto triggered")
+//         }
 //            print(viewId)
 //            print(viewUrl)
 //            print(viewScaling)

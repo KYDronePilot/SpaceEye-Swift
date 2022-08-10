@@ -9,8 +9,18 @@ import AppKit
 import Foundation
 
 
-func setWallpaper(url: String, viewId: Int, scaling: ImageScaling) {
-    let imageUrl = URL(string: url)!
+func setWallpaper() {
+    let defaults = UserDefaults.standard
+    let viewId: Int = defaults.integer(forKey: "selectedViewId")
+    let viewUrl: Optional<String> = defaults.string(forKey: "selectedViewUrl")
+    let viewScaling: ImageScaling = ImageScaling.init(rawValue: defaults.string(forKey: "selectedViewScaling") ?? "fill")!
+
+    if viewId == -1 || viewUrl == nil {
+//        setWallpaper(url: viewUrl!, viewId: viewId, scaling: viewScaling)
+//        print("view auto triggered")
+        return
+    }
+    let imageUrl = URL(string: viewUrl!)!
 
     let downloadTask = URLSession.shared.downloadTask(with: imageUrl) {
         urlOrNil, responseOrNil, errorOrNil in
@@ -45,7 +55,7 @@ func setWallpaper(url: String, viewId: Int, scaling: ImageScaling) {
                   try workspace.setDesktopImageURL(
                     savedURL, for: screen,
                     options: [
-                        NSWorkspace.DesktopImageOptionKey.allowClipping: scaling == ImageScaling.Fill,
+                        NSWorkspace.DesktopImageOptionKey.allowClipping: viewScaling == ImageScaling.Fill,
                       NSWorkspace.DesktopImageOptionKey.imageScaling: NSImageScaling.scaleProportionallyUpOrDown.rawValue,
                       NSWorkspace.DesktopImageOptionKey.fillColor: NSColor(
                         red: 0.0, green: 0.0, blue: 0.0, alpha: 1.0),
