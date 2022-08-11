@@ -24,7 +24,7 @@ extension AppDelegate: NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ aNotification: Notification) {
 
-        let mainAppIdentifier = "com.kydronepilot.SpaceEyePlus"
+        let mainAppIdentifier = "com.kydronepilot.spaceeye"
         let runningApps = NSWorkspace.shared.runningApplications
         let isRunning = !runningApps.filter { $0.bundleIdentifier == mainAppIdentifier }.isEmpty
 
