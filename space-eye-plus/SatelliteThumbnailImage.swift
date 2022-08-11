@@ -224,15 +224,13 @@ struct SatelliteThumbnailImage<Content: View, Placeholder: View>: View {
 
   var body: some View {
       if let uiImage = uiImage {
-          VStack {
-              content(Image(nsImage: uiImage))
-              Text("\(popoverVisible ? 1 : 0)")
-          }.task(id: popoverVisible) {
-              if popoverVisible {
-                  print("Task is being called")
-                  self.uiImage = await getImage(url: url, viewId: viewId)
+          content(Image(nsImage: uiImage))
+              .task(id: popoverVisible) {
+                  if popoverVisible {
+                      print("Task is being called")
+                      self.uiImage = await getImage(url: url, viewId: viewId)
+                  }
               }
-          }
       } else {
           placeholder()
               .task(id: popoverVisible) {
