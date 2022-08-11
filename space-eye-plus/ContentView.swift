@@ -68,11 +68,12 @@ struct SatelliteViewTile: View {
                 defaults.set(viewDetail.id, forKey: "selectedViewId")
                 defaults.set(viewDetail.imageSources[2].url, forKey: "selectedViewUrl")
                 defaults.set(viewDetail.imageSources[2].defaultScaling.rawValue, forKey: "selectedViewScaling")
+//                defaults.set(viewDetail.imageSources[2].updateInterval, forKey: "updateInterval")
                 print(defaults.bool(forKey: "startOnLogin"))
                 selectView(viewDetail.id)
                 setWallpaper()
             }) {
-                SatelliteThumbnailImage(url: URL(string: viewDetail.imageSources[0].url)!, popoverVisible: popoverVisible, viewId: viewDetail.id) { image in
+                SatelliteThumbnailImage(url: URL(string: viewDetail.imageSources[0].url)!, popoverVisible: popoverVisible, viewId: viewDetail.id, updateInterval: viewDetail.imageSources[2].updateInterval) { image in
                     image
                         .renderingMode(.original)
                         .resizable().scaledToFit()

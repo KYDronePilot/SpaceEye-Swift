@@ -156,7 +156,7 @@ import SwiftUI
 //    }
 //}
 
-func getImage(url: URL, viewId: Int) async -> NSImage? {
+func getImage(url: URL, viewId: Int, updateInterval: Int) async -> NSImage? {
 //    guard let url = URL(string: BASE_URL + "cards/5fd36d31937b6b32d47ad9db/attachments/5fd36d31937b6b32d47ad9de/download") else {
 //        fatalError("Missing URL")
 //    }
@@ -192,6 +192,7 @@ func getImage(url: URL, viewId: Int) async -> NSImage? {
         let defaults = UserDefaults.standard
         var viewDataDict = defaults.dictionary(forKey: "view_data_\(viewId)") ?? [:]
         viewDataDict["is_backup"] = isBackup
+        viewDataDict["update_interval"] = updateInterval
         if timeImageTaken != nil {
             viewDataDict["time_image_taken"] = timeImageTaken
         }
@@ -208,6 +209,7 @@ struct SatelliteThumbnailImage<Content: View, Placeholder: View>: View {
     var url: URL
     var popoverVisible: Bool
     var viewId: Int
+    var updateInterval: Int
     @State var uiImage: NSImage?
 
 //  let getImage: () async -> NSImage?
@@ -219,6 +221,7 @@ struct SatelliteThumbnailImage<Content: View, Placeholder: View>: View {
     url: URL,
     popoverVisible: Bool,
     viewId: Int,
+    updateInterval: Int,
       @ViewBuilder content: @escaping (Image) -> Content,
       @ViewBuilder placeholder: @escaping () -> Placeholder
   ){
@@ -226,6 +229,7 @@ struct SatelliteThumbnailImage<Content: View, Placeholder: View>: View {
       self.url = url
       self.popoverVisible = popoverVisible
       self.viewId = viewId
+      self.updateInterval = updateInterval
       self.content = content
       self.placeholder = placeholder
   }
@@ -236,7 +240,7 @@ struct SatelliteThumbnailImage<Content: View, Placeholder: View>: View {
               .task(id: popoverVisible) {
                   if popoverVisible {
                       print("Task is being called")
-                      self.uiImage = await getImage(url: url, viewId: viewId)
+                      self.uiImage = await getImage(url: url, viewId: viewId, updateInterval: updateInterval)
                   }
               }
       } else {
@@ -244,7 +248,7 @@ struct SatelliteThumbnailImage<Content: View, Placeholder: View>: View {
               .task(id: popoverVisible) {
                   if popoverVisible {
                       print("Task is being called")
-                      self.uiImage = await getImage(url: url, viewId: viewId)
+                      self.uiImage = await getImage(url: url, viewId: viewId, updateInterval: updateInterval)
                   }
               }
       }

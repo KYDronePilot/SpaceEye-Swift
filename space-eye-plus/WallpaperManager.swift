@@ -14,6 +14,8 @@ func setWallpaper() {
     let viewId: Int = defaults.integer(forKey: "selectedViewId")
     let viewUrl: Optional<String> = defaults.string(forKey: "selectedViewUrl")
     let viewScaling: ImageScaling = ImageScaling.init(rawValue: defaults.string(forKey: "selectedViewScaling") ?? "fill")!
+//    let updateInterval: Int = defaults.integer(forKey: "updateInterval")
+//    let updateInterval = updateInterval != 0 ? updateInterval : 20 * 60
 
     if viewId == -1 || viewUrl == nil {
 //        setWallpaper(url: viewUrl!, viewId: viewId, scaling: viewScaling)
