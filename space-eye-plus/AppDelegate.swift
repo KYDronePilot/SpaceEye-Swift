@@ -67,14 +67,14 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         SMLoginItemSetEnabled("kydronepilot.SpaceEyePlusLauncher" as CFString, shouldStart)
     }
 
-    @objc func onSpaceChange() {
+    @objc func onNotificationTrigger() {
 //        let defaults = UserDefaults.standard
 //        defaults.register(defaults: ["selectedViewId": -1])
 //        let viewId: Int = defaults.integer(forKey: "selectedViewId")
 //        let viewUrl: Optional<String> = defaults.string(forKey: "selectedViewUrl")
 //        let viewScaling: ImageScaling = ImageScaling.init(rawValue: defaults.string(forKey: "selectedViewScaling") ?? "fill")!
         setWallpaper()
-        print("space changed, update triggered")
+        print("notification trigger, update triggered")
 //        if viewId != -1 && viewUrl != nil {
 //            setWallpaper()
 //            print("space changed, update triggered")
@@ -135,7 +135,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
      }
 
 //     NSWorkspace.shared.notificationCenter.addObserver(forName: , object: , queue: , using: )
-     NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(self.onSpaceChange), name: NSWorkspace.activeSpaceDidChangeNotification, object: nil)
+     NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(self.onNotificationTrigger), name: NSWorkspace.activeSpaceDidChangeNotification, object: nil)
+     NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(self.onNotificationTrigger), name: NSWorkspace.screensDidWakeNotification, object: nil)
 
      let contentView = ContentView(setPopoverDismissable: { dismissble in
          print("popover dismissable change: \(dismissble)")
