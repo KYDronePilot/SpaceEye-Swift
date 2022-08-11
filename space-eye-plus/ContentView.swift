@@ -135,7 +135,7 @@ struct SatelliteViewTile: View {
                     showDetailSheet = false
                     setPopoverDismissable(true)
                 }
-            }.frame(width: 400, height: 300)
+            }.frame(width: 400, height: 250)
         })
     }
 }
@@ -191,7 +191,7 @@ struct SettingsView: View {
     //            }
             }
             .padding(20)
-            .frame(width: 350, height: 200)
+            .frame(width: 350, height: 100)
             Divider()
             HStack {
                 Button("Quit") {
@@ -260,7 +260,7 @@ struct ContentView: View {
                 }
             }
             ScrollView(.vertical) {
-                LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 20) {
+                LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 0) {
                     ForEach(satellitesConfig, id: \.id) { satellite in
                         ForEach(satellite.views, id: \.id) { view in
                             SatelliteViewTile(title: "\(satellite.name) - \(view.name)", selected: selectedView == view.id, viewDetail: view, satelliteDetail: satellite, selectView: { viewId in

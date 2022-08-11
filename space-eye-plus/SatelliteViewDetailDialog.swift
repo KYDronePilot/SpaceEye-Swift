@@ -29,8 +29,8 @@ struct SatelliteViewDetailDialog: View {
         intervalFormatter.allowedUnits = [.minute, .hour]
 
         return VStack {
-            Text(satelliteName).font(.largeTitle)
-            Text(viewName).font(.headline)
+            Text(viewName).font(.largeTitle)
+            Text(satelliteName).font(.headline).foregroundColor(.gray)
             Divider()
             HStack {
                 VStack(alignment: .trailing) {
