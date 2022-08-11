@@ -40,6 +40,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
    private var window: NSWindow!
     var popoverDismissable: Bool = true
 
+//    @State var popoverVisible: Bool = false
+
  // MARK: - NSApplicationDelegate
    @objc func togglePopover(_ sender: AnyObject?) {
        if let button = self.statusBarItem.button {
@@ -47,6 +49,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
                self.popover.performClose(sender)
            } else {
                self.popover.show(relativeTo: button.bounds, of: button, preferredEdge: NSRectEdge.minY)
+//               popoverVisible = true
                NSApplication.shared.activate(ignoringOtherApps: true)
            }
        }
@@ -55,6 +58,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
 
     func popoverShouldClose(_ popover: NSPopover) -> Bool {
         print("popoverShouldClose called: \(popoverDismissable)")
+//        popoverVisible = !popoverDismissable
         return popoverDismissable
     }
 
@@ -107,6 +111,10 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
 
      // Subsequent background updates
      let _ = Timer.scheduledTimer(withTimeInterval: 10 * 60, repeats: true) { timer in
+//         (NSApplication.shared.delegate as! AppDelegate).popover.isShown
+//         print("Is popover visible: \(self.popover.isShown)")
+//         print("Cache cleared")
+//         URLCache.shared.removeAllCachedResponses()
 //         let defaults = UserDefaults.standard
 //         defaults.register(defaults: ["selectedViewId": -1])
 //         let viewId: Int = defaults.integer(forKey: "selectedViewId")

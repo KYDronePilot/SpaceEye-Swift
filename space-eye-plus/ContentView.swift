@@ -44,6 +44,7 @@ struct SatelliteViewTile: View {
     var satelliteDetail: Satellite
     var selectView: (Int) -> Void
     var setPopoverDismissable: (Bool) -> Void
+    @Binding var popoverVisible: Bool
     @State private var showDetailSheet: Bool = false
     @State private var hover: Bool = false
 
@@ -71,7 +72,7 @@ struct SatelliteViewTile: View {
                 selectView(viewDetail.id)
                 setWallpaper()
             }) {
-                AsyncImage(url: URL(string: viewDetail.imageSources[0].url)) { image in
+                SatelliteThumbnailImage(url: URL(string: viewDetail.imageSources[0].url)!, popoverVisible: popoverVisible) { image in
                     image
                         .renderingMode(.original)
                         .resizable().scaledToFit()
@@ -213,6 +214,8 @@ struct ContentView: View {
     @State private var selectedView: Optional<Int> = nil
     @State private var settingsOpened: Bool = false
     @State private var shouldQuit: Bool = false
+    @State var popoverVisible: Bool = false
+    let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     var setPopoverDismissable: (Bool) -> Void
     var setStartOnLogin: (Bool) -> Void
@@ -261,7 +264,7 @@ struct ContentView: View {
                         ForEach(satellite.views, id: \.id) { view in
                             SatelliteViewTile(title: "\(satellite.name) - \(view.name)", selected: selectedView == view.id, viewDetail: view, satelliteDetail: satellite, selectView: { viewId in
                                 selectedView = viewId
-                            }, setPopoverDismissable: setPopoverDismissable)
+                            }, setPopoverDismissable: setPopoverDismissable, popoverVisible: $popoverVisible)
                         }
                     }
                 }.task {
@@ -272,6 +275,8 @@ struct ContentView: View {
                     if selectedViewId != -1 {
                         selectedView = selectedViewId
                     }
+                }.onReceive(timer) { _ in
+                    popoverVisible = (NSApplication.shared.delegate as! AppDelegate).popover.isShown
                 }
             }
         }.sheet(isPresented: $settingsOpened) {

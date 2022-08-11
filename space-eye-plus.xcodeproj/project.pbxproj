@@ -21,6 +21,7 @@
 		4C33755628A2DE85006A3701 /* SpaceEyePlusLauncher.app in CopyFiles */ = {isa = PBXBuildFile; fileRef = 4C33754528A2DCC9006A3701 /* SpaceEyePlusLauncher.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		4C33755928A2DEF7006A3701 /* ServiceManagement.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4C33755828A2DEF7006A3701 /* ServiceManagement.framework */; };
 		4C33755B28A2F9C0006A3701 /* Application.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C33755A28A2F9C0006A3701 /* Application.swift */; };
+		4C33755E28A42CE4006A3701 /* SatelliteThumbnailImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C33755D28A42CE4006A3701 /* SatelliteThumbnailImage.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -76,6 +77,7 @@
 		4C33755828A2DEF7006A3701 /* ServiceManagement.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ServiceManagement.framework; path = System/Library/Frameworks/ServiceManagement.framework; sourceTree = SDKROOT; };
 		4C33755A28A2F9C0006A3701 /* Application.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Application.swift; sourceTree = "<group>"; };
 		4C33755C28A3ED68006A3701 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		4C33755D28A42CE4006A3701 /* SatelliteThumbnailImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SatelliteThumbnailImage.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -147,6 +149,7 @@
 				4C33753728A0B3ED006A3701 /* SatelliteViewDetailDialog.swift */,
 				4C33753928A147BC006A3701 /* WallpaperManager.swift */,
 				4C33753F28A201CC006A3701 /* Application.swift */,
+				4C33755D28A42CE4006A3701 /* SatelliteThumbnailImage.swift */,
 			);
 			path = "space-eye-plus";
 			sourceTree = "<group>";
@@ -354,6 +357,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4C33755E28A42CE4006A3701 /* SatelliteThumbnailImage.swift in Sources */,
 				4C33754028A201CC006A3701 /* Application.swift in Sources */,
 				4C33753A28A147BC006A3701 /* WallpaperManager.swift in Sources */,
 				4C33750F28A095D1006A3701 /* ContentView.swift in Sources */,
