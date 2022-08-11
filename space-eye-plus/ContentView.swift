@@ -277,6 +277,11 @@ struct ContentView: View {
                     }
                 }.onReceive(timer) { _ in
                     popoverVisible = (NSApplication.shared.delegate as! AppDelegate).popover.isShown
+                }.onChange(of: popoverVisible) { visible in
+                    if visible {
+                        print("Busted cache")
+                        URLCache.shared.removeAllCachedResponses()
+                    }
                 }
             }
         }.sheet(isPresented: $settingsOpened) {

@@ -164,6 +164,11 @@ func getImage(url: URL, viewId: Int) async -> NSImage? {
     let request = URLRequest(url: url)
 //    request.addValue("OAuth oauth_consumer_key=\"\(API_KEY)\", oauth_token=\"\(ACCOUNT_TOKEN)\"", forHTTPHeaderField: "Authorization")
 
+    if let cachedData = URLCache.shared.cachedResponse(for: request) {
+        print("Cache hit")
+        return NSImage(data: cachedData.data)
+    }
+
     do {
         let (data, response) = try await URLSession.shared.data(for: request)
         print("Image downloaded")
@@ -172,6 +177,9 @@ func getImage(url: URL, viewId: Int) async -> NSImage? {
         if httpResponse.statusCode != 200 {
             return nil
         }
+
+        let cachedData = CachedURLResponse(response: response, data: data)
+        URLCache.shared.storeCachedResponse(cachedData, for: request)
 
         let isBackup = (httpResponse.allHeaderFields["x-amz-meta-is-backup"] as? NSString)?.boolValue ?? false
         let dateFormatter = ISO8601DateFormatter()
