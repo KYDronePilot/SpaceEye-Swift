@@ -37,7 +37,7 @@ extension AppDelegate: NSApplicationDelegate {
             components.removeLast()
             components.removeLast()
             components.append("MacOS")
-            components.append("SpaceEyePlus") //main app name
+            components.append("SpaceEye+") //main app name
 
             let newPath = NSString.path(withComponents: components)
 //            let newUrl = URL(string: newPath)!

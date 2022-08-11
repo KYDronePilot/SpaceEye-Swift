@@ -64,7 +64,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
 
     func setStartOnLogin(_ shouldStart: Bool) {
         print("Should start on login: \(shouldStart)")
-        SMLoginItemSetEnabled("kydronepilot.SpaceEyePlusLauncher" as CFString, shouldStart)
+        SMLoginItemSetEnabled("com.kydronepilot.SpaceEyePlusLauncher" as CFString, shouldStart)
     }
 
     @objc func onNotificationTrigger() {
