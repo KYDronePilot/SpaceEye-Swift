@@ -110,7 +110,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
 //      }
 
      // Subsequent background updates
-     let _ = Timer.scheduledTimer(withTimeInterval: 10 * 60, repeats: true) { timer in
+     let _ = Timer.scheduledTimer(withTimeInterval: 20 * 60, repeats: true) { timer in
 //         (NSApplication.shared.delegate as! AppDelegate).popover.isShown
 //         print("Is popover visible: \(self.popover.isShown)")
 //         print("Cache cleared")

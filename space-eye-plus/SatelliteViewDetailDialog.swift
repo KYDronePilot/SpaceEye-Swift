@@ -20,7 +20,7 @@ struct SatelliteViewDetailDialog: View {
         let downloadedAt = viewData?["downloaded_at"] as? Date
         let takenAt = viewData?["time_image_taken"] as? Date
         let isBackup = viewData?["is_backup"] as? Bool
-        let updateInterval = viewData?["update_interval"] as? Int ?? 20 * 60
+//        let updateInterval = viewData?["update_interval"] as? Int ?? 20 * 60
 //        let downloadedAgo = downloadedAt != nil ? Date().timeIntervalSinceReferenceDate - downloadedAt!.timeIntervalSinceReferenceDate : nil
         let formatter = RelativeDateTimeFormatter()
         formatter.dateTimeStyle = .named
@@ -58,7 +58,8 @@ struct SatelliteViewDetailDialog: View {
                     if takenAt != nil {
                         Text(formatter.localizedString(for: takenAt!, relativeTo: Date.now))
                     }
-                    Text(intervalFormatter.string(from: DateComponents(second: updateInterval))!)
+//                    Text(intervalFormatter.string(from: DateComponents(second: updateInterval))!)
+                    Text("20 minutes")
                 }
             }
         }.padding().padding()
