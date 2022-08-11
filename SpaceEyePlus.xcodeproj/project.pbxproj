@@ -531,7 +531,7 @@
 				CODE_SIGN_ENTITLEMENTS = SpaceEyePlus/space_eye_plus.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2.0.0;
 				DEVELOPMENT_ASSET_PATHS = "\"SpaceEyePlus/Preview Content\"";
 				DEVELOPMENT_TEAM = NK3DCASTHZ;
 				ENABLE_APP_SANDBOX = YES;
@@ -546,8 +546,9 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				MARKETING_VERSION = 2.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = kydronepilot.spaceeye;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kydronepilot.spaceeye;
 				PRODUCT_NAME = "SpaceEye+";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -562,7 +563,7 @@
 				CODE_SIGN_ENTITLEMENTS = SpaceEyePlus/space_eye_plus.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2.0.0;
 				DEVELOPMENT_ASSET_PATHS = "\"SpaceEyePlus/Preview Content\"";
 				DEVELOPMENT_TEAM = NK3DCASTHZ;
 				ENABLE_APP_SANDBOX = YES;
@@ -577,8 +578,9 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				MARKETING_VERSION = 2.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = kydronepilot.spaceeye;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kydronepilot.spaceeye;
 				PRODUCT_NAME = "SpaceEye+";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -674,13 +676,13 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = SpaceEyePlusLauncher/Info.plist;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				INFOPLIST_KEY_NSPrincipalClass = "$(PRODUCT_MODULE_NAME).Application";
+				INFOPLIST_KEY_NSPrincipalClass = SpaceEyePlusLauncher.Application;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = kydronepilot.SpaceEyePlusLauncher;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kydronepilot.SpaceEyePlusLauncher;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -705,13 +707,13 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = SpaceEyePlusLauncher/Info.plist;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				INFOPLIST_KEY_NSPrincipalClass = "$(PRODUCT_MODULE_NAME).Application";
+				INFOPLIST_KEY_NSPrincipalClass = SpaceEyePlusLauncher.Application;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = kydronepilot.SpaceEyePlusLauncher;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kydronepilot.SpaceEyePlusLauncher;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
