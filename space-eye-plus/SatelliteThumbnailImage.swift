@@ -156,7 +156,7 @@ import SwiftUI
 //    }
 //}
 
-func getImage(url: URL) async -> NSImage? {
+func getImage(url: URL, viewId: Int) async -> NSImage? {
 //    guard let url = URL(string: BASE_URL + "cards/5fd36d31937b6b32d47ad9db/attachments/5fd36d31937b6b32d47ad9de/download") else {
 //        fatalError("Missing URL")
 //    }
@@ -168,7 +168,27 @@ func getImage(url: URL) async -> NSImage? {
         let (data, response) = try await URLSession.shared.data(for: request)
         print("Image downloaded")
 
-        guard (response as? HTTPURLResponse)?.statusCode == 200 else { return nil }
+        guard let httpResponse = response as? HTTPURLResponse else { return nil }
+        if httpResponse.statusCode != 200 {
+            return nil
+        }
+
+        let isBackup = (httpResponse.allHeaderFields["x-amz-meta-is-backup"] as? NSString)?.boolValue ?? false
+        let dateFormatter = ISO8601DateFormatter()
+        // 2022-08-10T16:20:00
+        let timeImageTakenHeader = httpResponse.allHeaderFields["x-amz-meta-time-image-taken"] as? String
+        let timeImageTaken = timeImageTakenHeader != nil ? dateFormatter.date(from: timeImageTakenHeader! + "Z") : nil
+//            let timeImageTaken = (httpResponse.allHeaderFields["x-amz-meta-time-image-taken"] as? String)?.boolValue ?? false
+        // x-amz-meta-time-image-taken
+
+        let defaults = UserDefaults.standard
+        var viewDataDict = defaults.dictionary(forKey: "view_data_\(viewId)") ?? [:]
+        viewDataDict["is_backup"] = isBackup
+        if timeImageTaken != nil {
+            viewDataDict["time_image_taken"] = timeImageTaken
+        }
+
+        defaults.set(viewDataDict, forKey: "view_data_\(viewId)")
 
         return NSImage(data: data)
     } catch {
@@ -179,6 +199,7 @@ func getImage(url: URL) async -> NSImage? {
 struct SatelliteThumbnailImage<Content: View, Placeholder: View>: View {
     var url: URL
     var popoverVisible: Bool
+    var viewId: Int
     @State var uiImage: NSImage?
 
 //  let getImage: () async -> NSImage?
@@ -189,12 +210,14 @@ struct SatelliteThumbnailImage<Content: View, Placeholder: View>: View {
 //      getImage: @escaping () async -> UIImage?,
     url: URL,
     popoverVisible: Bool,
+    viewId: Int,
       @ViewBuilder content: @escaping (Image) -> Content,
       @ViewBuilder placeholder: @escaping () -> Placeholder
   ){
 //      self.getImage = getImage
       self.url = url
       self.popoverVisible = popoverVisible
+      self.viewId = viewId
       self.content = content
       self.placeholder = placeholder
   }
@@ -207,7 +230,7 @@ struct SatelliteThumbnailImage<Content: View, Placeholder: View>: View {
           }.task(id: popoverVisible) {
               if popoverVisible {
                   print("Task is being called")
-                  self.uiImage = await getImage(url: url)
+                  self.uiImage = await getImage(url: url, viewId: viewId)
               }
           }
       } else {
@@ -215,7 +238,7 @@ struct SatelliteThumbnailImage<Content: View, Placeholder: View>: View {
               .task(id: popoverVisible) {
                   if popoverVisible {
                       print("Task is being called")
-                      self.uiImage = await getImage(url: url)
+                      self.uiImage = await getImage(url: url, viewId: viewId)
                   }
               }
       }

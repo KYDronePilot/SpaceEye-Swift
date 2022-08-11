@@ -72,7 +72,7 @@ struct SatelliteViewTile: View {
                 selectView(viewDetail.id)
                 setWallpaper()
             }) {
-                SatelliteThumbnailImage(url: URL(string: viewDetail.imageSources[0].url)!, popoverVisible: popoverVisible) { image in
+                SatelliteThumbnailImage(url: URL(string: viewDetail.imageSources[0].url)!, popoverVisible: popoverVisible, viewId: viewDetail.id) { image in
                     image
                         .renderingMode(.original)
                         .resizable().scaledToFit()
