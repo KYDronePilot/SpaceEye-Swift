@@ -1,6 +1,6 @@
 //
 //  space_eye_plusUITestsLaunchTests.swift
-//  space-eye-plusUITests
+//  SpaceEyePlusUITests
 //
 //  Created by Michael Galliers on 8/7/22.
 //

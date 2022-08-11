@@ -24,7 +24,7 @@ extension AppDelegate: NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ aNotification: Notification) {
 
-        let mainAppIdentifier = "com.kydronepilot.space-eye-plus"
+        let mainAppIdentifier = "com.kydronepilot.SpaceEyePlus"
         let runningApps = NSWorkspace.shared.runningApplications
         let isRunning = !runningApps.filter { $0.bundleIdentifier == mainAppIdentifier }.isEmpty
 
@@ -37,7 +37,7 @@ extension AppDelegate: NSApplicationDelegate {
             components.removeLast()
             components.removeLast()
             components.append("MacOS")
-            components.append("space-eye-plus") //main app name
+            components.append("SpaceEyePlus") //main app name
 
             let newPath = NSString.path(withComponents: components)
 //            let newUrl = URL(string: newPath)!

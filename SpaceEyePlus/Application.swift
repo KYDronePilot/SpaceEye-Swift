@@ -1,6 +1,6 @@
 //
 //  Application.swift
-//  space-eye-plus
+//  SpaceEyePlus
 //
 //  Created by Michael Galliers on 8/8/22.
 //
