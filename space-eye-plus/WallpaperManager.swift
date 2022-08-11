@@ -31,7 +31,7 @@ func setWallpaper() {
         // * responseOrNil should be an HTTPURLResponse with statusCode in 200..<299
 
         guard let fileURL = urlOrNil else { return }
-        guard let httpResponse = responseOrNil as? HTTPURLResponse else { return }
+//        guard let httpResponse = responseOrNil as? HTTPURLResponse else { return }
         print(fileURL)
         do {
             let documentsURL = try
@@ -46,20 +46,20 @@ func setWallpaper() {
             try FileManager.default.moveItem(at: fileURL, to: savedURL)
             print(savedURL)
 
-            let isBackup = (httpResponse.allHeaderFields["x-amz-meta-is-backup"] as? NSString)?.boolValue ?? false
-            let dateFormatter = ISO8601DateFormatter()
+//            let isBackup = (httpResponse.allHeaderFields["x-amz-meta-is-backup"] as? NSString)?.boolValue ?? false
+//            let dateFormatter = ISO8601DateFormatter()
             // 2022-08-10T16:20:00
-            let timeImageTakenHeader = httpResponse.allHeaderFields["x-amz-meta-time-image-taken"] as? String
-            let timeImageTaken = timeImageTakenHeader != nil ? dateFormatter.date(from: timeImageTakenHeader! + "Z") : nil
+//            let timeImageTakenHeader = httpResponse.allHeaderFields["x-amz-meta-time-image-taken"] as? String
+//            let timeImageTaken = timeImageTakenHeader != nil ? dateFormatter.date(from: timeImageTakenHeader! + "Z") : nil
 //            let timeImageTaken = (httpResponse.allHeaderFields["x-amz-meta-time-image-taken"] as? String)?.boolValue ?? false
             // x-amz-meta-time-image-taken
 
             var viewDataDict = defaults.dictionary(forKey: "view_data_\(viewId)") ?? [:]
             viewDataDict["downloaded_at"] = Date.now
-            viewDataDict["is_backup"] = isBackup
-            if timeImageTaken != nil {
-                viewDataDict["time_image_taken"] = timeImageTaken
-            }
+//            viewDataDict["is_backup"] = isBackup
+//            if timeImageTaken != nil {
+//                viewDataDict["time_image_taken"] = timeImageTaken
+//            }
 
             defaults.set(viewDataDict, forKey: "view_data_\(viewId)")
 
