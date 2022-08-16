@@ -531,7 +531,7 @@
 				CODE_SIGN_ENTITLEMENTS = SpaceEyePlus/space_eye_plus.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 2.0.0;
+				CURRENT_PROJECT_VERSION = 202;
 				DEVELOPMENT_ASSET_PATHS = "\"SpaceEyePlus/Preview Content\"";
 				DEVELOPMENT_TEAM = NK3DCASTHZ;
 				ENABLE_APP_SANDBOX = YES;
@@ -541,13 +541,13 @@
 				INFOPLIST_FILE = SpaceEyePlus/Info.plist;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				INFOPLIST_KEY_NSPrincipalClass = "$(PRODUCT_MODULE_NAME).Application";
+				INFOPLIST_KEY_NSPrincipalClass = SpaceEye_.Application;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
-				MARKETING_VERSION = 2.0.0;
+				MARKETING_VERSION = 2.0.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.kydronepilot.spaceeye;
 				PRODUCT_NAME = "SpaceEye+";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -563,7 +563,7 @@
 				CODE_SIGN_ENTITLEMENTS = SpaceEyePlus/space_eye_plus.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 2.0.0;
+				CURRENT_PROJECT_VERSION = 202;
 				DEVELOPMENT_ASSET_PATHS = "\"SpaceEyePlus/Preview Content\"";
 				DEVELOPMENT_TEAM = NK3DCASTHZ;
 				ENABLE_APP_SANDBOX = YES;
@@ -573,13 +573,13 @@
 				INFOPLIST_FILE = SpaceEyePlus/Info.plist;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				INFOPLIST_KEY_NSPrincipalClass = "$(PRODUCT_MODULE_NAME).Application";
+				INFOPLIST_KEY_NSPrincipalClass = SpaceEye_.Application;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
-				MARKETING_VERSION = 2.0.0;
+				MARKETING_VERSION = 2.0.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.kydronepilot.spaceeye;
 				PRODUCT_NAME = "SpaceEye+";
 				SWIFT_EMIT_LOC_STRINGS = YES;

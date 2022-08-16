@@ -14,6 +14,8 @@ func setWallpaper(shouldDownload: Bool = true) {
     let viewId: Int = defaults.integer(forKey: "selectedViewId")
     let viewUrl: Optional<String> = defaults.string(forKey: "selectedViewUrl")
     let viewScaling: ImageScaling = ImageScaling.init(rawValue: defaults.string(forKey: "selectedViewScaling") ?? "fill")!
+    let filenameCounter = defaults.integer(forKey: "filenameCounter_\(viewId)")
+    print("Filename counter: \(filenameCounter)")
 //    let updateInterval: Int = defaults.integer(forKey: "updateInterval") != 0 ? defaults.integer(forKey: "updateInterval") : 20 * 60
 //    let updateInterval = updateInterval != 0 ? updateInterval : 20 * 60
 
@@ -33,7 +35,7 @@ func setWallpaper(shouldDownload: Bool = true) {
                                         create: false)
             print(documentsURL)
 //            let unixTimestamp = Int(Date().timeIntervalSince1970)
-            let savedURL = documentsURL.appendingPathComponent("\(viewId).jpg")
+            let savedURL = documentsURL.appendingPathComponent("\(viewId)-\(filenameCounter).jpg")
 //            try? FileManager.default.removeItem(at: savedURL)
 //            try FileManager.default.moveItem(at: fileURL, to: savedURL)
 //            savedURL.ex
@@ -102,8 +104,12 @@ func setWallpaper(shouldDownload: Bool = true) {
                                             create: false)
                 print(documentsURL)
     //            let unixTimestamp = Int(Date().timeIntervalSince1970)
-                let savedURL = documentsURL.appendingPathComponent("\(viewId).jpg")
-                try? FileManager.default.removeItem(at: savedURL)
+                let oldSavedURL = documentsURL.appendingPathComponent("\(viewId)-\(filenameCounter).jpg")
+                try? FileManager.default.removeItem(at: oldSavedURL)
+                let filenameCounter = filenameCounter + 1
+                defaults.set(filenameCounter, forKey: "filenameCounter_\(viewId)")
+                let savedURL = documentsURL.appendingPathComponent("\(viewId)-\(filenameCounter).jpg")
+//                try? FileManager.default.removeItem(at: savedURL)
                 try FileManager.default.moveItem(at: fileURL, to: savedURL)
                 print(savedURL)
 
