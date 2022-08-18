@@ -121,7 +121,7 @@ struct SatelliteViewTile: View {
 //            Divider()
             VStack {
                 Text(satelliteDetail.name).font(.callout).foregroundColor(.gray)
-                Text(viewDetail.name).font(.title2)
+                Text(NSLocalizedString(viewDetail.name, comment: "View name")).font(.title2)
             }.frame(width: 200).padding(.leading, 10)
 //            Text(title)
 //                .multilineTextAlignment(.center)

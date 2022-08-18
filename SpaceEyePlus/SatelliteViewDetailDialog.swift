@@ -29,7 +29,7 @@ struct SatelliteViewDetailDialog: View {
         intervalFormatter.allowedUnits = [.minute, .hour]
 
         return VStack {
-            Text(viewName).font(.largeTitle)
+            Text(NSLocalizedString(viewName, comment: "View name")).font(.largeTitle)
             Text(satelliteName).font(.headline).foregroundColor(.gray)
             Divider()
             HStack {

@@ -22,6 +22,7 @@
 		4C33755928A2DEF7006A3701 /* ServiceManagement.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4C33755828A2DEF7006A3701 /* ServiceManagement.framework */; };
 		4C33755B28A2F9C0006A3701 /* Application.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C33755A28A2F9C0006A3701 /* Application.swift */; };
 		4C33755E28A42CE4006A3701 /* SatelliteThumbnailImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C33755D28A42CE4006A3701 /* SatelliteThumbnailImage.swift */; };
+		4CE7ECB928AEB60F00B7BE5C /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 4CE7ECB728AEB60F00B7BE5C /* Localizable.strings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -79,6 +80,8 @@
 		4C33755C28A3ED68006A3701 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		4C33755D28A42CE4006A3701 /* SatelliteThumbnailImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SatelliteThumbnailImage.swift; sourceTree = "<group>"; };
 		4C33755F28A55187006A3701 /* app_store_info.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = app_store_info.md; sourceTree = "<group>"; };
+		4CE7ECB828AEB60F00B7BE5C /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		4CE7ECBB28AEB83900B7BE5C /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -143,6 +146,7 @@
 			isa = PBXGroup;
 			children = (
 				4C33753B28A164BF006A3701 /* Info.plist */,
+				4CE7ECB728AEB60F00B7BE5C /* Localizable.strings */,
 				4C33750C28A095D1006A3701 /* AppDelegate.swift */,
 				4C33750E28A095D1006A3701 /* ContentView.swift */,
 				4C33751028A095D2006A3701 /* Assets.xcassets */,
@@ -306,6 +310,7 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
+				"zh-Hans",
 				Base,
 			);
 			mainGroup = 4C33750028A095D1006A3701;
@@ -327,6 +332,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				4C33751428A095D2006A3701 /* Preview Assets.xcassets in Resources */,
+				4CE7ECB928AEB60F00B7BE5C /* Localizable.strings in Resources */,
 				4C33751128A095D2006A3701 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -408,6 +414,18 @@
 			targetProxy = 4C33752528A095D2006A3701 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		4CE7ECB728AEB60F00B7BE5C /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				4CE7ECB828AEB60F00B7BE5C /* zh-Hans */,
+				4CE7ECBB28AEB83900B7BE5C /* en */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
 		4C33752C28A095D2006A3701 /* Debug */ = {
