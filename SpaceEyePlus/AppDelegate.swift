@@ -97,6 +97,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
 
     func applicationWillTerminate(_ notification: Notification) {
         NSWorkspace.shared.notificationCenter.removeObserver(self)
+        NotificationCenter.default.removeObserver(self)
     }
 
  func applicationDidFinishLaunching(_ notification: Notification) {
@@ -151,6 +152,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
 //     NSWorkspace.shared.notificationCenter.addObserver(forName: , object: , queue: , using: )
      NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(self.onNotificationTrigger), name: NSWorkspace.activeSpaceDidChangeNotification, object: nil)
      NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(self.onNotificationTriggerForceDownload), name: NSWorkspace.screensDidWakeNotification, object: nil)
+     NotificationCenter.default.addObserver(self, selector: #selector(self.onNotificationTrigger), name: NSApplication.didChangeScreenParametersNotification, object: nil)
 
      let contentView = ContentView(setPopoverDismissable: { dismissble in
          print("popover dismissable change: \(dismissble)")
