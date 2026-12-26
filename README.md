@@ -2,6 +2,8 @@
 
 Live satellite imagery of the Earth as your Mac's desktop wallpaper.
 
+![SpaceEye on a Mac desktop: a live view of the continental US as the wallpaper, with the app's window open under its menu bar icon](docs/screenshot.jpg)
+
 SpaceEye lives in the menu bar. Pick a view of the Earth, and it keeps your desktop up to date
 with the latest image from geostationary weather satellites, every 15 to 20 minutes.
 
