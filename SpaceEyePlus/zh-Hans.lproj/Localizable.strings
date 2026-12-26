@@ -1,39 +1,121 @@
-/* No comment provided by engineer. */
-"20 minutes" = "20分钟";
+/* Menus */
+"Quit SpaceEye" = "退出 SpaceEye";
+"Edit" = "编辑";
+"Copy" = "拷贝";
+"Select All" = "全选";
 
-/* No comment provided by engineer. */
-"Backup mode" = "备份模式";
-
-/* No comment provided by engineer. */
-"Dismiss" = "关闭";
-
-/* No comment provided by engineer. */
+/* Buttons used on several pages */
+"Back" = "返回";
+"Cancel" = "取消";
 "Done" = "完成";
+"Delete" = "删除";
+"Try again" = "重试";
+"Settings" = "设置";
 
-/* No comment provided by engineer. */
-"Image taken:" = "拍摄的图像:";
+/* Gallery */
+"Refresh now" = "立即刷新";
+"Views to show" = "要显示的视图";
+"All" = "全部";
+"Full disk" = "全盘";
+"Regions" = "区域";
+"Custom" = "自定义";
+"Loading the views" = "正在加载视图";
+"Unable to load the satellite views" = "无法加载卫星视图";
+"Check your internet connection, then try again." = "请检查互联网连接，然后重试。";
+"No custom views yet" = "还没有自定义视图";
+"Crop any full disk view to the part of the Earth you want on your desktop." = "将任意全盘视图裁剪为你想在桌面上显示的地球区域。";
+"New view" = "新建视图";
+"Nothing to show" = "没有可显示的内容";
+"There are no views of this kind right now." = "目前没有这类视图。";
+"Backup image" = "备份图像";
+"Couldn’t load" = "无法加载";
+"Download the latest image" = "下载最新图像";
+"Change or delete this view" = "更改或删除此视图";
+"Image details" = "图像详细信息";
 
-/* No comment provided by engineer. */
-"Last downloaded:" = "最后下载:";
+/* How the view on the desktop is doing */
+"Choose a view for your desktop" = "为桌面选择一个视图";
+"Live" = "实时";
+"Downloading the latest image…" = "正在下载最新图像…";
+"Downloading the latest image… %lld%%" = "正在下载最新图像… %lld%%";
+"next image any moment" = "下一张图像即将更新";
+"next image later" = "下一张图像稍后更新";
+"next image in about %@" = "下一张图像约 %@后更新";
+"Updated just now" = "刚刚更新";
+"Updated %@ ago" = "%@前更新";
+"%lld min" = "%lld 分钟";
+"%lld hr" = "%lld 小时";
 
-/* No comment provided by engineer. */
-"Loading" = "正在加载";
-
-/* No comment provided by engineer. */
-"Nominal" = "正常";
-
-/* No comment provided by engineer. */
-"Quit" = "退出";
-
-/* No comment provided by engineer. */
-"Start on login" = "登录时开始";
-
-/* No comment provided by engineer. */
+/* Details of a view */
 "Status:" = "状态:";
-
-/* No comment provided by engineer. */
+"Nominal" = "正常";
+"Backup mode" = "备份模式";
+"Failed" = "失败";
+"A live image is currently unavailable, so one from a previous day is being shown instead." = "目前无法获取实时图像，因此显示的是前一天的图像。";
+"Failed to download the thumbnail (and likely the full sized image) for this view." = "无法下载此视图的缩略图（完整尺寸的图像可能也无法下载）。";
+"Image downloaded:" = "下载的图像:";
+"Image taken:" = "拍摄的图像:";
 "Updates every:" = "更新频率:";
 
+/* Custom views */
+"Custom %lld" = "自定义 %lld";
+"Custom view of %@" = "%@ 的自定义视图";
+"New custom view" = "新建自定义视图";
+"Edit custom view" = "编辑自定义视图";
+"Satellite" = "卫星";
+"Region to show" = "要显示的区域";
+"Couldn’t download the image" = "无法下载图像";
+"Drag the rectangle to move it, or its handles to resize it." = "拖移矩形以移动，或拖移控制点以调整大小。";
+"The wallpaper will be %lld × %lld pixels." = "墙纸将为 %lld × %lld 像素。";
+"Create view" = "创建视图";
+"Save changes" = "保存更改";
+"Unable to create the custom view. Please try again." = "无法创建自定义视图，请重试。";
+"Unable to save the custom view. Please try again." = "无法保存自定义视图，请重试。";
+"Delete %@?" = "删除“%@”？";
+"If this view is on your desktop, the wallpaper will go back to the Full Disk view from the same satellite." = "如果桌面正在显示此视图，墙纸将恢复为同一卫星的全盘视图。";
+
+/* Settings */
+"General" = "通用";
+"Start at login" = "登录时启动";
+"Theme" = "主题";
+"System" = "系统";
+"Light" = "浅色";
+"Dark" = "深色";
+"Full disk views" = "全盘视图";
+"Size on screen" = "屏幕上的大小";
+"Size of full disk views" = "全盘视图的大小";
+"How much of the screen a full disk view of the Earth takes up. It always stays clear of the menu bar and Dock." = "全盘地球视图在屏幕上所占的比例。它始终会避开菜单栏和程序坞。";
+"Show on" = "显示位置";
+"Where to show the wallpaper" = "墙纸的显示位置";
+"All displays and desktops" = "所有显示器和桌面";
+"All displays" = "所有显示器";
+"Only the ones I choose" = "仅我选择的";
+"Display %lld" = "显示器 %lld";
+"Show on %@" = "在“%@”上显示";
+"Add the desktop you are on now" = "添加当前所在的桌面";
+"Show on this desktop" = "在此桌面上显示";
+"Only desktops (Spaces) already showing SpaceEye are kept up to date. To add the desktop you are on, pick a view or use the button above. To remove one, give it another wallpaper in System Settings." = "只有已在显示 SpaceEye 的桌面（空间）才会保持更新。要添加当前所在的桌面，请选择一个视图或使用上方的按钮。要移除某个桌面，请在“系统设置”中为它设定其他墙纸。";
+"Only desktops (Spaces) already showing SpaceEye are kept up to date. To add the desktop you are on, pick a view or use the button above. To remove one, give it another wallpaper in System Preferences." = "只有已在显示 SpaceEye 的桌面（空间）才会保持更新。要添加当前所在的桌面，请选择一个视图或使用上方的按钮。要移除某个桌面，请在“系统偏好设置”中为它设定其他墙纸。";
+"A display that is turned off keeps the wallpaper it has until you choose another one for it." = "已关闭的显示器会保留现有墙纸，直到你为它选择其他墙纸。";
+"About" = "关于";
+"Version %@" = "版本 %@";
+"Acknowledgements" = "致谢";
+"Special thanks to NOAA STAR and the Regional and Mesoscale Meteorology Branch (RAMMB) of NOAA/NESDIS (located at Colorado State University) for providing the original satellite imagery." = "特别感谢 NOAA STAR 以及 NOAA/NESDIS 区域与中尺度气象处（RAMMB，位于科罗拉多州立大学）提供原始卫星图像。";
+"Report a bug" = "报告问题";
+"Copyright © 2022 Michael Galliers." = "版权所有 © 2022 Michael Galliers。";
+
+/* First run */
+"SpaceEye lives up here, in your menu bar" = "SpaceEye 就在上方的菜单栏中";
+"Your desktop is now live" = "你的桌面已实时更新";
+"Welcome to SpaceEye" = "欢迎使用 SpaceEye";
+"SpaceEye picked a view of the Earth for your time zone and keeps it up to date in the background. Change it any time." = "SpaceEye 已根据你的时区选择了一个地球视图，并会在后台保持更新。你可以随时更改。";
+"Pick a view of the Earth, and SpaceEye keeps it on your desktop, always up to date with the latest image from space." = "选择一个地球视图，SpaceEye 会将它显示在你的桌面上，并始终保持为来自太空的最新图像。";
+"Choose another" = "选择其他视图";
+"Keep the view live after a restart" = "重新启动后继续保持视图更新";
+"Light, dark, or the same as your Mac" = "浅色、深色，或与 Mac 保持一致";
+"Get Started" = "开始使用";
+
+/* Names of the views in the satellite config */
 "Continental US" = "美国大陆";
 "Full Disk" = "全盘";
 "Northern Pacific" = "北太平洋";

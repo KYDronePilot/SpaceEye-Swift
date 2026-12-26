@@ -15,7 +15,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "4C33750828A095D1006A3701"
-               BuildableName = "SpaceEye+.app"
+               BuildableName = "SpaceEye.app"
                BlueprintName = "SpaceEyePlus"
                ReferencedContainer = "container:SpaceEyePlus.xcodeproj">
             </BuildableReference>
@@ -80,7 +80,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "4C33750828A095D1006A3701"
-            BuildableName = "SpaceEye+.app"
+            BuildableName = "SpaceEye.app"
             BlueprintName = "SpaceEyePlus"
             ReferencedContainer = "container:SpaceEyePlus.xcodeproj">
          </BuildableReference>
@@ -97,7 +97,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "4C33750828A095D1006A3701"
-            BuildableName = "SpaceEye+.app"
+            BuildableName = "SpaceEye.app"
             BlueprintName = "SpaceEyePlus"
             ReferencedContainer = "container:SpaceEyePlus.xcodeproj">
          </BuildableReference>
