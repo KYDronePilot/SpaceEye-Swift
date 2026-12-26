@@ -1,39 +1,121 @@
-/* No comment provided by engineer. */
-"20 minutes" = "20 minutes";
+/* Menus */
+"Quit SpaceEye" = "Quit SpaceEye";
+"Edit" = "Edit";
+"Copy" = "Copy";
+"Select All" = "Select All";
 
-/* No comment provided by engineer. */
-"Backup mode" = "Backup mode";
-
-/* No comment provided by engineer. */
-"Dismiss" = "Dismiss";
-
-/* No comment provided by engineer. */
+/* Buttons used on several pages */
+"Back" = "Back";
+"Cancel" = "Cancel";
 "Done" = "Done";
+"Delete" = "Delete";
+"Try again" = "Try again";
+"Settings" = "Settings";
 
-/* No comment provided by engineer. */
-"Image taken:" = "Image taken:";
+/* Gallery */
+"Refresh now" = "Refresh now";
+"Views to show" = "Views to show";
+"All" = "All";
+"Full disk" = "Full disk";
+"Regions" = "Regions";
+"Custom" = "Custom";
+"Loading the views" = "Loading the views";
+"Unable to load the satellite views" = "Unable to load the satellite views";
+"Check your internet connection, then try again." = "Check your internet connection, then try again.";
+"No custom views yet" = "No custom views yet";
+"Crop any full disk view to the part of the Earth you want on your desktop." = "Crop any full disk view to the part of the Earth you want on your desktop.";
+"New view" = "New view";
+"Nothing to show" = "Nothing to show";
+"There are no views of this kind right now." = "There are no views of this kind right now.";
+"Backup image" = "Backup image";
+"Couldn’t load" = "Couldn’t load";
+"Download the latest image" = "Download the latest image";
+"Change or delete this view" = "Change or delete this view";
+"Image details" = "Image details";
 
-/* No comment provided by engineer. */
-"Last downloaded:" = "Last downloaded:";
+/* How the view on the desktop is doing */
+"Choose a view for your desktop" = "Choose a view for your desktop";
+"Live" = "Live";
+"Downloading the latest image…" = "Downloading the latest image…";
+"Downloading the latest image… %lld%%" = "Downloading the latest image… %lld%%";
+"next image any moment" = "next image any moment";
+"next image later" = "next image later";
+"next image in about %@" = "next image in about %@";
+"Updated just now" = "Updated just now";
+"Updated %@ ago" = "Updated %@ ago";
+"%lld min" = "%lld min";
+"%lld hr" = "%lld hr";
 
-/* No comment provided by engineer. */
-"Loading" = "Loading";
-
-/* No comment provided by engineer. */
-"Nominal" = "Nominal";
-
-/* No comment provided by engineer. */
-"Quit" = "Quit";
-
-/* No comment provided by engineer. */
-"Start on login" = "Start on login";
-
-/* No comment provided by engineer. */
+/* Details of a view */
 "Status:" = "Status:";
-
-/* No comment provided by engineer. */
+"Nominal" = "Nominal";
+"Backup mode" = "Backup mode";
+"Failed" = "Failed";
+"A live image is currently unavailable, so one from a previous day is being shown instead." = "A live image is currently unavailable, so one from a previous day is being shown instead.";
+"Failed to download the thumbnail (and likely the full sized image) for this view." = "Failed to download the thumbnail (and likely the full sized image) for this view.";
+"Image downloaded:" = "Image downloaded:";
+"Image taken:" = "Image taken:";
 "Updates every:" = "Updates every:";
 
+/* Custom views */
+"Custom %lld" = "Custom %lld";
+"Custom view of %@" = "Custom view of %@";
+"New custom view" = "New custom view";
+"Edit custom view" = "Edit custom view";
+"Satellite" = "Satellite";
+"Region to show" = "Region to show";
+"Couldn’t download the image" = "Couldn’t download the image";
+"Drag the rectangle to move it, or its handles to resize it." = "Drag the rectangle to move it, or its handles to resize it.";
+"The wallpaper will be %lld × %lld pixels." = "The wallpaper will be %lld × %lld pixels.";
+"Create view" = "Create view";
+"Save changes" = "Save changes";
+"Unable to create the custom view. Please try again." = "Unable to create the custom view. Please try again.";
+"Unable to save the custom view. Please try again." = "Unable to save the custom view. Please try again.";
+"Delete %@?" = "Delete %@?";
+"If this view is on your desktop, the wallpaper will go back to the Full Disk view from the same satellite." = "If this view is on your desktop, the wallpaper will go back to the Full Disk view from the same satellite.";
+
+/* Settings */
+"General" = "General";
+"Start at login" = "Start at login";
+"Theme" = "Theme";
+"System" = "System";
+"Light" = "Light";
+"Dark" = "Dark";
+"Full disk views" = "Full disk views";
+"Size on screen" = "Size on screen";
+"Size of full disk views" = "Size of full disk views";
+"How much of the screen a full disk view of the Earth takes up. It always stays clear of the menu bar and Dock." = "How much of the screen a full disk view of the Earth takes up. It always stays clear of the menu bar and Dock.";
+"Show on" = "Show on";
+"Where to show the wallpaper" = "Where to show the wallpaper";
+"All displays and desktops" = "All displays and desktops";
+"All displays" = "All displays";
+"Only the ones I choose" = "Only the ones I choose";
+"Display %lld" = "Display %lld";
+"Show on %@" = "Show on %@";
+"Add the desktop you are on now" = "Add the desktop you are on now";
+"Show on this desktop" = "Show on this desktop";
+"Only desktops (Spaces) already showing SpaceEye are kept up to date. To add the desktop you are on, pick a view or use the button above. To remove one, give it another wallpaper in System Settings." = "Only desktops (Spaces) already showing SpaceEye are kept up to date. To add the desktop you are on, pick a view or use the button above. To remove one, give it another wallpaper in System Settings.";
+"Only desktops (Spaces) already showing SpaceEye are kept up to date. To add the desktop you are on, pick a view or use the button above. To remove one, give it another wallpaper in System Preferences." = "Only desktops (Spaces) already showing SpaceEye are kept up to date. To add the desktop you are on, pick a view or use the button above. To remove one, give it another wallpaper in System Preferences.";
+"A display that is turned off keeps the wallpaper it has until you choose another one for it." = "A display that is turned off keeps the wallpaper it has until you choose another one for it.";
+"About" = "About";
+"Version %@" = "Version %@";
+"Acknowledgements" = "Acknowledgements";
+"Special thanks to NOAA STAR and the Regional and Mesoscale Meteorology Branch (RAMMB) of NOAA/NESDIS (located at Colorado State University) for providing the original satellite imagery." = "Special thanks to NOAA STAR and the Regional and Mesoscale Meteorology Branch (RAMMB) of NOAA/NESDIS (located at Colorado State University) for providing the original satellite imagery.";
+"Report a bug" = "Report a bug";
+"Copyright © 2022 Michael Galliers." = "Copyright © 2022 Michael Galliers.";
+
+/* First run */
+"SpaceEye lives up here, in your menu bar" = "SpaceEye lives up here, in your menu bar";
+"Your desktop is now live" = "Your desktop is now live";
+"Welcome to SpaceEye" = "Welcome to SpaceEye";
+"SpaceEye picked a view of the Earth for your time zone and keeps it up to date in the background. Change it any time." = "SpaceEye picked a view of the Earth for your time zone and keeps it up to date in the background. Change it any time.";
+"Pick a view of the Earth, and SpaceEye keeps it on your desktop, always up to date with the latest image from space." = "Pick a view of the Earth, and SpaceEye keeps it on your desktop, always up to date with the latest image from space.";
+"Choose another" = "Choose another";
+"Keep the view live after a restart" = "Keep the view live after a restart";
+"Light, dark, or the same as your Mac" = "Light, dark, or the same as your Mac";
+"Get Started" = "Get Started";
+
+/* Names of the views in the satellite config */
 "Continental US" = "Continental US";
 "Full Disk" = "Full Disk";
 "Northern Pacific" = "Northern Pacific";

@@ -1,4 +1,4 @@
-# SpaceEye+
+# SpaceEye
 
 ## Functional requirements
 

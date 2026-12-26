@@ -1,191 +1,340 @@
 //
-//  space_eye_plusApp.swift
+//  AppDelegate.swift
 //  SpaceEyePlus
 //
 //  Created by Michael Galliers on 8/7/22.
 //
 
-import SwiftUI
 import Cocoa
-import ServiceManagement
+import os
+import SwiftUI
 
-//extension Notification.Name {
-//    static let killLauncher = Notification.Name("killLauncher")
-//}
-
-//@main
-//struct space_eye_plusApp: App {
-//    @NSApplicationDelegateAdaptor(AppDelegate.self)
-//    private var appDelegate
-//
-//    init() {
-//    }
-//
-////    var body: some Scene {
-////        WindowGroup {
-//////            ContentView().frame(width: 550, height: 600)
-////            Text("Ello")
-////        }
-////    }
-//}
-
-//@NSApplicationMain
 @main
+@MainActor
 class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
+    /// How long to wait after the displays change before updating the wallpaper, as changes
+    /// tend to come several at a time (in seconds)
+    private static let displayChangeDelay: TimeInterval = 0.2
 
-//  private var menuExtrasConfigurator: MacExtrasConfigurator?
+    private let log = Logger.app("app")
 
-   var popover: NSPopover!
-   var statusBarItem: NSStatusItem!
-   private var window: NSWindow!
-    var popoverDismissable: Bool = true
+    private var statusItem: NSStatusItem!
+    private var popover: NSPopover!
+    private var model: AppModel!
+    private var feedback: FeedbackController!
 
-//    @State var popoverVisible: Bool = false
+    private var heartbeat: Timer?
+    private var displayUpdate: Task<Void, Never>?
+    private var isScreenLocked = false
+    private var appearanceObservation: NSKeyValueObservation?
 
- // MARK: - NSApplicationDelegate
-   @objc func togglePopover(_ sender: AnyObject?) {
-       if let button = self.statusBarItem.button {
-           if self.popover.isShown {
-               self.popover.performClose(sender)
-           } else {
-               self.popover.show(relativeTo: button.bounds, of: button, preferredEdge: NSRectEdge.minY)
-//               popoverVisible = true
-               NSApplication.shared.activate(ignoringOtherApps: true)
-           }
-       }
-       print("Toggling popover")
-   }
+    // MARK: Starting and stopping
 
-    func popoverShouldClose(_ popover: NSPopover) -> Bool {
-        print("popoverShouldClose called: \(popoverDismissable)")
-//        popoverVisible = !popoverDismissable
-        return popoverDismissable
-    }
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        log.info("Starting SpaceEye \(AppConstants.appVersion, privacy: .public)")
+        NSApp.mainMenu = makeMainMenu()
 
-    func setStartOnLogin(_ shouldStart: Bool) {
-        print("Should start on login: \(shouldStart)")
-        SMLoginItemSetEnabled("com.kydronepilot.SpaceEyePlusLauncher" as CFString, shouldStart)
-    }
+        let model = AppModel()
+        self.model = model
+        feedback = FeedbackController(isWindowOpen: { [weak self] in
+            self?.popover.isShown ?? false
+        })
+        setUpStatusItem()
+        setUpPopover()
+        followTheme()
 
-    @objc func onNotificationTrigger() {
-//        let defaults = UserDefaults.standard
-//        defaults.register(defaults: ["selectedViewId": -1])
-//        let viewId: Int = defaults.integer(forKey: "selectedViewId")
-//        let viewUrl: Optional<String> = defaults.string(forKey: "selectedViewUrl")
-//        let viewScaling: ImageScaling = ImageScaling.init(rawValue: defaults.string(forKey: "selectedViewScaling") ?? "fill")!
-        setWallpaper(shouldDownload: false)
-        print("notification trigger, update triggered")
-//        if viewId != -1 && viewUrl != nil {
-//            setWallpaper()
-//            print("space changed, update triggered")
-//        }
-    }
+        LoginItem.setEnabled(AppConfigStore.startOnLogin)
+        observeSystem()
+        startHeartbeat()
 
-    @objc func onNotificationTriggerForceDownload() {
-//        let defaults = UserDefaults.standard
-//        defaults.register(defaults: ["selectedViewId": -1])
-//        let viewId: Int = defaults.integer(forKey: "selectedViewId")
-//        let viewUrl: Optional<String> = defaults.string(forKey: "selectedViewUrl")
-//        let viewScaling: ImageScaling = ImageScaling.init(rawValue: defaults.string(forKey: "selectedViewScaling") ?? "fill")!
-        setWallpaper()
-        print("notification trigger, update triggered")
-//        if viewId != -1 && viewUrl != nil {
-//            setWallpaper()
-//            print("space changed, update triggered")
-//        }
+        if AppConfigStore.firstRun {
+            beginOnboarding()
+        }
+        Task {
+            await model.start()
+        }
+        // Update the wallpaper, choosing a view for a new user first
+        Task {
+            await DefaultViewChooser.ensureDefaultView()
+            await WallpaperManager.shared.update(initiator: .user)
+        }
     }
 
     func applicationWillTerminate(_ notification: Notification) {
+        heartbeat?.invalidate()
+        displayUpdate?.cancel()
         NSWorkspace.shared.notificationCenter.removeObserver(self)
+        DistributedNotificationCenter.default().removeObserver(self)
         NotificationCenter.default.removeObserver(self)
     }
 
- func applicationDidFinishLaunching(_ notification: Notification) {
-     // Initial background update on start
-     let defaults = UserDefaults.standard
-     defaults.register(defaults: ["selectedViewId": -1])
-//     let viewId: Int = defaults.integer(forKey: "selectedViewId")
-//     let viewUrl: Optional<String> = defaults.string(forKey: "selectedViewUrl")
-//     let viewScaling: ImageScaling = ImageScaling.init(rawValue: defaults.string(forKey: "selectedViewScaling") ?? "fill")!
-     setWallpaper()
-     print("view auto triggered")
-//     if viewId != -1 && viewUrl != nil {
-            
-//     }
+    /// Called when the app is opened while it is already running.
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        showPopover()
+        return false
+    }
 
-//      let launcherAppId = "com.kydronepilot.SpaceEyePlusLauncher"
-//      let runningApps = NSWorkspace.shared.runningApplications
-//      let isRunning = !runningApps.filter { $0.bundleIdentifier == launcherAppId }.isEmpty
- 
-//      SMLoginItemSetEnabled(launcherAppId as CFString, true)
-     setStartOnLogin(defaults.bool(forKey: "startOnLogin"))
- 
-//      if isRunning {
-//          DistributedNotificationCenter.default().post(name: .killLauncher, object: Bundle.main.bundleIdentifier!)
-//      }
+    /// Make the menus of the app. They are only seen while a new user is shown around, but
+    /// their shortcuts always work while the window is open.
+    private func makeMainMenu() -> NSMenu {
+        let mainMenu = NSMenu()
 
-     // Subsequent background updates
-     let _ = Timer.scheduledTimer(withTimeInterval: 20 * 60, repeats: true) { timer in
-//         (NSApplication.shared.delegate as! AppDelegate).popover.isShown
-//         print("Is popover visible: \(self.popover.isShown)")
-//         print("Cache cleared")
-//         URLCache.shared.removeAllCachedResponses()
-//         let defaults = UserDefaults.standard
-//         defaults.register(defaults: ["selectedViewId": -1])
-//         let viewId: Int = defaults.integer(forKey: "selectedViewId")
-//         let viewUrl: Optional<String> = defaults.string(forKey: "selectedViewUrl")
-//         let viewScaling: ImageScaling = ImageScaling.init(rawValue: defaults.string(forKey: "selectedViewScaling") ?? "fill")!
-         setWallpaper()
-         print("view auto triggered")
-//         if viewId != -1 && viewUrl != nil {
-//             setWallpaper(url: viewUrl!, viewId: viewId, scaling: viewScaling)
-//             print("view auto triggered")
-//         }
-//            print(viewId)
-//            print(viewUrl)
-//            print(viewScaling)
-//            defaults.set(viewDetail.id, forKey: "selectedViewId")
-//            defaults.set(viewDetail.imageSources[2].url, forKey: "selectedViewUrl")
-//            defaults.set(viewDetail.imageSources[2].defaultScaling, forKey: "selectedViewScaling")
-     }
+        let appMenu = NSMenu()
+        appMenu.addItem(
+            withTitle: L("Quit SpaceEye"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"
+        )
+        let appItem = NSMenuItem()
+        appItem.submenu = appMenu
+        mainMenu.addItem(appItem)
 
-//     NSWorkspace.shared.notificationCenter.addObserver(forName: , object: , queue: , using: )
-     NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(self.onNotificationTrigger), name: NSWorkspace.activeSpaceDidChangeNotification, object: nil)
-     NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(self.onNotificationTriggerForceDownload), name: NSWorkspace.screensDidWakeNotification, object: nil)
-     NotificationCenter.default.addObserver(self, selector: #selector(self.onNotificationTrigger), name: NSApplication.didChangeScreenParametersNotification, object: nil)
+        let editMenu = NSMenu(title: L("Edit"))
+        editMenu.addItem(withTitle: L("Copy"), action: #selector(NSText.copy(_:)), keyEquivalent: "c")
+        editMenu.addItem(withTitle: L("Select All"), action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
+        let editItem = NSMenuItem()
+        editItem.submenu = editMenu
+        mainMenu.addItem(editItem)
 
-     let contentView = ContentView(setPopoverDismissable: { dismissble in
-         print("popover dismissable change: \(dismissble)")
-         self.popoverDismissable = dismissble
-     }, setStartOnLogin: setStartOnLogin).frame(width: 550, height: 600)
+        return mainMenu
+    }
 
-//     window = NSWindow(
-//         contentRect: NSRect(x: 0, y: 0, width: 480, height: 300),
-//         styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
-//         backing: .buffered, defer: false)
-//     window.center()
-//     window.setFrameAutosaveName("Main Window")
-//     window.contentView = NSHostingView(rootView: contentView)
-//     window.contentView?.postsFrameChangedNotifications = true
-//     window.makeKeyAndOrderFront(self)
+    // MARK: Window
 
-//    menuExtrasConfigurator = .init()
-     let popover = NSPopover()
-     popover.contentSize = NSSize(width: 400, height: 400)
-     popover.behavior = .transient
-     popover.contentViewController = NSHostingController(rootView: contentView)
-     popover.delegate = self
-     self.popover = popover
+    private func setUpStatusItem() {
+        statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+        if let button = statusItem.button {
+            // A template image, which macOS colors to suit the menu bar
+            let image = NSImage(named: "MenuBarIcon")
+            image?.isTemplate = true
+            image?.accessibilityDescription = "SpaceEye"
+            button.image = image
+            button.target = self
+            button.action = #selector(togglePopover(_:))
+        }
+    }
 
-     // Create the status item
-     self.statusBarItem = NSStatusBar.system.statusItem(withLength: CGFloat(NSStatusItem.variableLength))
+    private func setUpPopover() {
+        let popover = NSPopover()
+        popover.contentSize = NSSize(width: WINDOW_WIDTH, height: WINDOW_HEIGHT)
+        popover.behavior = .transient
+        popover.contentViewController = NSHostingController(rootView: RootView(model: model))
+        popover.delegate = self
+        self.popover = popover
+    }
 
-     if let button = self.statusBarItem.button {
-         button.image = NSImage(systemSymbolName: "eye", accessibilityDescription: "")
-//          NSImage(systemSymbolName: "eye")
-         button.action = #selector(togglePopover(_:))
-     }
-//      print(popover.contentViewController?.view)
-//      popover.contentViewController?.view.window?.makeKey()
- }
+    @objc private func togglePopover(_ sender: Any?) {
+        if popover.isShown {
+            popover.performClose(sender)
+        } else {
+            showPopover()
+        }
+    }
+
+    /// Open the window under the app's icon in the menu bar.
+    private func showPopover() {
+        guard let button = statusItem.button, !popover.isShown else {
+            return
+        }
+        // On a small screen, the window is no taller than there is room for
+        let screen = button.window?.screen ?? NSScreen.main
+        let height = getWindowHeight(workAreaHeight: screen.map { Double($0.visibleFrame.height) } ?? WINDOW_HEIGHT)
+        model.windowHeight = height
+        popover.contentSize = NSSize(width: WINDOW_WIDTH, height: height)
+        popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
+        updateWindowAppearance()
+        NSApp.activate(ignoringOtherApps: true)
+        if let window = popover.contentViewController?.view.window {
+            window.makeKey()
+            // Nothing is picked out for the keyboard until the user reaches for it
+            window.makeFirstResponder(nil)
+        }
+    }
+
+    // MARK: Theme
+
+    /// Give the app the theme the user chose, now and whenever they choose another.
+    private func followTheme() {
+        model.onThemeChange = { [weak self] theme in
+            self?.applyTheme(theme)
+        }
+        applyTheme(model.theme)
+        // While the app follows the system, it changes when the system does
+        appearanceObservation = NSApp.observe(\.effectiveAppearance) { [weak self] _, _ in
+            DispatchQueue.main.async {
+                self?.updateWindowAppearance()
+            }
+        }
+    }
+
+    /// Make the app light, dark, or as the system is.
+    private func applyTheme(_ theme: ThemeChoice) {
+        log.info("Theme: \(theme.rawValue, privacy: .public)")
+        switch theme {
+        case .system:
+            NSApp.appearance = nil
+        case .light:
+            NSApp.appearance = NSAppearance(named: .aqua)
+        case .dark:
+            NSApp.appearance = NSAppearance(named: .darkAqua)
+        }
+        updateWindowAppearance()
+    }
+
+    /// Give the window the appearance of the app.
+    ///
+    /// Left to itself, the window takes after the menu bar it hangs from, which is light or
+    /// dark to suit the wallpaper rather than as the app or the system is set.
+    private func updateWindowAppearance() {
+        let isDark = NSApp.effectiveAppearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
+        let appearance = NSAppearance(named: isDark ? .darkAqua : .aqua)
+        if popover.appearance?.name != appearance?.name {
+            popover.appearance = appearance
+        }
+        // While the window is open, what it is drawn on only changes with the window itself
+        if let window = popover.contentViewController?.view.window, window.appearance?.name != appearance?.name {
+            window.appearance = appearance
+        }
+    }
+
+    func popoverDidShow(_ notification: Notification) {
+        log.debug("Window opened")
+        model.windowDidShow()
+        feedback.handleWindowShown()
+    }
+
+    func popoverDidClose(_ notification: Notification) {
+        log.debug("Window closed")
+        model.windowDidHide()
+    }
+
+    // MARK: Onboarding
+
+    /// Show a new user around: open the window for them, and keep it open until they are done.
+    private func beginOnboarding() {
+        // The app has an icon in the Dock until then, so it can be found if the window is lost
+        NSApp.setActivationPolicy(.regular)
+        // The window stays open when the user clicks somewhere else
+        popover.behavior = .applicationDefined
+        model.onFinishOnboarding = { [weak self] in
+            self?.endOnboarding()
+        }
+        // Once the app's icon has taken its place in the menu bar
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { [weak self] in
+            self?.showPopover()
+        }
+    }
+
+    /// Go back to being an app that lives in the menu bar only.
+    private func endOnboarding() {
+        model.onFinishOnboarding = nil
+        NSApp.setActivationPolicy(.accessory)
+        // Losing the Dock icon takes the focus away from the app, which would close the window
+        // if it were closing on its own already
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in
+            guard let self = self else {
+                return
+            }
+            if self.popover.isShown {
+                NSApp.activate(ignoringOtherApps: true)
+                self.popover.contentViewController?.view.window?.makeKey()
+            }
+            self.popover.behavior = .transient
+        }
+    }
+
+    // MARK: Keeping the wallpaper up to date
+
+    /// Check whether there is anything to do, at a regular interval.
+    private func startHeartbeat() {
+        let timer = Timer(timeInterval: AppConstants.heartbeatInterval, repeats: true) { [weak self] _ in
+            Task { @MainActor in
+                await self?.runHeartbeat()
+            }
+        }
+        timer.tolerance = 5
+        RunLoop.main.add(timer, forMode: .common)
+        heartbeat = timer
+    }
+
+    private func runHeartbeat() async {
+        // Nobody is looking at the desktop while the screen is locked
+        guard !isScreenLocked else {
+            log.debug("Not updating from heartbeat because screen locked")
+            return
+        }
+        // A new user may not have a view yet, if one couldn't be chosen for them at startup
+        await DefaultViewChooser.ensureDefaultView()
+        await WallpaperManager.shared.update(initiator: .heartbeat)
+    }
+
+    /// Watch for the things that mean the wallpaper may need to be set again.
+    private func observeSystem() {
+        let workspace = NSWorkspace.shared.notificationCenter
+        workspace.addObserver(
+            self, selector: #selector(activeSpaceDidChange), name: NSWorkspace.activeSpaceDidChangeNotification,
+            object: nil
+        )
+        workspace.addObserver(
+            self, selector: #selector(systemDidWake), name: NSWorkspace.didWakeNotification, object: nil
+        )
+        workspace.addObserver(
+            self, selector: #selector(systemDidWake), name: NSWorkspace.screensDidWakeNotification, object: nil
+        )
+        NotificationCenter.default.addObserver(
+            self, selector: #selector(displaysDidChange), name: NSApplication.didChangeScreenParametersNotification,
+            object: nil
+        )
+        let distributed = DistributedNotificationCenter.default()
+        distributed.addObserver(
+            self, selector: #selector(screenDidLock), name: Notification.Name("com.apple.screenIsLocked"), object: nil
+        )
+        distributed.addObserver(
+            self, selector: #selector(screenDidUnlock), name: Notification.Name("com.apple.screenIsUnlocked"),
+            object: nil
+        )
+    }
+
+    /// Update the wallpaper because something about the displays changed, once the changes
+    /// have stopped coming.
+    private func updateForDisplayChange() {
+        displayUpdate?.cancel()
+        displayUpdate = Task {
+            try? await Task.sleep(nanoseconds: UInt64(Self.displayChangeDelay * 1_000_000_000))
+            guard !Task.isCancelled else {
+                return
+            }
+            await WallpaperManager.shared.update(initiator: .displayChangeWatcher)
+        }
+    }
+
+    @objc private func activeSpaceDidChange() {
+        log.debug("Active space changed")
+        // A request to show SpaceEye on the desktop the user was on isn't meant for this one
+        WallpaperManager.shared.cancelDesktopRequests()
+        // Done right away, as the user is looking at the desktop they moved to
+        displayUpdate?.cancel()
+        Task {
+            await WallpaperManager.shared.update(initiator: .displayChangeWatcher)
+        }
+    }
+
+    @objc private func displaysDidChange() {
+        log.debug("Displays changed")
+        model.refreshDisplayTargets()
+        updateForDisplayChange()
+    }
+
+    @objc private func systemDidWake() {
+        log.debug("System resumed")
+        updateForDisplayChange()
+    }
+
+    @objc private func screenDidLock() {
+        isScreenLocked = true
+    }
+
+    @objc private func screenDidUnlock() {
+        log.debug("Screen unlocked")
+        isScreenLocked = false
+        updateForDisplayChange()
+    }
 }
