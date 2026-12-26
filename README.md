@@ -114,3 +114,7 @@ NOAA/NESDIS (located at Colorado State University) for providing the satellite i
 
 If you find a bug or have a feature request, please create an issue on the
 [SpaceEye issues page](https://github.com/KYDronePilot/SpaceEye/issues).
+
+## License
+
+SpaceEye is released under the [MIT License](LICENSE).

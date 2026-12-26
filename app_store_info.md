@@ -16,16 +16,13 @@ How the fields work together:
 ### Name (30)
 
 ```
-SpaceEye: Live Earth Wallpaper
+SpaceEye: Satellite Wallpaper
 ```
-
-Alternatives: `SpaceEye - Satellite Wallpaper` (the name of the listing before SpaceEye+), or
-plain `SpaceEye`.
 
 ### Subtitle (30)
 
 ```
-Real-Time Satellite Desktop
+Live Earth on Your Desktop
 ```
 
 ### Keywords (100)
@@ -109,13 +106,13 @@ Not yet read by a native speaker.
 ### Name (30)
 
 ```
-SpaceEye：实时地球卫星壁纸
+SpaceEye：卫星壁纸
 ```
 
 ### Subtitle (30)
 
 ```
-气象卫星实时影像，装点你的桌面
+把实时地球放上你的桌面
 ```
 
 ### Keywords (100)
