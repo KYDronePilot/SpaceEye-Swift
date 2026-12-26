@@ -33,37 +33,11 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test:
-    name: Unit tests
-    runs-on: macos-26
-    steps:
-      - name: Check out Git repository
-        uses: actions/checkout@v7
-
-      - name: Show Xcode version
-        run: xcodebuild -version
-
-      - name: Run unit tests
-        # The UI tests are left out: they drive the real app, which changes the wallpaper
-        run: |
-          xcodebuild test \
-            -project SpaceEyePlus.xcodeproj \
-            -scheme SpaceEyePlus \
-            -destination "platform=macOS" \
-            -only-testing:SpaceEyePlusTests \
-            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM=
-
+  # One job, so that a run needs a single macOS runner: they are in short supply, and a job that
+  # isn't given one within 15 minutes is cancelled
   build:
-    name: Build (${{ matrix.name }})
+    name: Test and build
     runs-on: macos-26
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - arch: arm64
-            name: Apple Silicon
-          - arch: x86_64
-            name: Intel
     env:
       # Sign and notarize everything but pull requests
       SIGN: ${{ github.event_name != 'pull_request' }}
@@ -82,6 +56,16 @@ jobs:
             echo "::error::Tag $GITHUB_REF_NAME does not match the version of the app ($version)"
             exit 1
           fi
+
+      - name: Run unit tests
+        # The UI tests are left out: they drive the real app, which changes the wallpaper
+        run: |
+          xcodebuild test \
+            -project SpaceEyePlus.xcodeproj \
+            -scheme SpaceEyePlus \
+            -destination "platform=macOS" \
+            -only-testing:SpaceEyePlusTests \
+            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM=
 
       - name: Prepare for signing and notarization
         if: env.SIGN == 'true'
@@ -128,8 +112,11 @@ jobs:
             echo "NOTARY_ISSUER_ID=$API_KEY_ISSUER_ID"
           } >> "$GITHUB_ENV"
 
-      - name: Build
-        run: scripts/build-release.sh ${{ matrix.arch }}
+      - name: Build for Apple Silicon
+        run: scripts/build-release.sh arm64
+
+      - name: Build for Intel
+        run: scripts/build-release.sh x86_64
 
       - name: Remove the certificate and the API key
         if: always() && env.SIGN == 'true'
@@ -137,17 +124,24 @@ jobs:
           security delete-keychain "$RUNNER_TEMP/signing.keychain-db" || true
           rm -f "$RUNNER_TEMP"/AuthKey_*.p8
 
-      - name: Upload the zip
+      - name: Upload the zip for Apple Silicon
         uses: actions/upload-artifact@v7
         with:
-          name: SpaceEye-mac-${{ matrix.arch }}
-          path: dist/*.zip
+          name: SpaceEye-mac-apple-silicon
+          path: dist/*-apple-silicon.zip
+          if-no-files-found: error
+
+      - name: Upload the zip for Intel
+        uses: actions/upload-artifact@v7
+        with:
+          name: SpaceEye-mac-intel
+          path: dist/*-intel.zip
           if-no-files-found: error
 
   release:
     name: Draft release
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [test, build]
+    needs: build
     runs-on: ubuntu-latest
     permissions:
       contents: write
