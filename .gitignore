@@ -4,3 +4,7 @@ xcuserdata/
 ## Xcode 8 and earlier
 *.xcscmblueprint
 *.xccheckout
+
+## Build output
+build/
+dist/
