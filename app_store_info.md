@@ -34,7 +34,7 @@ weather,background,space,planet,globe,dynamic,cloud,view,storm,hurricane,noaa,go
 ### Promotional text (170)
 
 ```
-A live view of Earth on your Mac desktop: 13 views from 5 weather satellites, your own custom crops, every display, and a fresh image every 20 minutes.
+A live view of Earth on your Mac desktop: 19 views from 5 weather satellites, your own custom crops, every display, and a fresh image every 20 minutes.
 ```
 
 ### Description (4000)
@@ -45,9 +45,9 @@ SpaceEye puts live satellite imagery of the Earth on your desktop, and keeps it 
 Pick a view, and SpaceEye does the rest. Every 15 to 20 minutes it downloads the newest image from a weather satellite in geostationary orbit and makes it your wallpaper. Watch storms form, the sun rise over the ocean and night fall across the continents, almost as they happen.
 
 LIVE VIEWS FROM 5 WEATHER SATELLITES
-• 13 views of the Earth from GOES-East, GOES-West, Himawari-9, Meteosat-12 and Meteosat-9
+• 19 views of the Earth from GOES-East, GOES-West, Himawari-9, Meteosat-12 and Meteosat-9
 • Full disk views of the whole planet
-• Regional views: Continental US, US West Coast, Europe, Tropical Atlantic, Tropical Pacific, Northern Pacific and South America
+• Regional views: Continental US, US West Coast, South America, Europe, Africa, the Middle East and South Asia, East Asia, Southeast Asia, Australia, and the Atlantic and Pacific oceans
 • A view is picked for your time zone when you first open the app
 
 MAKE YOUR OWN VIEWS
@@ -81,6 +81,7 @@ Special thanks to NOAA STAR and the Regional and Mesoscale Meteorology Branch (R
 ```
 SpaceEye 3 is the biggest update yet. SpaceEye+ is now simply SpaceEye, with a new icon, and it is now free.
 
+• More of the Earth: 19 views in all, with new ones of Europe, Africa, the Middle East and South Asia, East Asia, Southeast Asia and Australia
 • Custom views: crop any full disk view to the part of the Earth you want on your desktop
 • Choose which displays and desktops show SpaceEye
 • Choose how large full disk views of the Earth are on your screen
@@ -118,13 +119,13 @@ SpaceEye：卫星壁纸
 ### Keywords (100)
 
 ```
-天气,气象,云图,卫星云图,太空,星球,动态壁纸,桌面背景,台风,风暴,高清,菜单栏,向日葵,GOES,NOAA,Himawari,Meteosat
+天气,气象,云图,卫星云图,太空,星球,动态壁纸,桌面背景,台风,风暴,高清,菜单栏,亚洲,东亚,东南亚,向日葵,GOES,NOAA,Himawari,Meteosat
 ```
 
 ### Promotional text (170)
 
 ```
-把实时地球影像放上你的 Mac 桌面：5 颗气象卫星的 13 个视图、自定义裁剪区域、支持所有显示器，每 20 分钟更新一次。
+把实时地球影像放上你的 Mac 桌面：5 颗气象卫星的 19 个视图、自定义裁剪区域、支持所有显示器，每 20 分钟更新一次。
 ```
 
 ### Description (4000)
@@ -135,9 +136,9 @@ SpaceEye 把实时的地球卫星影像设为你的桌面壁纸，并全天自�
 选好一个视图，其余的交给 SpaceEye。每隔 15 到 20 分钟，它会下载地球静止轨道气象卫星拍摄的最新图像并设为壁纸。风暴的形成、海上的日出、大陆上的夜幕降临，几乎同步呈现在你的桌面上。
 
 来自 5 颗气象卫星的实时视图
-• 13 个地球视图，来自 GOES-East、GOES-West、Himawari-9（向日葵 9 号）、Meteosat-12 和 Meteosat-9
+• 19 个地球视图，来自 GOES-East、GOES-West、Himawari-9（向日葵 9 号）、Meteosat-12 和 Meteosat-9
 • 展示整个星球的全盘视图
-• 区域视图：美国本土、美国西海岸、欧洲、热带大西洋、热带太平洋、北太平洋和南美洲
+• 区域视图：美国本土、美国西海岸、南美洲、欧洲、非洲、中东和南亚、东亚、东南亚、澳大利亚，以及大西洋和太平洋
 • 首次打开时，会根据你的时区选好一个视图
 
 创建你自己的视图
@@ -171,6 +172,7 @@ SpaceEye 没有广告，无需账户，也没有 App 内购买。源代码在 Gi
 ```
 SpaceEye 3 是迄今最大的一次更新。SpaceEye+ 现在更名为 SpaceEye，换上了新图标，并且免费。
 
+• 更多地球视图：共 19 个，新增欧洲、非洲、中东和南亚、东亚、东南亚和澳大利亚
 • 自定义视图：将任意全盘视图裁剪为你想在桌面上显示的地球区域
 • 选择在哪些显示器和桌面上显示 SpaceEye
 • 调整全盘视图中地球在屏幕上的大小

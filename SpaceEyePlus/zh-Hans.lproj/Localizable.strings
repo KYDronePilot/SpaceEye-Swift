@@ -116,10 +116,17 @@
 "Get Started" = "开始使用";
 
 /* Names of the views in the satellite config */
+"Australia" = "澳大利亚";
 "Continental US" = "美国大陆";
+"East Asia" = "东亚";
+"Europe" = "欧洲";
 "Full Disk" = "全盘";
+"Middle East & South Asia" = "中东和南亚";
+"Northern Africa" = "非洲北部";
 "Northern Pacific" = "北太平洋";
 "Northern South America" = "南美洲北部";
+"Southeast Asia" = "东南亚";
+"Southern Africa" = "非洲南部";
 "Southern South America" = "南美洲南部";
 "Tropical Atlantic" = "热带大西洋";
 "Tropical Pacific" = "热带太平洋";
