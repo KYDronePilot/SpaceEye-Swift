@@ -116,10 +116,17 @@
 "Get Started" = "Get Started";
 
 /* Names of the views in the satellite config */
+"Australia" = "Australia";
 "Continental US" = "Continental US";
+"East Asia" = "East Asia";
+"Europe" = "Europe";
 "Full Disk" = "Full Disk";
+"Middle East & South Asia" = "Middle East & South Asia";
+"Northern Africa" = "Northern Africa";
 "Northern Pacific" = "Northern Pacific";
 "Northern South America" = "Northern South America";
+"Southeast Asia" = "Southeast Asia";
+"Southern Africa" = "Southern Africa";
 "Southern South America" = "Southern South America";
 "Tropical Atlantic" = "Tropical Atlantic";
 "Tropical Pacific" = "Tropical Pacific";
