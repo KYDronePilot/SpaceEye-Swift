@@ -56,8 +56,9 @@ albums if they are there.
 - Images are kept in the app group container, which the app and the widget share: several widgets
   on the same view, and the app, download an image once.
 - In Low Data Mode a widget keeps the image it has.
-- A widget extension has little memory, so images are read at the size they are shown at rather
-  than at their full size.
+- iOS stops a widget that uses more than 30 MB of memory, which one of these images read whole
+  would do. So an image is read a band of rows at a time, straight into a copy at the size it
+  is shown at.
 
 The satellites, their views and the addresses of the images come from the same satellite config
 the Mac app reads. A copy ships with the app for before the first download.

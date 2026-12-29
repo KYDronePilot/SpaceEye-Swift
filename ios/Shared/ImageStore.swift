@@ -194,6 +194,11 @@ enum ImageStore {
 
     /// Read an image at the size it takes to show it in a space of `pixelSize`. An image that is
     /// to fill the space is cut to the shape of the space, so no more of it is kept than is seen.
+    ///
+    /// This is how a widget reads its image, and iOS stops a widget that uses more than 30 MB.
+    /// Read in one go, an image of 2400 by 1440 pixels takes 14 MB by itself, before the copy
+    /// at the size that is wanted. So the image is read a band of rows at a time, each band
+    /// drawn into the result as it is read, which takes little more memory than the result.
     static func image(at fileURL: URL, toShowIn pixelSize: CGSize, scaling: ScalingOption) -> UIImage? {
         let sourceOptions = [kCGImageSourceShouldCache: false] as CFDictionary
         guard let source = CGImageSourceCreateWithURL(fileURL as CFURL, sourceOptions),
@@ -205,26 +210,82 @@ enum ImageStore {
         let heightRatio = pixelSize.height / size.height
         // An image smaller than the space is left as it is, and enlarged when shown
         let scale = min(1, scaling == .fit ? min(widthRatio, heightRatio) : max(widthRatio, heightRatio))
-        guard let image = image(from: source, maxPixelSize: max(size.width, size.height) * scale) else {
+        let result: CGSize
+        switch scaling {
+        case .fit:
+            result = CGSize(width: size.width * scale, height: size.height * scale)
+        case .fill:
+            // The shape of the space, no larger than the image has the pixels for
+            let shrink = min(1, size.width / pixelSize.width, size.height / pixelSize.height)
+            result = CGSize(width: pixelSize.width * shrink, height: pixelSize.height * shrink)
+        }
+
+        // Not kept in memory once read: each band is read when it is drawn, and let go of
+        var imageOptions: [CFString: Any] = [kCGImageSourceShouldCache: false]
+        // A JPEG can be read at a half, a quarter or an eighth of its size, which is quicker.
+        // The largest of those steps that still gives all the pixels wanted.
+        if let step = [8, 4, 2].first(where: { 1 / CGFloat($0) >= scale }) {
+            imageOptions[kCGImageSourceSubsampleFactor] = step
+        }
+        guard let image = CGImageSourceCreateImageAtIndex(source, 0, imageOptions as CFDictionary),
+              let drawn = draw(image, filling: result)
+        else {
             return nil
         }
-        guard scaling == .fill, let cgImage = image.cgImage else {
-            return image
+        return UIImage(cgImage: drawn)
+    }
+
+    /// About how many rows of an image are read at a time
+    private static let bandRows: CGFloat = 256
+
+    /// Draw the middle of an image into a new bitmap of a size, scaled to fill it. Only the part
+    /// of the image that is seen is read, a band of rows at a time.
+    private static func draw(_ image: CGImage, filling size: CGSize) -> CGImage? {
+        let width = max(1, Int(size.width.rounded()))
+        let height = max(1, Int(size.height.rounded()))
+        guard let colorSpace = CGColorSpace(name: CGColorSpace.sRGB),
+              let context = CGContext(
+                  data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0, space: colorSpace,
+                  bitmapInfo: CGImageAlphaInfo.noneSkipFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue
+              )
+        else {
+            return nil
         }
-        // Cut the middle of the image to the shape of the space
-        let width = CGFloat(cgImage.width)
-        let height = CGFloat(cgImage.height)
-        let spaceAspect = pixelSize.width / pixelSize.height
-        var crop = CGRect(x: 0, y: 0, width: width, height: height)
-        if width / height > spaceAspect {
-            crop.size.width = (height * spaceAspect).rounded()
-            crop.origin.x = ((width - crop.width) / 2).rounded()
-        } else {
-            crop.size.height = (width / spaceAspect).rounded()
-            crop.origin.y = ((height - crop.height) / 2).rounded()
+        context.interpolationQuality = .high
+
+        let imageWidth = CGFloat(image.width)
+        let imageHeight = CGFloat(image.height)
+        let scale = max(CGFloat(width) / imageWidth, CGFloat(height) / imageHeight)
+        // Where the whole image goes in the bitmap, most of it outside. The bitmap counts from
+        // its bottom left, the rows and columns of the image from its top left.
+        let originX = (CGFloat(width) - imageWidth * scale) / 2
+        let originY = (CGFloat(height) - imageHeight * scale) / 2
+        // Pixels read around a band that aren't drawn, so that scaling is smooth across bands
+        let margin = (4 / scale).rounded(.up)
+        let left = max(0, (-originX / scale).rounded(.down) - margin)
+        let right = min(imageWidth, ((CGFloat(width) - originX) / scale).rounded(.up) + margin)
+
+        let step = max(1, Int((bandRows * scale).rounded(.down)))
+        var y = 0
+        while y < height {
+            // Rows y to y + rows of the bitmap, and the rows of the image that end up in them
+            let rows = min(step, height - y)
+            let top = imageHeight - (CGFloat(y + rows) - originY) / scale
+            let bottom = imageHeight - (CGFloat(y) - originY) / scale
+            let from = max(0, top.rounded(.down) - margin)
+            let to = min(imageHeight, bottom.rounded(.up) + margin)
+            let part = CGRect(x: left, y: from, width: right - left, height: to - from)
+            guard let band = image.cropping(to: part) else { return nil }
+            context.saveGState()
+            context.clip(to: CGRect(x: 0, y: y, width: width, height: rows))
+            context.draw(band, in: CGRect(
+                x: originX + left * scale, y: originY + (imageHeight - to) * scale,
+                width: (right - left) * scale, height: (to - from) * scale
+            ))
+            context.restoreGState()
+            y += rows
         }
-        guard let cropped = cgImage.cropping(to: crop) else { return image }
-        return UIImage(cgImage: cropped)
+        return context.makeImage()
     }
 }
 
