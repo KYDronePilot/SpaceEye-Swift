@@ -14,6 +14,8 @@ struct SettingsView: View {
 
     private static let supportURL = URL(string: "https://forms.gle/6WA47thjkqQPFKTp6")!
     private static let sourceURL = URL(string: "https://github.com/KYDronePilot/SpaceEye-Swift")!
+    /// The same address the App Store has for the app
+    private static let privacyURL = URL(string: "https://github.com/KYDronePilot/SpaceEye#privacy")!
 
     private var version: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
@@ -30,7 +32,7 @@ struct SettingsView: View {
                     }
                     if let selected = model.selected {
                         LabeledContent("Widgets show") {
-                            Text("\(selected.satellite.name) \(selected.view.name)")
+                            Text(verbatim: "\(selected.satellite.name) \(selected.view.localizedName)")
                         }
                     }
                 } header: {
@@ -63,6 +65,9 @@ struct SettingsView: View {
                     Link(destination: Self.supportURL) {
                         Label("Contact Support", systemImage: "envelope")
                     }
+                    Link(destination: Self.privacyURL) {
+                        Label("Privacy Policy", systemImage: "hand.raised")
+                    }
                     Link(destination: Self.sourceURL) {
                         Label("Source Code", systemImage: "chevron.left.forwardslash.chevron.right")
                     }
@@ -71,6 +76,12 @@ struct SettingsView: View {
                     Text("About")
                 } footer: {
                     Text("Created by Michael Galliers")
+                }
+
+                Section("Acknowledgements") {
+                    Text("Special thanks to NOAA STAR and the Regional and Mesoscale Meteorology Branch (RAMMB) of NOAA/NESDIS (located at Colorado State University) for providing the original satellite imagery.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
                 }
             }
             .navigationTitle("Settings")

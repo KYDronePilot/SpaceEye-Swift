@@ -41,7 +41,7 @@ struct ViewDetailView: View {
             }
         }
         .background(Color.black)
-        .navigationTitle(view.name)
+        .navigationTitle(view.localizedName)
         .navigationBarTitleDisplayMode(.inline)
     }
 
@@ -66,7 +66,7 @@ struct ViewDetailView: View {
                 Text(satellite.name)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
-                Text(view.name)
+                Text(view.localizedName)
                     .font(.title2.weight(.semibold))
                 Text(status(for: view))
                     .font(.footnote)
@@ -104,9 +104,9 @@ struct ViewDetailView: View {
     private func status(for view: SatelliteView) -> String {
         let minutes = Int((view.updateInterval / 60).rounded())
         guard let date = loader.stored?.imageDate else {
-            return "A new image about every \(minutes) minutes"
+            return String(localized: "A new image about every \(minutes) minutes")
         }
         let taken = date.formatted(.relative(presentation: .named))
-        return "Image from \(taken) · a new one about every \(minutes) minutes"
+        return String(localized: "Image from \(taken) · a new one about every \(minutes) minutes")
     }
 }

@@ -30,8 +30,8 @@ enum LegacyScaleMode: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .fit: return "Fit"
-        case .fill: return "Fill"
+        case .fit: return String(localized: "Fit")
+        case .fill: return String(localized: "Fill")
         }
     }
 }
@@ -42,8 +42,8 @@ enum LegacyAlbumError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .noImage: return "There is no image to save."
-        case let .noAlbum(name): return "The “\(name)” album could not be made."
+        case .noImage: return String(localized: "There is no image to save.")
+        case let .noAlbum(name): return String(localized: "The “\(name)” album could not be made.")
         }
     }
 }
@@ -154,7 +154,7 @@ final class LegacyAlbum {
         guard isEnabled, !isUpdating else { return }
         authorization = PHPhotoLibrary.authorizationStatus(for: .readWrite)
         guard authorization == .authorized else {
-            lastError = "SpaceEye no longer has full access to your photo library."
+            lastError = String(localized: "SpaceEye no longer has full access to your photo library.")
             return
         }
         isUpdating = true
@@ -237,7 +237,7 @@ final class LegacyAlbum {
         let center = UNUserNotificationCenter.current()
         center.delegate = notificationHandler
         let delete = UNNotificationAction(
-            identifier: Self.deleteActionID, title: "Delete All", options: [.destructive, .foreground]
+            identifier: Self.deleteActionID, title: String(localized: "Delete All"), options: [.destructive, .foreground]
         )
         center.setNotificationCategories([
             UNNotificationCategory(identifier: Self.notificationCategory, actions: [delete], intentIdentifiers: []),
@@ -254,8 +254,8 @@ final class LegacyAlbum {
             return
         }
         let content = UNMutableNotificationContent()
-        content.title = "SpaceEye Storage Notice"
-        content.body = "You have \(count) unused satellite images in your photo library that can be deleted."
+        content.title = String(localized: "SpaceEye Storage Notice")
+        content.body = String(localized: "You have \(count) unused satellite images in your photo library that can be deleted.")
         content.sound = .default
         content.categoryIdentifier = Self.notificationCategory
         UNUserNotificationCenter.current().add(

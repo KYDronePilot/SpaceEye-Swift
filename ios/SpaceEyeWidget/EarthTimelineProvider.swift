@@ -27,7 +27,8 @@ struct EarthEntry: TimelineEntry {
         .flatMap { UIImage(contentsOfFile: $0.path) }
 
     static let placeholder = EarthEntry(
-        date: Date(), image: bundledImage, viewID: RootSatelliteConfig.defaultViewID, viewName: "Full Disk",
+        date: Date(), image: bundledImage, viewID: RootSatelliteConfig.defaultViewID,
+        viewName: Bundle.main.localizedString(forKey: "Full Disk", value: nil, table: "Shared"),
         satelliteName: "GOES-East", scaling: .fit, imageDate: nil, showsCaption: false
     )
 }
@@ -106,7 +107,7 @@ struct EarthTimelineProvider: AppIntentTimelineProvider {
         }
 
         let entry = EarthEntry(
-            date: Date(), image: image, viewID: view.id, viewName: view.name, satelliteName: satellite.name,
+            date: Date(), image: image, viewID: view.id, viewName: view.localizedName, satelliteName: satellite.name,
             scaling: view.scaling, imageDate: image == nil ? nil : stored?.imageDate,
             showsCaption: configuration.showsCaption
         )

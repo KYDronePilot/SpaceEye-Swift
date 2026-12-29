@@ -1,0 +1,1329 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "A new image about every %lld minutes" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "约每 %lld 分钟更新一次图像"
+          }
+        }
+      }
+    },
+    "A new image arrives about every 15 to 20 minutes." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "大约每 15 到 20 分钟就有一张新图像。"
+          }
+        }
+      }
+    },
+    "About" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关于"
+          }
+        }
+      }
+    },
+    "Acknowledgements" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "致谢"
+          }
+        }
+      }
+    },
+    "Add the SpaceEye widget" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加 SpaceEye 小组件"
+          }
+        }
+      }
+    },
+    "Add the Widget" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加小组件"
+          }
+        }
+      }
+    },
+    "Add the widget" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加小组件"
+          }
+        }
+      }
+    },
+    "Add Widget" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加小组件"
+          }
+        }
+      }
+    },
+    "ADD WIDGETS" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加小组件"
+          }
+        }
+      }
+    },
+    "Add Widgets" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加小组件"
+          }
+        }
+      }
+    },
+    "Always up to date" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "始终保持最新"
+          }
+        }
+      }
+    },
+    "Back" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "返回"
+          }
+        }
+      }
+    },
+    "Before You Turn It On" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开之前请了解"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取消"
+          }
+        }
+      }
+    },
+    "Check your connection and try again." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请检查网络连接，然后重试。"
+          }
+        }
+      }
+    },
+    "Choose a view" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择视图"
+          }
+        }
+      }
+    },
+    "Choose a View First" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先选择视图"
+          }
+        }
+      }
+    },
+    "Choose Photo Shuffle at the top." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在顶部选取“照片随机显示”。"
+          }
+        }
+      }
+    },
+    "Close the list, then tap **Done** or the **checkmark**." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关闭列表，然后轻点**完成**或**对勾**按钮。"
+          }
+        }
+      }
+    },
+    "Close the list, then tap **Done**." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关闭列表，然后轻点**完成**。"
+          }
+        }
+      }
+    },
+    "Contact Support" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "联系支持"
+          }
+        }
+      }
+    },
+    "Couldn't load the image" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法载入图像"
+          }
+        }
+      }
+    },
+    "Created by Michael Galliers" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "由 Michael Galliers 制作"
+          }
+        }
+      }
+    },
+    "Customize" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自定义"
+          }
+        }
+      }
+    },
+    "Delete" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "删除"
+          }
+        }
+      }
+    },
+    "Delete All" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全部删除"
+          }
+        }
+      }
+    },
+    "Delete Unused Images…" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "删除不再使用的图像…"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完成"
+          }
+        }
+      }
+    },
+    "Drag the widget to where you want it, then tap **Done**." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将小组件拖到想要的位置，然后轻点**完成**。"
+          }
+        }
+      }
+    },
+    "Drag the widget to where you want it, then tap the **checkmark**." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将小组件拖到想要的位置，然后轻点**对勾**按钮。"
+          }
+        }
+      }
+    },
+    "Edit" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "编辑"
+          }
+        }
+      }
+    },
+    "Edit Pages" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "编辑页面"
+          }
+        }
+      }
+    },
+    "Edit Wallpaper" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "编辑墙纸"
+          }
+        }
+      }
+    },
+    "Every new image is added to your photo library. iOS doesn't let an app delete photos without asking, so old images stay until you delete them here." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每张新图像都会添加到你的照片图库。iOS 不允许 App 未经询问就删除照片，因此旧图像会一直保留，直到你在此处将其删除。"
+          }
+        }
+      }
+    },
+    "Fill" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "填满屏幕"
+          }
+        }
+      }
+    },
+    "Fit" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完整显示"
+          }
+        }
+      }
+    },
+    "Fit shows the whole image, with black above and below. Fill covers the screen with the middle of the image." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“完整显示”会显示整张图像，上下留黑。“填满屏幕”会用图像的中间部分铺满屏幕。"
+          }
+        }
+      }
+    },
+    "Home Screen" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "主屏幕"
+          }
+        }
+      }
+    },
+    "How to Add the Widget" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如何添加小组件"
+          }
+        }
+      }
+    },
+    "If StandBy shows a clock or photos, swipe left or right to get to the widgets." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果待机显示中是时钟或照片，请向左或向右轻扫，切换到小组件。"
+          }
+        }
+      }
+    },
+    "If there are widgets already, tap those. There is room for four small widgets, or two wide ones." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果已经有小组件，请轻点它们。这里可以放四个小号小组件，或两个宽的小组件。"
+          }
+        }
+      }
+    },
+    "Image" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "图像"
+          }
+        }
+      }
+    },
+    "Image from %@ · a new one about every %lld minutes" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "图像拍摄于%1$@ · 约每 %2$lld 分钟更新"
+          }
+        }
+      }
+    },
+    "Images that are no longer shown are kept in the “%@” album until you delete them. iOS asks you to confirm." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不再显示的图像会保留在“%@”相簿中，直到你将其删除。iOS 会请你确认。"
+          }
+        }
+      }
+    },
+    "It shows the latest image, with nothing else to set up." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "它会显示最新图像，无需其他设置。"
+          }
+        }
+      }
+    },
+    "Legacy" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "旧版功能"
+          }
+        }
+      }
+    },
+    "Live Earth" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "实时地球"
+          }
+        }
+      }
+    },
+    "Live views of the Earth from weather satellites, on your Home Screen and Lock Screen." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "来自气象卫星的实时地球影像，\n就在你的主屏幕和锁定屏幕上。"
+          }
+        }
+      }
+    },
+    "Lock Screen" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "锁定屏幕"
+          }
+        }
+      }
+    },
+    "Lock your iPhone, then wake it without unlocking it all the way to the Home Screen." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "锁定 iPhone，然后将其唤醒，但不要解锁进入主屏幕。"
+          }
+        }
+      }
+    },
+    "MONDAY" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "星期一"
+          }
+        }
+      }
+    },
+    "Monday, June 1" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6月1日 星期一"
+          }
+        }
+      }
+    },
+    "Never" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从未"
+          }
+        }
+      }
+    },
+    "New images only arrive when iOS runs SpaceEye in the background, which it decides by itself. The wallpaper can fall hours behind." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只有当 iOS 在后台运行 SpaceEye 时才会有新图像，而何时运行由 iOS 自行决定。墙纸可能会滞后数小时。"
+          }
+        }
+      }
+    },
+    "Next" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下一步"
+          }
+        }
+      }
+    },
+    "Not Now" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以后"
+          }
+        }
+      }
+    },
+    "Off" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关闭"
+          }
+        }
+      }
+    },
+    "On" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开"
+          }
+        }
+      }
+    },
+    "On Your Widgets" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已在小组件上显示"
+          }
+        }
+      }
+    },
+    "On your widgets" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已在小组件上显示"
+          }
+        }
+      }
+    },
+    "Open Settings" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开“设置”"
+          }
+        }
+      }
+    },
+    "Photos Album Mode" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "照片相簿模式"
+          }
+        }
+      }
+    },
+    "Photos album mode has left %lld satellite images in your photo library that are no longer shown. They can be deleted." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "照片相簿模式在你的照片图库中留下了 %lld 张不再显示的卫星图像，可以将其删除。"
+          }
+        }
+      }
+    },
+    "Photos album mode needs Full Access to your photo library, to keep its album to the latest image." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "照片相簿模式需要对照片图库的“完全访问”权限，才能让相簿中只保留最新图像。"
+          }
+        }
+      }
+    },
+    "Privacy Policy" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "隐私政策"
+          }
+        }
+      }
+    },
+    "Put your iPhone on its side while it is locked and charging, so StandBy appears." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 iPhone 锁定并充电时将其横向放置，待机显示随即出现。"
+          }
+        }
+      }
+    },
+    "Saves each new image of the view you choose in SpaceEye to an album in your photo library. A Photo Shuffle Lock Screen set to that album then shows the Earth as its wallpaper." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将你在 SpaceEye 中所选视图的每张新图像存储到照片图库的一个相簿中。将锁定屏幕的“照片随机显示”设为该相簿后，墙纸就会显示地球。"
+          }
+        }
+      }
+    },
+    "Search for **SpaceEye** and tap it." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搜索 **SpaceEye** 并轻点它。"
+          }
+        }
+      }
+    },
+    "Search Widgets" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搜索小组件"
+          }
+        }
+      }
+    },
+    "See the Earth on your Home Screen and Lock Screen, always up to date." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在主屏幕和锁定屏幕上查看地球，始终保持最新。"
+          }
+        }
+      }
+    },
+    "Select Album and choose the “%@” album. It may be at the very bottom of the list." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择“相簿”，然后选取“%@”相簿。它可能位于列表的最底部。"
+          }
+        }
+      }
+    },
+    "Set Shuffle Frequency to On Lock, then tap Use Album." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将“随机显示频率”设为“锁定时”，然后轻点“使用相簿”。"
+          }
+        }
+      }
+    },
+    "Set Up the Lock Screen" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设置锁定屏幕"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设置"
+          }
+        }
+      }
+    },
+    "Show on My Widgets" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在小组件上显示"
+          }
+        }
+      }
+    },
+    "Source Code" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "源代码"
+          }
+        }
+      }
+    },
+    "SpaceEye" : {
+      "shouldTranslate" : false
+    },
+    "SpaceEye needs Full Access to your photo library." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SpaceEye 需要对照片图库的“完全访问”权限。"
+          }
+        }
+      }
+    },
+    "SpaceEye no longer has full access to your photo library." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SpaceEye 不再拥有对照片图库的“完全访问”权限。"
+          }
+        }
+      }
+    },
+    "SpaceEye Storage Notice" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SpaceEye 储存空间提醒"
+          }
+        }
+      }
+    },
+    "SpaceEye widgets on this iPhone: %lld" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这台 iPhone 上的 SpaceEye 小组件：%lld 个"
+          }
+        }
+      }
+    },
+    "Special thanks to NOAA STAR and the Regional and Mesoscale Meteorology Branch (RAMMB) of NOAA/NESDIS (located at Colorado State University) for providing the original satellite imagery." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "特别感谢 NOAA STAR 以及 NOAA/NESDIS 区域与中尺度气象处（RAMMB，位于科罗拉多州立大学）提供原始卫星图像。"
+          }
+        }
+      }
+    },
+    "StandBy" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "待机显示"
+          }
+        }
+      }
+    },
+    "StandBy shows the small widget at a large size, which suits a full disk view." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "待机显示会放大显示小号小组件，很适合全盘视图。"
+          }
+        }
+      }
+    },
+    "Step %lld of %lld" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %1$lld 步，共 %2$lld 步"
+          }
+        }
+      }
+    },
+    "Step %lld of %lld. %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %1$lld 步，共 %2$lld 步。%3$@"
+          }
+        }
+      }
+    },
+    "Swipe to the size you want, then tap **Add Widget**." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轻扫到想要的大小，然后轻点**添加小组件**。"
+          }
+        }
+      }
+    },
+    "Tap **Add Widgets**, below the clock." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轻点时钟下方的**添加小组件**。"
+          }
+        }
+      }
+    },
+    "Tap **Add Widgets**, near the bottom of the screen." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轻点屏幕底部附近的**添加小组件**。"
+          }
+        }
+      }
+    },
+    "Tap **Customize**, then **Lock Screen**." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轻点**自定义**，然后轻点**锁定屏幕**。"
+          }
+        }
+      }
+    },
+    "Tap **Customize**." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轻点**自定义**。"
+          }
+        }
+      }
+    },
+    "Tap **Done** or the **checkmark**." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轻点**完成**或**对勾**按钮。"
+          }
+        }
+      }
+    },
+    "Tap **Done**." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轻点**完成**。"
+          }
+        }
+      }
+    },
+    "Tap **Edit** in the top corner, then **Add Widget**." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轻点顶部角落的**编辑**，然后轻点**添加小组件**。"
+          }
+        }
+      }
+    },
+    "Tap **SpaceEye** in the list, then the widget you want." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在列表中轻点 **SpaceEye**，然后轻点想要的小组件。"
+          }
+        }
+      }
+    },
+    "Tap a widget or the **+** button, and choose **SpaceEye**." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轻点小组件或 **+** 按钮，然后选取 **SpaceEye**。"
+          }
+        }
+      }
+    },
+    "Tap Add in the top-right corner, then Customize Home Screen." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轻点右上角的“添加”，然后轻点“自定义主屏幕”。"
+          }
+        }
+      }
+    },
+    "Tap Blur to turn it off, then Done." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轻点“模糊”将其关闭，然后轻点“完成”。"
+          }
+        }
+      }
+    },
+    "Tap the **+** button in the top corner." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轻点顶部角落的 **+** 按钮。"
+          }
+        }
+      }
+    },
+    "Tap the **+** button, search for **SpaceEye**, and tap **Add Widget**." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轻点 **+** 按钮，搜索 **SpaceEye**，然后轻点**添加小组件**。"
+          }
+        }
+      }
+    },
+    "Tap the **checkmark**." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轻点**对勾**按钮。"
+          }
+        }
+      }
+    },
+    "Tap the **paintbrush** in the top corner, then **Add Widget**." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轻点顶部角落的**画笔**按钮，然后轻点**添加小组件**。"
+          }
+        }
+      }
+    },
+    "The latest image of the Earth\nfrom a weather satellite." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "来自气象卫星的\n最新地球图像。"
+          }
+        }
+      }
+    },
+    "The Lock Screen shows its widgets in a single color." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "锁定屏幕会以单色显示小组件。"
+          }
+        }
+      }
+    },
+    "The older way to show the Earth, as the wallpaper of the Lock Screen. It fills your photo library with images, so widgets are the better choice." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以前显示地球的方式：将其用作锁定屏幕的墙纸。这会让照片图库中堆满图像，因此小组件是更好的选择。"
+          }
+        }
+      }
+    },
+    "The whole planet, or a region such as the continental US or Europe." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "整个地球，或东亚、欧洲等区域。"
+          }
+        }
+      }
+    },
+    "The widget shows the view you choose in SpaceEye. To give a widget a view of its own, touch and hold it and tap Edit Widget." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "小组件会显示你在 SpaceEye 中选择的视图。若要让某个小组件显示其他视图，请按住它，然后轻点“编辑小组件”。"
+          }
+        }
+      }
+    },
+    "The “%@” album could not be made." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法创建“%@”相簿。"
+          }
+        }
+      }
+    },
+    "There is a shortcut: touch and hold the SpaceEye icon, then tap one of the widget sizes in its menu. The icon turns into the widget, which still opens SpaceEye." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "还有一种快捷方式：按住 SpaceEye 图标，然后在菜单中轻点一种小组件大小。图标会变成小组件，轻点它仍可打开 SpaceEye。"
+          }
+        }
+      }
+    },
+    "There is no image to save." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有可存储的图像。"
+          }
+        }
+      }
+    },
+    "There is no SpaceEye widget on this iPhone yet." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这台 iPhone 上还没有 SpaceEye 小组件。"
+          }
+        }
+      }
+    },
+    "This is done once. A Lock Screen that was set up with EarthWatch keeps working as it is." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只需设置一次。之前用 EarthWatch 设置的锁定屏幕可以继续使用。"
+          }
+        }
+      }
+    },
+    "This view is no longer available" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此视图已不可用"
+          }
+        }
+      }
+    },
+    "To get to the Lock Screen while your iPhone is unlocked, swipe down from the top edge." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone 已解锁时，从屏幕顶部边缘向下轻扫即可前往锁定屏幕。"
+          }
+        }
+      }
+    },
+    "Touch and hold an empty part of the Home Screen until the apps jiggle." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按住主屏幕上的空白处，直至 App 开始抖动。"
+          }
+        }
+      }
+    },
+    "Touch and hold the Lock Screen until Customize and + appear at the bottom, then tap +." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按住锁定屏幕，直至底部出现“自定义”和 +，然后轻点 +。"
+          }
+        }
+      }
+    },
+    "Unlock it, then touch and hold one of the two widgets." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将 iPhone 解锁，然后按住两个小组件中的一个。"
+          }
+        }
+      }
+    },
+    "Unlock it, touch and hold the screen, swipe to a face with widgets, and tap **Customize**." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将 iPhone 解锁，按住屏幕，轻扫到带有小组件的钟面，然后轻点**自定义**。"
+          }
+        }
+      }
+    },
+    "Unlock your iPhone, then touch and hold the Lock Screen." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将 iPhone 解锁，然后按住锁定屏幕。"
+          }
+        }
+      }
+    },
+    "Unused Images" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不再使用的图像"
+          }
+        }
+      }
+    },
+    "Unused Satellite Images" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不再使用的卫星图像"
+          }
+        }
+      }
+    },
+    "Update Now" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "立即更新"
+          }
+        }
+      }
+    },
+    "Updated" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更新时间"
+          }
+        }
+      }
+    },
+    "Version" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "版本"
+          }
+        }
+      }
+    },
+    "View" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "视图"
+          }
+        }
+      }
+    },
+    "Wallpaper" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "墙纸"
+          }
+        }
+      }
+    },
+    "Welcome to SpaceEye" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "欢迎使用 SpaceEye"
+          }
+        }
+      }
+    },
+    "Where" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "位置"
+          }
+        }
+      }
+    },
+    "Widgets" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "小组件"
+          }
+        }
+      }
+    },
+    "Widgets have none of these problems." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "小组件没有这些问题。"
+          }
+        }
+      }
+    },
+    "Widgets show" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "小组件显示"
+          }
+        }
+      }
+    },
+    "Widgets show this view unless you set them to another one. To do that, touch and hold a widget and tap Edit Widget." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "小组件会显示此视图，除非你为其设定其他视图。若要设定，请按住小组件，然后轻点“编辑小组件”。"
+          }
+        }
+      }
+    },
+    "You have %lld unused satellite images in your photo library that can be deleted." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的照片图库中有 %lld 张不再使用的卫星图像，可以将其删除。"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

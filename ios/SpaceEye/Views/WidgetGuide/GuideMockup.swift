@@ -123,7 +123,7 @@ struct GuideMockup: View {
         .at(161, 165)
     }
 
-    private func menuRow(_ symbol: String, _ title: String, isHighlighted: Bool = false) -> some View {
+    private func menuRow(_ symbol: String, _ title: LocalizedStringKey, isHighlighted: Bool = false) -> some View {
         HStack(spacing: 14) {
             Image(systemName: symbol).frame(width: 26)
             Text(title)
@@ -158,7 +158,7 @@ struct GuideMockup: View {
                         VStack(spacing: 20) {
                             HStack(spacing: 8) {
                                 Image(systemName: "magnifyingglass").foregroundStyle(.white.opacity(0.6))
-                                Text(typed.isEmpty ? "Search Widgets" : typed)
+                                (typed.isEmpty ? Text("Search Widgets") : Text(verbatim: typed))
                                     .foregroundStyle(.white.opacity(typed.isEmpty ? 0.5 : 1))
                                     // Typing doesn't fade
                                     .contentTransition(.identity)
@@ -258,7 +258,7 @@ struct GuideMockup: View {
     private func clock(size: CGFloat = 96) -> some View {
         VStack(spacing: -4) {
             Text("Monday, June 1").font(.system(size: size * 0.23, weight: .semibold))
-            Text("9:41").font(.system(size: size, weight: .semibold, design: .rounded))
+            Text(verbatim: "9:41").font(.system(size: size, weight: .semibold, design: .rounded))
         }
         .foregroundStyle(.white.opacity(0.92))
     }
@@ -469,7 +469,7 @@ struct GuideMockup: View {
     }
 
     private var standByClock: some View {
-        Text("9:41")
+        Text(verbatim: "9:41")
             .font(.system(size: 92, weight: .bold, design: .rounded))
             .foregroundStyle(.orange)
     }
@@ -477,7 +477,7 @@ struct GuideMockup: View {
     private var standByCalendar: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text("MONDAY").font(.system(size: 22, weight: .bold)).foregroundStyle(.red)
-            Text("1").font(.system(size: 92, weight: .medium)).foregroundStyle(.white)
+            Text(verbatim: "1").font(.system(size: 92, weight: .medium)).foregroundStyle(.white)
             Capsule().fill(.white.opacity(0.2)).frame(width: 150, height: 12)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

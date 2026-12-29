@@ -339,7 +339,7 @@ struct MockWallpaper: View {
 struct MockStatusBar: View {
     var body: some View {
         HStack {
-            Text("9:41").font(.system(size: 17, weight: .semibold))
+            Text(verbatim: "9:41").font(.system(size: 17, weight: .semibold))
             Spacer()
             HStack(spacing: 6) {
                 Image(systemName: "wifi")
@@ -471,7 +471,7 @@ struct MockLockScreenWidget: View {
 
 /// A button at the top of the screen, such as Edit or Done.
 struct MockPill: View {
-    var title: String?
+    var title: LocalizedStringKey?
     var symbol: String?
     var isHighlighted = false
 

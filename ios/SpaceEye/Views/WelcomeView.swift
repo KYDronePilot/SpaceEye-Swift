@@ -70,7 +70,7 @@ struct WelcomeView: View {
         }
     }
 
-    private func point(_ symbol: String, _ title: String, _ text: String) -> some View {
+    private func point(_ symbol: String, _ title: LocalizedStringKey, _ text: LocalizedStringKey) -> some View {
         HStack(alignment: .top, spacing: 14) {
             Image(systemName: symbol)
                 .font(.title2)

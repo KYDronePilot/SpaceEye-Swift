@@ -90,7 +90,7 @@ struct LegacyAlbumView: View {
     private var wallpaper: some View {
         Section {
             if let selected = model.selected {
-                LabeledContent("View", value: "\(selected.satellite.name) \(selected.view.name)")
+                LabeledContent("View", value: "\(selected.satellite.name) \(selected.view.localizedName)")
             }
             Picker("Image", selection: scaleMode) {
                 ForEach(LegacyScaleMode.allCases) { Text($0.title).tag($0) }
@@ -136,7 +136,7 @@ struct LegacyAlbumView: View {
         Section {
             ForEach(Array(setupSteps.enumerated()), id: \.offset) { index, step in
                 HStack(alignment: .firstTextBaseline, spacing: 10) {
-                    Text("\(index + 1).")
+                    Text(verbatim: "\(index + 1).")
                         .monospacedDigit()
                         .foregroundStyle(.secondary)
                     Text(step)
@@ -150,7 +150,7 @@ struct LegacyAlbumView: View {
         }
     }
 
-    private var setupSteps: [String] {
+    private var setupSteps: [LocalizedStringResource] {
         [
             "Lock your iPhone, then wake it without unlocking it all the way to the Home Screen.",
             "Touch and hold the Lock Screen until Customize and + appear at the bottom, then tap +.",
