@@ -1,14 +1,17 @@
-# SpaceEye for Mac
+# SpaceEye for Mac and iPhone
 
-Live satellite imagery of the Earth as your Mac's desktop wallpaper.
+Live satellite imagery of the Earth as your Mac's desktop wallpaper, and in widgets on your
+iPhone.
 
 ![SpaceEye on a Mac desktop: a live view of the continental US as the wallpaper, with the app's window open under its menu bar icon](docs/screenshot.jpg)
 
 SpaceEye lives in the menu bar. Pick a view of the Earth, and it keeps your desktop up to date
 with the latest image from geostationary weather satellites, every 15 to 20 minutes.
 
-This repository holds the native Mac app, written in Swift. It is the SpaceEye on the Mac App
-Store. The original SpaceEye, which also runs on Windows, is at
+This repository holds the native apps, written in Swift: the Mac app, which is the SpaceEye on
+the Mac App Store, and the iPhone app, which is in the folder [`ios`](ios) with
+[a README of its own](ios/README.md). The rest of this page is about the Mac app. The original
+SpaceEye, which also runs on Windows, is at
 [KYDronePilot/SpaceEye](https://github.com/KYDronePilot/SpaceEye).
 
 ## Install
@@ -51,6 +54,7 @@ folders still carry the app's former name, SpaceEye+.
 | `SpaceEyePlus/Views` | The SwiftUI pages of the window |
 | `SpaceEyePlusLauncher` | Helper that starts SpaceEye at login |
 | `SpaceEyePlusTests` | Unit tests |
+| `ios` | The iPhone app, an Xcode project of its own |
 
 ### Run the unit tests
 
@@ -94,8 +98,8 @@ comment at the top of the script says how to sign and notarize.
 ## Releases
 
 The [Build workflow](.github/workflows/build.yml) tests the app and builds both zips for every
-push and pull request. Builds of `main` and of version tags are signed with the Developer ID
-certificate and notarized.
+push and pull request that changes more than the iPhone app. Builds of `main` and of version
+tags are signed with the Developer ID certificate and notarized.
 
 To release a version:
 

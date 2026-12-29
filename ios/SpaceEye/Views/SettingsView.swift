@@ -13,7 +13,7 @@ struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
 
     private static let supportURL = URL(string: "https://forms.gle/6WA47thjkqQPFKTp6")!
-    private static let sourceURL = URL(string: "https://github.com/KYDronePilot/SpaceEye-IOS")!
+    private static let sourceURL = URL(string: "https://github.com/KYDronePilot/SpaceEye-Swift")!
 
     private var version: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""

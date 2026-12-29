@@ -7,10 +7,9 @@ Live satellite imagery of the Earth on your iPhone's Home Screen and Lock Screen
 Pick a view of the Earth in the app, add the widget, and it keeps itself up to date with the
 latest image from geostationary weather satellites, every 15 to 20 minutes.
 
-This repository holds the iPhone app. SpaceEye for Mac, which sets the same images as the desktop
-wallpaper, is at [KYDronePilot/SpaceEye-Swift](https://github.com/KYDronePilot/SpaceEye-Swift), and
-the original SpaceEye, which also runs on Windows, is at
-[KYDronePilot/SpaceEye](https://github.com/KYDronePilot/SpaceEye).
+This folder holds the iPhone app. [SpaceEye for Mac](../README.md), which sets the same images as
+the desktop wallpaper, is in the rest of this repository, and the original SpaceEye, which also
+runs on Windows, is at [KYDronePilot/SpaceEye](https://github.com/KYDronePilot/SpaceEye).
 
 SpaceEye for iPhone is not on the App Store yet. It is being prepared as the iPhone version of
 [SpaceEye on the App Store](https://apps.apple.com/app/id1539851747), which is the Mac app today.
@@ -83,4 +82,4 @@ Icon Composer document of the Mac app, set to apply to iOS.
 
 ## License
 
-SpaceEye for iPhone is released under the [MIT License](LICENSE).
+SpaceEye for iPhone is released under the [MIT License](../LICENSE).
