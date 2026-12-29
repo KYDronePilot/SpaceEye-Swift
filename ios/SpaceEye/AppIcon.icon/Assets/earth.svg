@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Layer: the Earth on the screen -->
+<!-- Layer: the Earth -->
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
   <defs>
     <radialGradient id="ocean" cx="0.34" cy="0.28" r="0.85">
@@ -26,5 +26,5 @@
       <circle cx="100" cy="100" r="100" fill="url(#shade)"/>
     </g>
   </defs>
-  <use xlink:href="#earth" transform="translate(340 296) scale(1.72)"/>
+  <use xlink:href="#earth" transform="translate(162 162) scale(3.5)"/>
 </svg>

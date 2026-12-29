@@ -88,8 +88,9 @@ the words iOS itself uses for its buttons in each language.
 
 [`app_store_info.md`](app_store_info.md) has the text of the App Store listing.
 
-The app icon comes from [space-eye-icons](https://github.com/KYDronePilot/space-eye-icons): the
-Icon Composer document of the Mac app, set to apply to iOS.
+The app icon, `SpaceEye/AppIcon.icon`, is an Icon Composer document. Its Earth is the one of the Mac
+app's icon, from [space-eye-icons](https://github.com/KYDronePilot/space-eye-icons), without the
+display around it. `earth-mono.svg` is the same Earth in light tones, for the tinted and clear looks.
 
 ## License
 

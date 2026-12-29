@@ -11,24 +11,34 @@ How the fields work together:
   and its first three lines are all that shows before "more".
 - The promotional text can be changed at any time without a new version.
 
+The name and the subtitle are shared with the [iPhone version](ios/app_store_info.md), and change
+for both when its first version goes on sale. The keywords of a version can't be changed once it is
+in review, so those of 3.0.0 still go with its first name, "SpaceEye: Satellite Wallpaper".
+
 ## English (U.S.)
 
 ### Name (30)
 
 ```
-SpaceEye: Satellite Wallpaper
+SpaceEye: Satellite Imagery
 ```
 
 ### Subtitle (30)
 
 ```
-Live Earth on Your Desktop
+Live Earth Views from Space
 ```
 
 ### Keywords (100)
 
 ```
 weather,background,space,planet,globe,dynamic,cloud,view,storm,hurricane,noaa,goes,himawari,meteosat
+```
+
+For the next version, as the name and the subtitle no longer have "wallpaper" and "desktop":
+
+```
+weather,wallpaper,desktop,background,planet,globe,dynamic,cloud,storm,hurricane,noaa,goes,himawari
 ```
 
 ### Promotional text (170)
@@ -107,13 +117,13 @@ Not yet read by a native speaker.
 ### Name (30)
 
 ```
-SpaceEye：卫星壁纸
+SpaceEye：卫星云图
 ```
 
 ### Subtitle (30)
 
 ```
-把实时地球放上你的桌面
+来自太空的实时地球影像
 ```
 
 ### Keywords (100)
