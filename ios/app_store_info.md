@@ -13,7 +13,11 @@ How the words were chosen:
 - Search matches the words of the name, the subtitle and the keywords, and puts them together:
   "satellite" in the name and "widget" in the keywords is found by "satellite widget". So no word
   is repeated across the three.
+- The name and the subtitle have to be true of both versions. "Satellite imagery" is what both show,
+  and what people search for: the store suggests it, and doesn't suggest "satellite wallpaper".
+  "卫星云图" (satellite cloud imagery) is the Chinese term for it that people search for.
 - The app is a widget, and the shared name and subtitle don't say so. "widget" leads the keywords.
+- "wallpaper" is in the keywords for Photos album mode, which puts the Earth on the Lock Screen.
 - "earth widget", "space widget", "satellite widget", "planet widget", "standby widget" and "goes
   satellite" have few strong apps to compete with. "weather" and "lock screen widget" belong to
   apps with a million ratings: they are there for the longer searches they are part of.
@@ -25,28 +29,19 @@ How the words were chosen:
 ### Name (30), shared with the Mac
 
 ```
-SpaceEye: Satellite Wallpaper
+SpaceEye: Satellite Imagery
 ```
 
 ### Subtitle (30), shared with the Mac
 
-As it is now:
-
 ```
-Live Earth on Your Desktop
-```
-
-Proposed, as "desktop" says nothing to someone with an iPhone, and "widget" is what they search
-for. When it goes in, `widget,` in the keywords makes room for `imagery,`:
-
-```
-Live Earth Widget & Desktop
+Live Earth Views from Space
 ```
 
 ### Keywords (100)
 
 ```
-widget,weather,space,planet,globe,lock,screen,standby,view,storm,hurricane,cloud,noaa,goes,himawari
+widget,weather,wallpaper,planet,globe,lock,screen,standby,storm,hurricane,cloud,noaa,goes,himawari
 ```
 
 ### Promotional text (170)
@@ -112,27 +107,19 @@ Not yet read by a native speaker.
 ### Name (30), shared with the Mac
 
 ```
-SpaceEye：卫星壁纸
+SpaceEye：卫星云图
 ```
 
 ### Subtitle (30), shared with the Mac
 
-As it is now:
-
 ```
-把实时地球放上你的桌面
-```
-
-Proposed. When it goes in, `小组件,` and `桌面小组件,` in the keywords make room for others:
-
-```
-实时地球小组件与桌面壁纸
+来自太空的实时地球影像
 ```
 
 ### Keywords (100)
 
 ```
-小组件,桌面小组件,锁屏小组件,地球小组件,太空小组件,锁屏,主屏幕,待机显示,卫星云图,气象云图,云图,气象,天气,台风,风暴,太空,宇宙,星球,地球仪,NOAA,GOES
+小组件,桌面小组件,锁屏小组件,地球小组件,太空小组件,锁屏,主屏幕,待机显示,卫星图,气象云图,气象,天气,台风,飓风,风暴,宇宙,星球,地球仪,壁纸,地球壁纸,葵花卫星,NOAA,GOES
 ```
 
 ### Promotional text (170)
