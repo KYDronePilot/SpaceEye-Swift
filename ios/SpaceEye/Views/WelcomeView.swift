@@ -60,7 +60,7 @@ struct WelcomeView: View {
             .padding(.bottom, 20)
             .background(Color.black)
             .navigationDestination(isPresented: $showsGuide) {
-                WidgetGuideView()
+                WidgetGuideView { model.finishWelcome() }
                     .toolbar {
                         ToolbarItem(placement: .confirmationAction) {
                             Button("Done") { model.finishWelcome() }

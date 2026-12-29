@@ -25,6 +25,8 @@ It needs iOS 17 or later.
 - Widgets follow the view chosen in the app, or each can be set to a view of its own
 - An optional caption with the name of the view and the time the image was taken
 - The latest image of every view in the app, to zoom in on
+- A guide to adding the widget, with a mockup of every step as it looks on the version of iOS
+  that is installed
 - No account. No access to your photos and no notifications, unless you turn on Photos album
   mode
 
@@ -73,6 +75,7 @@ and in `Shared/AppGroup.swift`.
 | Folder | What is in it |
 | --- | --- |
 | `SpaceEye` | The app: the gallery of views, the page of a view, the widget guide and Settings |
+| `SpaceEye/Views/WidgetGuide` | The widget guide: its steps for each version of iOS, and the mockups |
 | `SpaceEye/Legacy` | Photos album mode |
 | `SpaceEyeWidget` | The widget extension: the widget, its timeline, and what can be chosen for it |
 | `Shared` | What both are built with: the satellite config, downloading and reading images |
