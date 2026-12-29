@@ -1,7 +1,8 @@
 name: Build
 
-# Tests the app and builds it for Apple Silicon and for Intel Macs, as zips for distribution
-# outside of the Mac App Store.
+# Tests the Mac app and builds it for Apple Silicon and for Intel Macs, as zips for distribution
+# outside of the Mac App Store. Changes to nothing but the iPhone app, in the folder ios, don't
+# start it.
 #
 # Builds of the main branch, of version tags and ones started by hand are signed with the
 # Developer ID certificate and notarized by Apple, so they open on any Mac. Builds of pull
@@ -20,8 +21,11 @@ name: Build
 on:
   push:
     branches: [main]
+    # Not looked at for tags: pushing one always starts a build
+    paths-ignore: ['ios/**']
     tags: ['v*']
   pull_request:
+    paths-ignore: ['ios/**']
   # Lets the build be started by hand for any branch
   workflow_dispatch:
 

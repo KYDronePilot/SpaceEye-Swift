@@ -1,0 +1,85 @@
+//
+//  SettingsView.swift
+//  SpaceEye
+//
+//  Help with the widgets, the legacy Photos album mode, and about the app.
+//
+
+import SwiftUI
+
+struct SettingsView: View {
+    @Environment(AppModel.self) private var model
+    @Environment(LegacyAlbum.self) private var legacyAlbum
+    @Environment(\.dismiss) private var dismiss
+
+    private static let supportURL = URL(string: "https://forms.gle/6WA47thjkqQPFKTp6")!
+    private static let sourceURL = URL(string: "https://github.com/KYDronePilot/SpaceEye-Swift")!
+
+    private var version: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    NavigationLink {
+                        WidgetGuideView()
+                    } label: {
+                        Label("How to Add the Widget", systemImage: "square.grid.2x2")
+                    }
+                    if let selected = model.selected {
+                        LabeledContent("Widgets show") {
+                            Text("\(selected.satellite.name) \(selected.view.name)")
+                        }
+                    }
+                } header: {
+                    Text("Widgets")
+                } footer: {
+                    if let count = model.widgetCount {
+                        Text(count == 0
+                            ? "There is no SpaceEye widget on this iPhone yet."
+                            : "SpaceEye widgets on this iPhone: \(count)")
+                    }
+                }
+
+                Section {
+                    NavigationLink {
+                        LegacyAlbumView()
+                    } label: {
+                        LabeledContent {
+                            Text(legacyAlbum.isEnabled ? "On" : "Off")
+                        } label: {
+                            Label("Photos Album Mode", systemImage: "photo.on.rectangle")
+                        }
+                    }
+                } header: {
+                    Text("Legacy")
+                } footer: {
+                    Text("The older way to show the Earth, as the wallpaper of the Lock Screen. It fills your photo library with images, so widgets are the better choice.")
+                }
+
+                Section {
+                    Link(destination: Self.supportURL) {
+                        Label("Contact Support", systemImage: "envelope")
+                    }
+                    Link(destination: Self.sourceURL) {
+                        Label("Source Code", systemImage: "chevron.left.forwardslash.chevron.right")
+                    }
+                    LabeledContent("Version", value: version)
+                } header: {
+                    Text("About")
+                } footer: {
+                    Text("Created by Michael Galliers")
+                }
+            }
+            .navigationTitle("Settings")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") { dismiss() }
+                }
+            }
+        }
+    }
+}

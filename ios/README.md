@@ -1,0 +1,88 @@
+# SpaceEye for iPhone
+
+Live satellite imagery of the Earth on your iPhone's Home Screen and Lock Screen.
+
+![SpaceEye on an iPhone: the gallery of views in the app, and the widget in its three Home Screen sizes showing the tropical Atlantic](docs/screenshot.jpg)
+
+Pick a view of the Earth in the app, add the widget, and it keeps itself up to date with the
+latest image from geostationary weather satellites, every 15 to 20 minutes.
+
+This folder holds the iPhone app. [SpaceEye for Mac](../README.md), which sets the same images as
+the desktop wallpaper, is in the rest of this repository, and the original SpaceEye, which also
+runs on Windows, is at [KYDronePilot/SpaceEye](https://github.com/KYDronePilot/SpaceEye).
+
+SpaceEye for iPhone is not on the App Store yet. It is being prepared as the iPhone version of
+[SpaceEye on the App Store](https://apps.apple.com/app/id1539851747), which is the Mac app today.
+It needs iOS 17 or later.
+
+## Features
+
+- Views of the Earth from five weather satellites: GOES-East, GOES-West, Himawari-9, Meteosat-12
+  and Meteosat-9
+- Full disk views of the whole planet, and views of regions such as the continental US, Europe
+  and the tropical Atlantic
+- A widget in three Home Screen sizes, and two for the Lock Screen. It also shows in StandBy
+- Widgets follow the view chosen in the app, or each can be set to a view of its own
+- An optional caption with the name of the view and the time the image was taken
+- The latest image of every view in the app, to zoom in on
+- A guide to adding the widget, with a mockup of every step as it looks on the version of iOS
+  that is installed
+- No account. No access to your photos and no notifications, unless you turn on Photos album
+  mode
+
+## Why widgets
+
+iOS has no way for an app to set the wallpaper. This app started out, under the name EarthWatch,
+with the one workaround there is: saving every new image to an album in the photo library, and
+pointing a Photo Shuffle Lock Screen at that album. It works, but it has two problems that can't
+be fixed from inside an app:
+
+- iOS doesn't let an app delete or replace a photo without asking the person each time, so every
+  update leaves a photo behind in the library.
+- The app only gets to add an image when iOS chooses to run it in the background.
+
+A widget has neither problem. It downloads the image itself when iOS reloads it, and nothing is
+left behind. So the widget is now what SpaceEye for iPhone is, and the album is kept as
+**Photos album mode**, a legacy option in Settings that is off unless turned on. Someone who set
+up their Lock Screen with EarthWatch can turn it on and carry on: SpaceEye uses EarthWatch's
+albums if they are there.
+
+## How the widget stays up to date
+
+- The widget extension downloads the image for its view when WidgetKit asks it for a timeline,
+  and asks to be reloaded shortly after the next image is due. WidgetKit allows a widget a few
+  dozen reloads a day and decides when they happen, so an image can be somewhat behind.
+- The image is chosen for the size of the widget, and is asked for with the `ETag` of the one
+  already there, so an image that hasn't changed isn't downloaded again.
+- Images are kept in the app group container, which the app and the widget share: several widgets
+  on the same view, and the app, download an image once.
+- In Low Data Mode a widget keeps the image it has.
+- iOS stops a widget that uses more than 30 MB of memory, which one of these images read whole
+  would do. So an image is read a band of rows at a time, straight into a copy at the size it
+  is shown at.
+
+The satellites, their views and the addresses of the images come from the same satellite config
+the Mac app reads. A copy ships with the app for before the first download.
+
+## Development
+
+Xcode 26 or later is needed (the app icon is an Icon Composer document).
+
+Open `SpaceEye.xcodeproj` and run the `SpaceEye` scheme. To run on a device, set your own team
+and bundle identifiers on both targets, and your own app group in the two `.entitlements` files
+and in `Shared/AppGroup.swift`.
+
+| Folder | What is in it |
+| --- | --- |
+| `SpaceEye` | The app: the gallery of views, the page of a view, the widget guide and Settings |
+| `SpaceEye/Views/WidgetGuide` | The widget guide: its steps for each version of iOS, and the mockups |
+| `SpaceEye/Legacy` | Photos album mode |
+| `SpaceEyeWidget` | The widget extension: the widget, its timeline, and what can be chosen for it |
+| `Shared` | What both are built with: the satellite config, downloading and reading images |
+
+The app icon comes from [space-eye-icons](https://github.com/KYDronePilot/space-eye-icons): the
+Icon Composer document of the Mac app, set to apply to iOS.
+
+## License
+
+SpaceEye for iPhone is released under the [MIT License](../LICENSE).
