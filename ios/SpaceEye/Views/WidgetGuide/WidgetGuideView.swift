@@ -29,7 +29,7 @@ struct WidgetGuideView: View {
     var body: some View {
         VStack(spacing: 0) {
             Picker("Where", selection: $place) {
-                ForEach(GuidePlace.allCases) { Text($0.rawValue).tag($0) }
+                ForEach(GuidePlace.allCases) { Text($0.title).tag($0) }
             }
             .pickerStyle(.segmented)
             .padding(.horizontal, 20)
@@ -96,7 +96,7 @@ struct WidgetGuideView: View {
         .padding(.bottom, 16)
     }
 
-    private func label(_ title: String) -> some View {
+    private func label(_ title: LocalizedStringKey) -> some View {
         Text(title)
             .font(.headline)
             .frame(maxWidth: .infinity)
@@ -107,7 +107,9 @@ struct WidgetGuideView: View {
         withAnimation { step = index }
         // VoiceOver stays on the button, so it is told what the new page says
         let text = String(steps[index].attributedText.characters)
-        AccessibilityNotification.Announcement("Step \(index + 1) of \(steps.count). \(text)").post()
+        AccessibilityNotification.Announcement(
+            String(localized: "Step \(index + 1) of \(steps.count). \(text)")
+        ).post()
     }
 }
 

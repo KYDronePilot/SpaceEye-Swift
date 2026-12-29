@@ -27,6 +27,7 @@ It needs iOS 17 or later.
 - The latest image of every view in the app, to zoom in on
 - A guide to adding the widget, with a mockup of every step as it looks on the version of iOS
   that is installed
+- In English and Simplified Chinese
 - No account. No access to your photos and no notifications, unless you turn on Photos album
   mode
 
@@ -79,6 +80,13 @@ and in `Shared/AppGroup.swift`.
 | `SpaceEye/Legacy` | Photos album mode |
 | `SpaceEyeWidget` | The widget extension: the widget, its timeline, and what can be chosen for it |
 | `Shared` | What both are built with: the satellite config, downloading and reading images |
+
+The text of the app is in string catalogs: `Localizable.xcstrings` in `SpaceEye` and in
+`SpaceEyeWidget`, and `Shared/Shared.xcstrings`, which also has the names of the views. A view
+that is new in the satellite config shows its English name until it is added there. The guide uses
+the words iOS itself uses for its buttons in each language.
+
+[`app_store_info.md`](app_store_info.md) has the text of the App Store listing.
 
 The app icon comes from [space-eye-icons](https://github.com/KYDronePilot/space-eye-icons): the
 Icon Composer document of the Mac app, set to apply to iOS.

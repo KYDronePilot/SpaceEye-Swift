@@ -15,10 +15,10 @@ enum WebError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case let .badURL(url): return "\(url) is not a web address."
-        case .noResponse: return "The server did not answer."
-        case let .status(code): return "The server answered with an error (\(code))."
-        case .notAnImage: return "The server sent something that is not an image."
+        case let .badURL(url): return String(localized: "\(url) is not a web address.", table: "Shared")
+        case .noResponse: return String(localized: "The server did not answer.", table: "Shared")
+        case let .status(code): return String(localized: "The server answered with an error (\(code)).", table: "Shared")
+        case .notAnImage: return String(localized: "The server sent something that is not an image.", table: "Shared")
         }
     }
 }

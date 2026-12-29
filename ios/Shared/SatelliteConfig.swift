@@ -57,6 +57,12 @@ struct SatelliteView: Codable, Equatable, Identifiable {
     var imageSources: [ImageSource]
     var description: String?
 
+    /// Name of the view in the language of the app. The config has the names in English: one that
+    /// is newer than the app, and so has no translation in it, stays in English.
+    var localizedName: String {
+        Bundle.main.localizedString(forKey: name, value: name, table: "Shared")
+    }
+
     /// How images of this view are meant to be shown
     var scaling: ScalingOption { imageSources.first?.defaultScaling ?? .fill }
 

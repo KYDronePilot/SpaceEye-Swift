@@ -1,0 +1,226 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ is not a web address." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 不是网址。"
+          }
+        }
+      }
+    },
+    "Australia" : {
+      "comment" : "Name of a view in the satellite config",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "澳大利亚"
+          }
+        }
+      }
+    },
+    "Continental US" : {
+      "comment" : "Name of a view in the satellite config",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "美国大陆"
+          }
+        }
+      }
+    },
+    "East Asia" : {
+      "comment" : "Name of a view in the satellite config",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "东亚"
+          }
+        }
+      }
+    },
+    "Europe" : {
+      "comment" : "Name of a view in the satellite config",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "欧洲"
+          }
+        }
+      }
+    },
+    "Full Disk" : {
+      "comment" : "Name of a view in the satellite config",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全盘"
+          }
+        }
+      }
+    },
+    "Middle East & South Asia" : {
+      "comment" : "Name of a view in the satellite config",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "中东和南亚"
+          }
+        }
+      }
+    },
+    "Northern Africa" : {
+      "comment" : "Name of a view in the satellite config",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "非洲北部"
+          }
+        }
+      }
+    },
+    "Northern Pacific" : {
+      "comment" : "Name of a view in the satellite config",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "北太平洋"
+          }
+        }
+      }
+    },
+    "Northern South America" : {
+      "comment" : "Name of a view in the satellite config",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "南美洲北部"
+          }
+        }
+      }
+    },
+    "Southeast Asia" : {
+      "comment" : "Name of a view in the satellite config",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "东南亚"
+          }
+        }
+      }
+    },
+    "Southern Africa" : {
+      "comment" : "Name of a view in the satellite config",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "非洲南部"
+          }
+        }
+      }
+    },
+    "Southern South America" : {
+      "comment" : "Name of a view in the satellite config",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "南美洲南部"
+          }
+        }
+      }
+    },
+    "The server answered with an error (%lld)." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "服务器返回错误（%lld）。"
+          }
+        }
+      }
+    },
+    "The server did not answer." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "服务器没有响应。"
+          }
+        }
+      }
+    },
+    "The server sent something that is not an image." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "服务器返回的内容不是图像。"
+          }
+        }
+      }
+    },
+    "Tropical Atlantic" : {
+      "comment" : "Name of a view in the satellite config",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "热带大西洋"
+          }
+        }
+      }
+    },
+    "Tropical Pacific" : {
+      "comment" : "Name of a view in the satellite config",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "热带太平洋"
+          }
+        }
+      }
+    },
+    "US West Coast" : {
+      "comment" : "Name of a view in the satellite config",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "美国西海岸"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

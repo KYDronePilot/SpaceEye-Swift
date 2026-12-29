@@ -108,7 +108,7 @@ struct EarthWidgetView: View {
                 HStack(spacing: 3) {
                     Text(entry.satelliteName)
                     if entry.imageDate != nil {
-                        Text("·")
+                        Text(verbatim: "·")
                         time
                     }
                 }

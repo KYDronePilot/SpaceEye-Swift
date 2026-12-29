@@ -32,12 +32,18 @@ struct GuideSystem: Equatable {
 }
 
 /// Where the widget can be added.
-enum GuidePlace: String, CaseIterable, Identifiable {
-    case homeScreen = "Home Screen"
-    case lockScreen = "Lock Screen"
-    case standBy = "StandBy"
+enum GuidePlace: CaseIterable, Identifiable {
+    case homeScreen, lockScreen, standBy
 
     var id: Self { self }
+
+    var title: LocalizedStringResource {
+        switch self {
+        case .homeScreen: return "Home Screen"
+        case .lockScreen: return "Lock Screen"
+        case .standBy: return "StandBy"
+        }
+    }
 }
 
 /// The screens there are mockups of.
@@ -50,12 +56,12 @@ enum GuideScene {
 struct GuideStep {
     let scene: GuideScene
     /// What to do, in Markdown: names of buttons are bold
-    let text: String
+    let text: LocalizedStringResource
     /// Something to know about the step
-    var note: String?
+    var note: LocalizedStringResource?
 
     var attributedText: AttributedString {
-        (try? AttributedString(markdown: text)) ?? AttributedString(text)
+        AttributedString(localized: text)
     }
 
     static func steps(for place: GuidePlace, on system: GuideSystem) -> [GuideStep] {
@@ -67,7 +73,7 @@ struct GuideStep {
     }
 
     private static func homeScreen(_ system: GuideSystem) -> [GuideStep] {
-        let edit: String
+        let edit: LocalizedStringResource
         if system.hasSymbolButtons {
             edit = "Tap the **paintbrush** in the top corner, then **Add Widget**."
         } else if system.hasEditMenu {

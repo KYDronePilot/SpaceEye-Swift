@@ -93,14 +93,14 @@ private struct ViewCard: View {
                             .padding(6)
                     }
                 }
-            Text(view.name)
+            Text(view.localizedName)
                 .font(.subheadline.weight(.medium))
                 .lineLimit(1)
         }
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(view.name)
-        .accessibilityValue(isSelected ? "On your widgets" : "")
+        .accessibilityLabel(view.localizedName)
+        .accessibilityValue(isSelected ? Text("On your widgets") : Text(verbatim: ""))
         .accessibilityAddTraits(.isButton)
     }
 }

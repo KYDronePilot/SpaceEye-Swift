@@ -18,7 +18,7 @@ struct ViewEntity: AppEntity {
     static let followAppID = -1
 
     /// The choice that makes a widget show whichever view is chosen in the app
-    static let followApp = ViewEntity(id: followAppID, name: "Chosen in SpaceEye", satelliteName: nil)
+    static let followApp = ViewEntity(id: followAppID, name: String(localized: "Chosen in SpaceEye"), satelliteName: nil)
 
     let id: Int
     let name: String
@@ -38,7 +38,7 @@ struct ViewEntity: AppEntity {
     }
 
     init(satellite: Satellite, view: SatelliteView) {
-        self.init(id: view.id, name: view.name, satelliteName: satellite.name)
+        self.init(id: view.id, name: view.localizedName, satelliteName: satellite.name)
     }
 }
 
