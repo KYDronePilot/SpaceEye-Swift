@@ -101,6 +101,7 @@
 "Version %@" = "版本 %@";
 "Acknowledgements" = "致谢";
 "Special thanks to NOAA STAR and the Regional and Mesoscale Meteorology Branch (RAMMB) of NOAA/NESDIS (located at Colorado State University) for providing the original satellite imagery." = "特别感谢 NOAA STAR 以及 NOAA/NESDIS 区域与中尺度气象处（RAMMB，位于科罗拉多州立大学）提供原始卫星图像。";
+"Contains modified EUMETSAT Meteosat data %@." = "包含经修改的 EUMETSAT Meteosat 数据 %@。";
 "Report a bug" = "报告问题";
 "Copyright © 2022 Michael Galliers." = "版权所有 © 2022 Michael Galliers。";
 

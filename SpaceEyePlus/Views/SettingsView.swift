@@ -244,6 +244,11 @@ struct SettingsView: View {
         }
     }
 
+    /// The year the latest images are from.
+    private var currentYear: String {
+        String(Calendar(identifier: .gregorian).component(.year, from: Date()))
+    }
+
     /// Dialog thanking those the app could not exist without.
     private var acknowledgements: some View {
         VStack(spacing: 0) {
@@ -257,7 +262,14 @@ struct SettingsView: View {
             .multilineTextAlignment(.center)
             .fixedSize(horizontal: false, vertical: true)
             .padding(.top, 8)
-            .padding(.bottom, 16)
+            // The credit EUMETSAT asks for wherever its satellites' images are used
+            Text(L("Contains modified EUMETSAT Meteosat data %@.", currentYear))
+                .font(.system(size: 12))
+                .foregroundColor(.secondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, 8)
+                .padding(.bottom, 16)
             Button(L("Done")) {
                 isShowingAcknowledgements = false
             }

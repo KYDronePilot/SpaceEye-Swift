@@ -116,6 +116,8 @@ Special thanks to [NOAA STAR](https://www.star.nesdis.noaa.gov/star/index.php) a
 [Regional and Mesoscale Meteorology Branch (RAMMB)](http://rammb.cira.colostate.edu) of
 NOAA/NESDIS (located at Colorado State University) for providing the satellite imagery.
 
+Contains modified [EUMETSAT](https://www.eumetsat.int) Meteosat data 2026.
+
 ## Issues
 
 If you find a bug or have a feature request, please create an issue on the

@@ -83,7 +83,7 @@ FREE AND OPEN SOURCE
 SpaceEye has no ads, no accounts and no in-app purchases. Its source code is available to everyone on GitHub.
 
 ACKNOWLEDGEMENTS
-Special thanks to NOAA STAR and the Regional and Mesoscale Meteorology Branch (RAMMB) of NOAA/NESDIS (located at Colorado State University) for providing the satellite imagery.
+Special thanks to NOAA STAR and the Regional and Mesoscale Meteorology Branch (RAMMB) of NOAA/NESDIS (located at Colorado State University) for providing the satellite imagery. Contains modified EUMETSAT Meteosat data 2026.
 ```
 
 ### What's new in 3.0.0 (4000)
@@ -174,7 +174,7 @@ SpaceEye 把实时的地球卫星影像设为你的桌面壁纸，并全天自�
 SpaceEye 没有广告，无需账户，也没有 App 内购买。源代码在 GitHub 上向所有人开放。
 
 致谢
-特别感谢 NOAA STAR 以及 NOAA/NESDIS 的区域和中尺度气象学分部（RAMMB，位于科罗拉多州立大学）提供卫星图像。
+特别感谢 NOAA STAR 以及 NOAA/NESDIS 的区域和中尺度气象学分部（RAMMB，位于科罗拉多州立大学）提供卫星图像。包含经修改的 EUMETSAT Meteosat 数据 2026。
 ```
 
 ### What's new in 3.0.0 (4000)
