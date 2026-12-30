@@ -101,6 +101,7 @@
 "Version %@" = "Version %@";
 "Acknowledgements" = "Acknowledgements";
 "Special thanks to NOAA STAR and the Regional and Mesoscale Meteorology Branch (RAMMB) of NOAA/NESDIS (located at Colorado State University) for providing the original satellite imagery." = "Special thanks to NOAA STAR and the Regional and Mesoscale Meteorology Branch (RAMMB) of NOAA/NESDIS (located at Colorado State University) for providing the original satellite imagery.";
+"Contains modified EUMETSAT Meteosat data %@." = "Contains modified EUMETSAT Meteosat data %@.";
 "Report a bug" = "Report a bug";
 "Copyright © 2022 Michael Galliers." = "Copyright © 2022 Michael Galliers.";
 

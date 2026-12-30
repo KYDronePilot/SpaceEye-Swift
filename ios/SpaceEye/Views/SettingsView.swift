@@ -21,6 +21,11 @@ struct SettingsView: View {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
     }
 
+    /// The year the latest images are from.
+    private var currentYear: String {
+        String(Calendar(identifier: .gregorian).component(.year, from: Date()))
+    }
+
     var body: some View {
         NavigationStack {
             Form {
@@ -80,6 +85,10 @@ struct SettingsView: View {
 
                 Section("Acknowledgements") {
                     Text("Special thanks to NOAA STAR and the Regional and Mesoscale Meteorology Branch (RAMMB) of NOAA/NESDIS (located at Colorado State University) for providing the original satellite imagery.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                    // The credit EUMETSAT asks for wherever its satellites' images are used
+                    Text("Contains modified EUMETSAT Meteosat data \(currentYear).")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }

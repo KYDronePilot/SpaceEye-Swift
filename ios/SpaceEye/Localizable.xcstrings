@@ -211,6 +211,16 @@
         }
       }
     },
+    "Contains modified EUMETSAT Meteosat data %@." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "包含经修改的 EUMETSAT Meteosat 数据 %@。"
+          }
+        }
+      }
+    },
     "Couldn't load the image" : {
       "localizations" : {
         "zh-Hans" : {
