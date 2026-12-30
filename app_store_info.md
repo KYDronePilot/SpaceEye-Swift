@@ -13,7 +13,7 @@ How the fields work together:
 
 The name and the subtitle are shared with the [iPhone version](ios/app_store_info.md), and change
 for both when its first version goes on sale. The keywords of a version can't be changed once it is
-in review, so those of 3.0.0 still go with its first name, "SpaceEye: Satellite Wallpaper".
+in review. Those of 3.0.1 go with the new name, which no longer has "wallpaper" and "desktop".
 
 ## English (U.S.)
 
@@ -30,12 +30,6 @@ Live Earth Views from Space
 ```
 
 ### Keywords (100)
-
-```
-weather,background,space,planet,globe,dynamic,cloud,view,storm,hurricane,noaa,goes,himawari,meteosat
-```
-
-For the next version, as the name and the subtitle no longer have "wallpaper" and "desktop":
 
 ```
 weather,wallpaper,desktop,background,planet,globe,dynamic,cloud,storm,hurricane,noaa,goes,himawari
@@ -86,9 +80,11 @@ ACKNOWLEDGEMENTS
 Special thanks to NOAA STAR and the Regional and Mesoscale Meteorology Branch (RAMMB) of NOAA/NESDIS (located at Colorado State University) for providing the satellite imagery. Contains modified EUMETSAT Meteosat data 2026.
 ```
 
-### What's new in 3.0.0 (4000)
+### What's new in 3.0.1 (4000)
 
 ```
+3.0.1 adds the credit for the Meteosat images to the acknowledgements, in the settings.
+
 SpaceEye 3 is the biggest update yet. SpaceEye+ is now simply SpaceEye, with a new icon, and it is now free.
 
 • More of the Earth: 19 views in all, with new ones of Europe, Africa, the Middle East and South Asia, East Asia, Southeast Asia and Australia
@@ -177,9 +173,11 @@ SpaceEye 没有广告，无需账户，也没有 App 内购买。源代码在 Gi
 特别感谢 NOAA STAR 以及 NOAA/NESDIS 的区域和中尺度气象学分部（RAMMB，位于科罗拉多州立大学）提供卫星图像。包含经修改的 EUMETSAT Meteosat 数据 2026。
 ```
 
-### What's new in 3.0.0 (4000)
+### What's new in 3.0.1 (4000)
 
 ```
+3.0.1 在“设置”的“致谢”中加入了 Meteosat 图像的来源说明。
+
 SpaceEye 3 是迄今最大的一次更新。SpaceEye+ 现在更名为 SpaceEye，换上了新图标，并且免费。
 
 • 更多地球视图：共 19 个，新增欧洲、非洲、中东和南亚、东亚、东南亚和澳大利亚
