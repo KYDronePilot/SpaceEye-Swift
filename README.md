@@ -16,7 +16,7 @@ SpaceEye, which also runs on Windows, is at
 
 ## Install
 
-- **Mac App Store**: [SpaceEye on the Mac App Store](https://apps.apple.com/app/id1539851747).
+- **Mac App Store**: [SpaceEye on the Mac App Store](https://apps.apple.com/app/id1539851747?platform=mac).
   Updates arrive through the store.
 - **Direct download**: zips for Apple Silicon and for Intel Macs are attached to each of the
   [releases](https://github.com/KYDronePilot/SpaceEye-Swift/releases). They are signed and
