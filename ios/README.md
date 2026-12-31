@@ -11,9 +11,9 @@ This folder holds the iPhone app. [SpaceEye for Mac](../README.md), which sets t
 the desktop wallpaper, is in the rest of this repository, and the original SpaceEye, which also
 runs on Windows, is at [KYDronePilot/SpaceEye](https://github.com/KYDronePilot/SpaceEye).
 
-SpaceEye for iPhone is not on the App Store yet. It is being prepared as the iPhone version of
-[SpaceEye on the App Store](https://apps.apple.com/app/id1539851747), which is the Mac app today.
-It needs iOS 17 or later.
+Get it from the App Store:
+[SpaceEye for iPhone](https://apps.apple.com/app/id1539851747?platform=iphone). It needs iOS 17 or
+later.
 
 ## Features
 
