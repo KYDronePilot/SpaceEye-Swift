@@ -90,7 +90,7 @@ struct LegacyAlbumView: View {
     private var wallpaper: some View {
         Section {
             if let selected = model.selected {
-                LabeledContent("View", value: "\(selected.satellite.name) \(selected.view.localizedName)")
+                LabeledContent("View", value: "\(selected.satelliteName) \(selected.name)")
             }
             Picker("Image", selection: scaleMode) {
                 ForEach(LegacyScaleMode.allCases) { Text($0.title).tag($0) }

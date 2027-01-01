@@ -68,6 +68,11 @@ WIDGETS FOR EVERY SCREEN
 • GOES-East, GOES-West, Himawari-9, Meteosat-12 and Meteosat-9
 • Full disk views of the whole planet
 • Regional views: Continental US, US West Coast, South America, Europe, Africa, the Middle East and South Asia, East Asia, Southeast Asia, Australia, and the Atlantic and Pacific oceans
+• A view is picked for your time zone when you first open the app
+
+MAKE YOUR OWN VIEWS
+• Crop any full disk view to exactly the part of the Earth you want on your widgets
+• Keep as many custom views as you like, and give each widget its own
 
 LOOK CLOSER
 • Open any view in the app and zoom in on the clouds, storms and coastlines
@@ -89,6 +94,16 @@ SpaceEye has no in-app purchases, and its source code is available to everyone o
 
 ACKNOWLEDGEMENTS
 Special thanks to NOAA STAR and the Regional and Mesoscale Meteorology Branch (RAMMB) of NOAA/NESDIS (located at Colorado State University) for providing the satellite imagery. Contains modified EUMETSAT Meteosat data 2026.
+```
+
+### What's new in 3.1.0 (4000)
+
+```
+• Make your own views: crop any full disk view to the part of the Earth you want, and put it on your widgets. Tap + to start.
+• Pictures in the app are brought up to date whenever you come back to it, and when you pull down
+• If a live image isn't available, SpaceEye now tells you that an image from an earlier day is shown instead
+• Widgets recover sooner when an image can't be downloaded
+• New to SpaceEye? It now starts with the satellite nearest to you
 ```
 
 ### Screenshot captions
@@ -146,6 +161,11 @@ SpaceEye 是一款卫星影像小组件，适用于主屏幕、锁定屏幕和�
 • GOES-East、GOES-West、Himawari-9（向日葵 9 号）、Meteosat-12 和 Meteosat-9
 • 展示整个星球的全盘视图
 • 区域视图：美国本土、美国西海岸、南美洲、欧洲、非洲、中东和南亚、东亚、东南亚、澳大利亚，以及大西洋和太平洋
+• 首次打开时，会根据你的时区选好一个视图
+
+创建你自己的视图
+• 将任意全盘视图裁剪为你想在小组件上显示的地球区域
+• 自定义视图数量不限，每个小组件都可以显示不同的视图
 
 看得更近
 • 在 App 中打开任意视图，放大查看云层、风暴和海岸线
@@ -169,6 +189,16 @@ SpaceEye 没有 App 内购买，源代码在 GitHub 上向所有人开放。
 特别感谢 NOAA STAR 以及 NOAA/NESDIS 区域与中尺度气象处（RAMMB，位于科罗拉多州立大学）提供卫星图像。包含经修改的 EUMETSAT Meteosat 数据 2026。
 ```
 
+### What's new in 3.1.0 (4000)
+
+```
+• 创建你自己的视图：将任意全盘视图裁剪为你想看的地球区域，并显示在小组件上。轻点 + 即可开始。
+• 每次回到 App 或下拉时，图片都会更新到最新
+• 当无法获取实时图像时，SpaceEye 会提示当前显示的是之前某天的图像
+• 图像下载失败后，小组件能更快恢复
+• 初次使用 SpaceEye？现在会从离你最近的卫星开始
+```
+
 ### Screenshot captions
 
 1. 实时地球，就在主屏幕上。*全天自动更新的卫星小组件。*
@@ -187,6 +217,7 @@ To try it:
 1. Open the app. The welcome page leads to a guide to adding the widget, or tap "Choose a View First" to see all views.
 2. Add the SpaceEye widget to the Home Screen or the Lock Screen. It downloads the latest image by itself.
 3. Tap a view in the app, then "Show on My Widgets", to change what the widgets show. Touch and hold a widget and tap Edit Widget to give it a view of its own.
+4. Tap + in the app to make a view from part of a full disk image.
 
 Photos album mode (Settings > Photos Album Mode) is optional and off by default. It asks for full access to the photo library only when it is turned on, because it creates an album, saves each new satellite image to it, and moves the older images it saved itself to a second album. It never deletes a photo without iOS asking the user. It is the only feature that uses background fetch and notifications.
 
@@ -197,7 +228,7 @@ The images come from NOAA and the RAMMB/CIRA group at Colorado State University,
 
 | Field | Value |
 | --- | --- |
-| Version | 3.0.0 |
+| Version | 3.1.0 |
 | Copyright | 2026 Michael Galliers |
 | Support URL | https://github.com/KYDronePilot/SpaceEye-Swift/issues |
 | Marketing URL | https://spaceeye.app |

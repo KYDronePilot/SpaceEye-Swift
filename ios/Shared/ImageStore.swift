@@ -19,6 +19,10 @@ struct StoredImage: Equatable {
         var lastModified: Date?
         /// When the satellite took the image
         var imageTaken: Date?
+        /// Whether this is an image from an earlier day, which the server puts in the place of
+        /// the latest one when the satellite's images don't arrive. Not known for images
+        /// downloaded by version 3.0.
+        var isBackup: Bool?
         /// When the server was last asked for the image
         var checked: Date
     }
@@ -28,6 +32,13 @@ struct StoredImage: Equatable {
 
     /// When the image is from: when it was taken if the server says so, else when it was published
     var imageDate: Date? { meta.imageTaken ?? meta.lastModified }
+
+    var isBackup: Bool { meta.isBackup == true }
+
+    /// Whether this and another are the same image, whenever the server was last asked for it
+    func hasSameImage(as other: StoredImage) -> Bool {
+        fileURL == other.fileURL && meta.etag == other.meta.etag && meta.lastModified == other.meta.lastModified
+    }
 }
 
 enum ImageStore {
@@ -84,6 +95,7 @@ enum ImageStore {
     ) async -> StoredImage? {
         let existing = stored(source)
         if let existing, Date().timeIntervalSince(existing.meta.checked) < maxAge {
+            await Downloads.shared.recordSuccess(at: existing.meta.checked)
             return existing
         }
         return (try? await update(source, background: background)) ?? existing
@@ -111,6 +123,8 @@ enum ImageStore {
                 lastModified: response.value(forHTTPHeaderField: "Last-Modified").flatMap(parseHTTPDate),
                 imageTaken: response.value(forHTTPHeaderField: "x-amz-meta-time-image-taken")
                     .flatMap(parseImageTaken),
+                isBackup: response.value(forHTTPHeaderField: "x-amz-meta-is-backup")
+                    .map { $0.lowercased() == "true" },
                 checked: Date()
             )
             write(meta, for: source)
@@ -133,6 +147,13 @@ enum ImageStore {
         formatter.timeZone = TimeZone(identifier: "GMT")
         formatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss"
         return formatter.date(from: String(string.prefix(19)))
+    }
+
+    /// Whether images are arriving: one that was asked for was downloaded, or found to still be the
+    /// latest, no longer ago than this.
+    static func hasReachedServer(within age: TimeInterval) async -> Bool {
+        guard let date = await Downloads.shared.lastSuccess else { return false }
+        return Date().timeIntervalSince(date) < age
     }
 
     /// Delete stored images the server hasn't been asked for in a while (views nobody shows).
@@ -174,8 +195,13 @@ enum ImageStore {
     ///
     /// - Parameters:
     ///   - fileURL: The image
+    ///   - crop: The part of the image that is wanted, if not all of it
     ///   - maxPixelSize: Longest side of the image that is wanted, in pixels
-    static func image(at fileURL: URL, maxPixelSize: CGFloat) -> UIImage? {
+    static func image(at fileURL: URL, crop: CropRegion? = nil, maxPixelSize: CGFloat) -> UIImage? {
+        if let crop {
+            let space = CGSize(width: maxPixelSize, height: maxPixelSize)
+            return image(at: fileURL, crop: crop, toShowIn: space, scaling: .fit)
+        }
         let sourceOptions = [kCGImageSourceShouldCache: false] as CFDictionary
         guard let source = CGImageSourceCreateWithURL(fileURL as CFURL, sourceOptions) else { return nil }
         return image(from: source, maxPixelSize: maxPixelSize)
@@ -199,26 +225,32 @@ enum ImageStore {
     /// Read in one go, an image of 2400 by 1440 pixels takes 14 MB by itself, before the copy
     /// at the size that is wanted. So the image is read a band of rows at a time, each band
     /// drawn into the result as it is read, which takes little more memory than the result.
-    static func image(at fileURL: URL, toShowIn pixelSize: CGSize, scaling: ScalingOption) -> UIImage? {
+    ///
+    /// - Parameters:
+    ///   - fileURL: The image
+    ///   - crop: The part of the image to show, if not all of it. To fill the space, it is grown to
+    ///     the shape of the space.
+    ///   - pixelSize: Size of the space in pixels
+    ///   - scaling: Whether to fill the space, or fit in it
+    static func image(
+        at fileURL: URL, crop: CropRegion? = nil, toShowIn pixelSize: CGSize, scaling: ScalingOption
+    ) -> UIImage? {
         let sourceOptions = [kCGImageSourceShouldCache: false] as CFDictionary
         guard let source = CGImageSourceCreateWithURL(fileURL as CFURL, sourceOptions),
               let size = self.pixelSize(of: source), pixelSize.width > 0, pixelSize.height > 0
         else {
             return nil
         }
-        let widthRatio = pixelSize.width / size.width
-        let heightRatio = pixelSize.height / size.height
-        // An image smaller than the space is left as it is, and enlarged when shown
-        let scale = min(1, scaling == .fit ? min(widthRatio, heightRatio) : max(widthRatio, heightRatio))
-        let result: CGSize
-        switch scaling {
-        case .fit:
-            result = CGSize(width: size.width * scale, height: size.height * scale)
-        case .fill:
-            // The shape of the space, no larger than the image has the pixels for
-            let shrink = min(1, size.width / pixelSize.width, size.height / pixelSize.height)
-            result = CGSize(width: pixelSize.width * shrink, height: pixelSize.height * shrink)
+        var region = crop ?? .whole
+        if scaling == .fill {
+            // The whole image can't grow, so it is cut to the shape of the space
+            region = region.grown(
+                toAspectRatio: pixelSize.width / pixelSize.height, imageAspectRatio: size.width / size.height
+            )
         }
+        let shown = region.rect(in: size)
+        // An image smaller than the space is left as it is, and enlarged when shown
+        let scale = min(1, pixelSize.width / shown.width, pixelSize.height / shown.height)
 
         // Not kept in memory once read: each band is read when it is drawn, and let go of
         var imageOptions: [CFString: Any] = [kCGImageSourceShouldCache: false]
@@ -228,7 +260,10 @@ enum ImageStore {
             imageOptions[kCGImageSourceSubsampleFactor] = step
         }
         guard let image = CGImageSourceCreateImageAtIndex(source, 0, imageOptions as CFDictionary),
-              let drawn = draw(image, filling: result)
+              let drawn = draw(
+                  region.rect(in: CGSize(width: image.width, height: image.height)), of: image,
+                  at: CGSize(width: shown.width * scale, height: shown.height * scale)
+              )
         else {
             return nil
         }
@@ -238,12 +273,17 @@ enum ImageStore {
     /// About how many rows of an image are read at a time
     private static let bandRows: CGFloat = 256
 
-    /// Draw the middle of an image into a new bitmap of a size, scaled to fill it. Only the part
-    /// of the image that is seen is read, a band of rows at a time.
-    private static func draw(_ image: CGImage, filling size: CGSize) -> CGImage? {
+    /// Draw part of an image into a new bitmap of a size. Only that part of the image is read, a
+    /// band of rows at a time.
+    ///
+    /// - Parameters:
+    ///   - region: The part of the image in pixels, measured from its top left
+    ///   - image: The image
+    ///   - size: Size of the bitmap in pixels, which has the shape of the region
+    private static func draw(_ region: CGRect, of image: CGImage, at size: CGSize) -> CGImage? {
         let width = max(1, Int(size.width.rounded()))
         let height = max(1, Int(size.height.rounded()))
-        guard let colorSpace = CGColorSpace(name: CGColorSpace.sRGB),
+        guard region.width > 0, region.height > 0, let colorSpace = CGColorSpace(name: CGColorSpace.sRGB),
               let context = CGContext(
                   data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0, space: colorSpace,
                   bitmapInfo: CGImageAlphaInfo.noneSkipFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue
@@ -253,34 +293,32 @@ enum ImageStore {
         }
         context.interpolationQuality = .high
 
-        let imageWidth = CGFloat(image.width)
-        let imageHeight = CGFloat(image.height)
-        let scale = max(CGFloat(width) / imageWidth, CGFloat(height) / imageHeight)
-        // Where the whole image goes in the bitmap, most of it outside. The bitmap counts from
-        // its bottom left, the rows and columns of the image from its top left.
-        let originX = (CGFloat(width) - imageWidth * scale) / 2
-        let originY = (CGFloat(height) - imageHeight * scale) / 2
+        let scaleX = CGFloat(width) / region.width
+        let scaleY = CGFloat(height) / region.height
         // Pixels read around a band that aren't drawn, so that scaling is smooth across bands
-        let margin = (4 / scale).rounded(.up)
-        let left = max(0, (-originX / scale).rounded(.down) - margin)
-        let right = min(imageWidth, ((CGFloat(width) - originX) / scale).rounded(.up) + margin)
+        let margin = (4 / min(scaleX, scaleY)).rounded(.up)
+        let left = max(0, region.minX.rounded(.down) - margin)
+        let right = min(CGFloat(image.width), region.maxX.rounded(.up) + margin)
 
-        let step = max(1, Int((bandRows * scale).rounded(.down)))
+        let step = max(1, Int((bandRows * scaleY).rounded(.down)))
         var y = 0
         while y < height {
-            // Rows y to y + rows of the bitmap, and the rows of the image that end up in them
+            // Rows y to y + rows of the bitmap, which counts from its bottom, and the rows of the
+            // image that end up in them, which counts from its top
             let rows = min(step, height - y)
-            let top = imageHeight - (CGFloat(y + rows) - originY) / scale
-            let bottom = imageHeight - (CGFloat(y) - originY) / scale
+            let top = region.minY + CGFloat(height - y - rows) / scaleY
+            let bottom = region.minY + CGFloat(height - y) / scaleY
             let from = max(0, top.rounded(.down) - margin)
-            let to = min(imageHeight, bottom.rounded(.up) + margin)
-            let part = CGRect(x: left, y: from, width: right - left, height: to - from)
-            guard let band = image.cropping(to: part) else { return nil }
+            let to = min(CGFloat(image.height), bottom.rounded(.up) + margin)
+            guard let band = image.cropping(to: CGRect(x: left, y: from, width: right - left, height: to - from))
+            else {
+                return nil
+            }
             context.saveGState()
             context.clip(to: CGRect(x: 0, y: y, width: width, height: rows))
             context.draw(band, in: CGRect(
-                x: originX + left * scale, y: originY + (imageHeight - to) * scale,
-                width: (right - left) * scale, height: (to - from) * scale
+                x: (left - region.minX) * scaleX, y: CGFloat(height) - (to - region.minY) * scaleY,
+                width: (right - left) * scaleX, height: (to - from) * scaleY
             ))
             context.restoreGState()
             y += rows
@@ -295,6 +333,13 @@ private actor Downloads {
 
     private var running: [String: Task<StoredImage, Error>] = [:]
 
+    /// When an image was last downloaded, or found to still be the latest
+    private(set) var lastSuccess: Date?
+
+    func recordSuccess(at date: Date) {
+        lastSuccess = max(date, lastSuccess ?? .distantPast)
+    }
+
     func image(for source: ImageSource, background: Bool) async throws -> StoredImage {
         if let task = running[source.url] {
             return try await task.value
@@ -302,6 +347,8 @@ private actor Downloads {
         let task = Task { try await ImageStore.download(source, background: background) }
         running[source.url] = task
         defer { running[source.url] = nil }
-        return try await task.value
+        let image = try await task.value
+        recordSuccess(at: Date())
+        return image
     }
 }

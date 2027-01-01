@@ -21,9 +21,13 @@ later.
   and Meteosat-9
 - Full disk views of the whole planet, and views of regions such as the continental US, Europe
   and the tropical Atlantic
+- Views of your own: crop any full disk view to the part of the Earth you want on your widgets
+- The first view is the satellite nearest to you, going by your time zone
 - A widget in three Home Screen sizes, and two for the Lock Screen. It also shows in StandBy
 - Widgets follow the view chosen in the app, or each can be set to a view of its own
 - An optional caption with the name of the view and the time the image was taken
+- Backup images are marked as such: when a live image isn't available, the server sends one from the
+  same time on an earlier day
 - The latest image of every view in the app, to zoom in on
 - A guide to adding the widget, with a mockup of every step as it looks on the version of iOS
   that is installed
@@ -55,6 +59,10 @@ albums if they are there.
   dozen reloads a day and decides when they happen, so an image can be somewhat behind.
 - The image is chosen for the size of the widget, and is asked for with the `ETag` of the one
   already there, so an image that hasn't changed isn't downloaded again.
+- If an image can't be downloaded, it is tried once more a second later. After that the widget asks to
+  be reloaded in 5 minutes instead of 15, twice in a row at most, to not use up its reloads.
+- A custom view is cropped from an image just large enough for the part that is shown. A widget shows
+  the region grown to its own shape, so that all of the region is seen.
 - Images are kept in the app group container, which the app and the widget share: several widgets
   on the same view, and the app, download an image once.
 - In Low Data Mode a widget keeps the image it has.
@@ -76,15 +84,29 @@ and in `Shared/AppGroup.swift`.
 | Folder | What is in it |
 | --- | --- |
 | `SpaceEye` | The app: the gallery of views, the page of a view, the widget guide and Settings |
+| `SpaceEye/Views/CustomView` | The page for making a custom view |
 | `SpaceEye/Views/WidgetGuide` | The widget guide: its steps for each version of iOS, and the mockups |
 | `SpaceEye/Legacy` | Photos album mode |
 | `SpaceEyeWidget` | The widget extension: the widget, its timeline, and what can be chosen for it |
-| `Shared` | What both are built with: the satellite config, downloading and reading images |
+| `Shared` | What both are built with: the satellite config, custom views, downloading and reading images |
+| `SpaceEyeTests` | Unit tests |
+
+To run the unit tests, choose Product > Test in Xcode, or:
+
+```bash
+xcodebuild test \
+  -project SpaceEye.xcodeproj \
+  -scheme SpaceEye \
+  -destination "platform=iOS Simulator,name=iPhone 17"
+```
 
 The text of the app is in string catalogs: `Localizable.xcstrings` in `SpaceEye` and in
 `SpaceEyeWidget`, and `Shared/Shared.xcstrings`, which also has the names of the views. A view
 that is new in the satellite config shows its English name until it is added there. The guide uses
 the words iOS itself uses for its buttons in each language.
+
+The app asks for a review with iOS's own prompt, which Apple shows at most three times a year. The
+rules for when are in `SpaceEye/Model/ReviewPrompt.swift`.
 
 [`app_store_info.md`](app_store_info.md) has the text of the App Store listing.
 

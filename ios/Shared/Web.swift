@@ -49,7 +49,28 @@ enum Web {
         case modified(data: Data, response: HTTPURLResponse)
     }
 
-    /// Download something, unless what the app already has is still the latest.
+    /// How long to wait before trying again
+    private static let retryDelay: Duration = .seconds(1)
+
+    /// Whether something that went wrong is likely to go right a moment later: a connection that
+    /// was dropped, or a server that was briefly out of order. Without a connection there is no
+    /// point, and a server that takes too long has used up the time there is.
+    static func isWorthRetrying(_ error: Error) -> Bool {
+        switch error {
+        case let WebError.status(code):
+            return (500..<600).contains(code)
+        case let error as URLError:
+            return [
+                .networkConnectionLost, .cannotConnectToHost, .cannotFindHost, .dnsLookupFailed, .badServerResponse,
+                .secureConnectionFailed,
+            ].contains(error.code)
+        default:
+            return false
+        }
+    }
+
+    /// Download something, unless what the app already has is still the latest. If it goes wrong
+    /// in a way that may be over in a moment, it is tried once more.
     ///
     /// - Parameters:
     ///   - url: What to download
@@ -57,6 +78,15 @@ enum Web {
     ///   - background: Whether nobody is waiting for this. Such a download is not made in Low
     ///     Data Mode.
     static func get(_ url: URL, etag: String? = nil, background: Bool = false) async throws -> Response {
+        do {
+            return try await getOnce(url, etag: etag, background: background)
+        } catch where isWorthRetrying(error) {
+            try await Task.sleep(for: retryDelay)
+            return try await getOnce(url, etag: etag, background: background)
+        }
+    }
+
+    private static func getOnce(_ url: URL, etag: String?, background: Bool) async throws -> Response {
         var request = URLRequest(url: url)
         if let etag {
             request.setValue(etag, forHTTPHeaderField: "If-None-Match")

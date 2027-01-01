@@ -29,6 +29,7 @@ struct SpaceEyeApp: App {
             case .active:
                 model.becameActive()
             case .background:
+                model.enteredBackground()
                 LegacyAlbum.shared.scheduleBackgroundRefresh()
             default:
                 break

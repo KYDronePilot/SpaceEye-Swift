@@ -21,6 +21,7 @@ struct RootView: View {
                     ViewDetailView(viewID: viewID)
                 }
         }
+        .asksForReview()
         .fullScreenCover(isPresented: $model.showsWelcome) {
             WelcomeView()
         }

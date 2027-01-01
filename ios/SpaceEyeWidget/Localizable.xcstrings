@@ -83,6 +83,16 @@
           }
         }
       }
+    },
+    "Your Views" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的视图"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

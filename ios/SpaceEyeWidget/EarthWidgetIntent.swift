@@ -37,30 +37,37 @@ struct ViewEntity: AppEntity {
         self.satelliteName = satelliteName
     }
 
-    init(satellite: Satellite, view: SatelliteView) {
-        self.init(id: view.id, name: view.localizedName, satelliteName: satellite.name)
+    init(_ view: EarthView) {
+        self.init(id: view.id, name: view.name, satelliteName: view.satelliteName)
     }
 }
 
 struct ViewEntityQuery: EntityQuery {
     func entities(for identifiers: [Int]) async throws -> [ViewEntity] {
         let config = SatelliteConfigStore.cached()
+        let customViews = CustomViewStore.all()
         return identifiers.compactMap { id in
             if id == ViewEntity.followAppID {
                 return .followApp
             }
-            // A view that is no longer in the config is dropped, which makes the widget
-            // show the view chosen in the app
-            return config.satelliteAndView(withViewId: id).map(ViewEntity.init)
+            // A view that is no longer there is dropped, which makes the widget show the view
+            // chosen in the app
+            return config.earthView(withID: id, customViews: customViews).map(ViewEntity.init)
         }
     }
 
     func suggestedEntities() async throws -> IntentItemCollection<ViewEntity> {
         let config = await SatelliteConfigStore.current()
         var sections = [IntentItemSection<ViewEntity>(items: [IntentItem(ViewEntity.followApp)])]
-        for satellite in config.satellites where !satellite.views.isEmpty {
-            let items = satellite.views.map { IntentItem(ViewEntity(satellite: satellite, view: $0)) }
-            sections.append(IntentItemSection("\(satellite.name)", items: items))
+        let customViews = CustomViewStore.all()
+        let customItems = customViews
+            .compactMap { config.earthView(withID: $0.id, customViews: customViews) }
+            .map { IntentItem(ViewEntity($0)) }
+        if !customItems.isEmpty {
+            sections.append(IntentItemSection("Your Views", items: customItems))
+        }
+        for (satellite, views) in config.earthViews where !views.isEmpty {
+            sections.append(IntentItemSection("\(satellite.name)", items: views.map { IntentItem(ViewEntity($0)) }))
         }
         return IntentItemCollection(sections: sections)
     }

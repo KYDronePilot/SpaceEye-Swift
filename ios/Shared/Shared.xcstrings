@@ -35,6 +35,16 @@
         }
       }
     },
+    "Custom %lld" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自定义 %lld"
+          }
+        }
+      }
+    },
     "East Asia" : {
       "comment" : "Name of a view in the satellite config",
       "extractionState" : "manual",

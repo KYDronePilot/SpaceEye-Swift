@@ -18,50 +18,80 @@ final class ImageLoader {
     private(set) var stored: StoredImage?
     private(set) var failed = false
 
+    /// The part of the image that is loaded, and how large
+    private struct Shape: Equatable {
+        let crop: CropRegion?
+        let maxPixelSize: CGFloat
+    }
+
+    @ObservationIgnored private var shape: Shape?
+    @ObservationIgnored private var sourceURL: String?
+
     /// Load the image of a source.
     ///
     /// - Parameters:
     ///   - source: Which image
+    ///   - crop: The part of the image to load, if not all of it
     ///   - maxPixelSize: Longest side to read the image at, in pixels
     ///   - maxAge: How long ago the server may have last been asked for the image, in seconds
-    func load(_ source: ImageSource?, maxPixelSize: CGFloat, maxAge: TimeInterval = 5 * 60) async {
+    func load(
+        _ source: ImageSource?, crop: CropRegion? = nil, maxPixelSize: CGFloat, maxAge: TimeInterval = 5 * 60
+    ) async {
+        let shape = Shape(crop: crop, maxPixelSize: maxPixelSize)
         failed = false
+        if source?.url != sourceURL {
+            // An image of something else must not pass for this one, least of all if this one
+            // can't be loaded
+            sourceURL = source?.url
+            image = nil
+            stored = nil
+        }
         guard let source else {
             failed = true
             return
         }
         if let existing = ImageStore.stored(source) {
-            await show(existing, maxPixelSize: maxPixelSize)
+            await show(existing, shape: shape)
         }
         guard !Task.isCancelled else { return }
         let latest = await ImageStore.latest(source, maxAge: maxAge)
         guard !Task.isCancelled else { return }
         if let latest {
-            if latest != stored || image == nil {
-                await show(latest, maxPixelSize: maxPixelSize)
-            }
+            await show(latest, shape: shape)
         } else if image == nil {
             failed = true
         }
     }
 
-    private func show(_ stored: StoredImage, maxPixelSize: CGFloat) async {
+    private func show(_ stored: StoredImage, shape: Shape) async {
+        if image != nil, shape == self.shape, self.stored?.hasSameImage(as: stored) == true {
+            // Already on screen, only looked for more recently
+            self.stored = stored
+            return
+        }
         let fileURL = stored.fileURL
         let decoded = await Task.detached(priority: .userInitiated) {
-            ImageStore.image(at: fileURL, maxPixelSize: maxPixelSize)
+            ImageStore.image(at: fileURL, crop: shape.crop, maxPixelSize: shape.maxPixelSize)
         }.value
         guard !Task.isCancelled, let decoded else { return }
         image = decoded
         self.stored = stored
+        self.shape = shape
     }
 }
 
-/// The latest image of a view, on black.
+/// The latest image of a view, on black, for the gallery.
 struct SourceImage: View {
-    let source: ImageSource?
-    let scaling: ScalingOption
-    /// Longest side to read the image at, in pixels
-    var maxPixelSize: CGFloat = 600
+    let view: EarthView
+
+    /// What the image is loaded again for
+    private struct Request: Equatable {
+        let source: ImageSource?
+        let crop: CropRegion?
+        let refreshCount: Int
+    }
+
+    @Environment(AppModel.self) private var model
 
     @State private var loader = ImageLoader()
 
@@ -71,7 +101,7 @@ struct SourceImage: View {
                 if let image = loader.image {
                     Image(uiImage: image)
                         .resizable()
-                        .aspectRatio(contentMode: scaling == .fit ? .fit : .fill)
+                        .aspectRatio(contentMode: view.scaling == .fit ? .fit : .fill)
                         .transition(.opacity)
                 } else if loader.failed {
                     Image(systemName: "wifi.slash")
@@ -81,10 +111,29 @@ struct SourceImage: View {
                 }
             }
             .clipped()
-            .animation(.easeOut(duration: 0.2), value: loader.image == nil)
-            .task(id: source?.id) {
-                await loader.load(source, maxPixelSize: maxPixelSize)
+            .overlay(alignment: .topLeading) {
+                if loader.stored?.isBackup == true {
+                    BackupBadge().padding(7)
+                }
             }
+            .animation(.easeOut(duration: 0.2), value: loader.image == nil)
+            .task(id: Request(source: view.gallerySource, crop: view.galleryCrop, refreshCount: model.refreshCount)) {
+                await loader.load(
+                    view.gallerySource, crop: view.galleryCrop, maxPixelSize: EarthView.galleryPixelSize.width
+                )
+            }
+    }
+}
+
+/// Marks an image from an earlier day that is standing in for the latest one.
+struct BackupBadge: View {
+    var body: some View {
+        Text("Backup image")
+            .font(.caption2.weight(.semibold))
+            .foregroundStyle(.black)
+            .padding(.horizontal, 7)
+            .padding(.vertical, 3)
+            .background(Color.orange, in: Capsule())
     }
 }
 

@@ -2,7 +2,8 @@
 //  GalleryView.swift
 //  SpaceEye
 //
-//  The views of the Earth to choose from, by satellite.
+//  The views of the Earth to choose from: the ones the person has made, then
+//  the rest by satellite.
 //
 
 import SwiftUI
@@ -12,28 +13,23 @@ struct GalleryView: View {
 
     @State private var showsSettings = false
     @State private var showsWidgetGuide = false
-
-    private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
+    @State private var showsNewView = false
 
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 28) {
+            // Nothing in here is lazy. A LazyVStack or LazyVGrid guesses the height of what is out of
+            // sight, and guesses again when a refresh ends. That change of height stops the list on
+            // its way back up, and leaves it hanging where it was pulled to.
+            VStack(alignment: .leading, spacing: 28) {
                 if model.widgetCount == 0 {
                     AddWidgetCard { showsWidgetGuide = true }
                 }
-                ForEach(model.config.satellites) { satellite in
-                    VStack(alignment: .leading, spacing: 12) {
-                        Text(satellite.name)
-                            .font(.title3.weight(.semibold))
-                        LazyVGrid(columns: columns, spacing: 16) {
-                            ForEach(satellite.views) { view in
-                                NavigationLink(value: view.id) {
-                                    ViewCard(view: view, isSelected: view.id == model.selectedViewID)
-                                }
-                                .buttonStyle(.plain)
-                            }
-                        }
-                    }
+                let customViews = model.customEarthViews
+                if !customViews.isEmpty {
+                    section(Text("Your Views"), views: customViews)
+                }
+                ForEach(model.config.earthViews, id: \.satellite.id) { satellite, views in
+                    section(Text(verbatim: satellite.name), views: views)
                 }
             }
             .padding(.horizontal, 16)
@@ -43,7 +39,13 @@ struct GalleryView: View {
         .background(Color.black)
         .navigationTitle("SpaceEye")
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                Button {
+                    showsNewView = true
+                } label: {
+                    Label("New View", systemImage: "plus")
+                }
+                .disabled(model.config.fullDiskViews.isEmpty)
                 Button {
                     showsSettings = true
                 } label: {
@@ -52,10 +54,15 @@ struct GalleryView: View {
             }
         }
         .refreshable {
-            await model.refreshConfig(maxAge: 0)
+            await model.refresh()
         }
         .sheet(isPresented: $showsSettings) {
             SettingsView()
+                .holdsReviewPrompt()
+        }
+        .sheet(isPresented: $showsNewView) {
+            CustomViewEditor()
+                .holdsReviewPrompt()
         }
         .sheet(isPresented: $showsWidgetGuide) {
             NavigationStack {
@@ -66,19 +73,48 @@ struct GalleryView: View {
                         }
                     }
             }
+            .holdsReviewPrompt()
         }
+    }
+
+    private func section(_ title: Text, views: [EarthView]) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            title
+                .font(.title3.weight(.semibold))
+            VStack(spacing: 16) {
+                ForEach(Array(stride(from: 0, to: views.count, by: 2)), id: \.self) { index in
+                    HStack(alignment: .top, spacing: 12) {
+                        card(views[index])
+                        if index + 1 < views.count {
+                            card(views[index + 1])
+                        } else {
+                            Color.clear.frame(height: 0)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private func card(_ view: EarthView) -> some View {
+        NavigationLink(value: view.id) {
+            ViewCard(view: view, isSelected: view.id == model.selectedViewID)
+        }
+        .buttonStyle(.plain)
+        // Where a card is can change, when a custom view is deleted
+        .id(view.id)
     }
 }
 
 /// A view of the Earth in the gallery.
 private struct ViewCard: View {
-    let view: SatelliteView
+    let view: EarthView
     let isSelected: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            SourceImage(source: view.thumbnail, scaling: view.scaling)
-                .aspectRatio(5 / 3, contentMode: .fit)
+            SourceImage(view: view)
+                .aspectRatio(EarthView.galleryPixelSize, contentMode: .fit)
                 .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                 .overlay {
                     RoundedRectangle(cornerRadius: 12, style: .continuous)
@@ -93,13 +129,13 @@ private struct ViewCard: View {
                             .padding(6)
                     }
                 }
-            Text(view.localizedName)
+            Text(view.name)
                 .font(.subheadline.weight(.medium))
                 .lineLimit(1)
         }
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(view.localizedName)
+        .accessibilityLabel(view.name)
         .accessibilityValue(isSelected ? Text("On your widgets") : Text(verbatim: ""))
         .accessibilityAddTraits(.isButton)
     }
