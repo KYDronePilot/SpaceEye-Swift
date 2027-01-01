@@ -16,8 +16,11 @@ How the words were chosen:
 - The name and the subtitle have to be true of both versions. "Satellite imagery" is what both show,
   and what people search for: the store suggests it, and doesn't suggest "satellite wallpaper".
   "卫星云图" (satellite cloud imagery) is the Chinese term for it that people search for.
-- The app is a widget, and the shared name and subtitle don't say so. "widget" leads the keywords.
-- "wallpaper" is in the keywords for Photos album mode, which puts the Earth on the Lock Screen.
+- The subtitle says what the app is on each: a wallpaper on the Mac, widgets on the iPhone. Every open
+  source widget app that was looked at has "widget" in its name or subtitle.
+- "widget" is in the keywords all the same. Apple only says that a word covers its plural, not that
+  "widgets" covers "widget". It is the one exception to the rule above.
+- "wallpaper" is true of the iPhone as well: Photos album mode puts the Earth on the Lock Screen.
 - "earth widget", "space widget", "satellite widget", "planet widget", "standby widget" and "goes
   satellite" have few strong apps to compete with. "weather" and "lock screen widget" belong to
   apps with a million ratings: they are there for the longer searches they are part of.
@@ -35,13 +38,13 @@ SpaceEye: Satellite Imagery
 ### Subtitle (30), shared with the Mac
 
 ```
-Live Earth Views from Space
+Live Earth Wallpaper & Widgets
 ```
 
 ### Keywords (100)
 
 ```
-widget,weather,wallpaper,planet,globe,lock,screen,standby,storm,hurricane,cloud,noaa,goes,himawari
+widget,space,weather,planet,globe,lock,screen,standby,storm,hurricane,cloud,noaa,goes,himawari
 ```
 
 ### Promotional text (170)
@@ -93,13 +96,14 @@ FREE AND OPEN SOURCE
 SpaceEye has no in-app purchases, and its source code is available to everyone on GitHub.
 
 ACKNOWLEDGEMENTS
-Special thanks to NOAA STAR and the Regional and Mesoscale Meteorology Branch (RAMMB) of NOAA/NESDIS (located at Colorado State University) for providing the satellite imagery. Contains modified EUMETSAT Meteosat data 2026.
+Special thanks to NOAA STAR and the Regional and Mesoscale Meteorology Branch (RAMMB) of NOAA/NESDIS (located at Colorado State University) for providing the satellite imagery. Contains modified EUMETSAT Meteosat data 2027.
 ```
 
 ### What's new in 3.1.0 (4000)
 
 ```
-• Make your own views: crop any full disk view to the part of the Earth you want, and put it on your widgets. Tap + to start.
+• Make your own views: crop any full disk view to the part of the Earth you want, and put it on your widgets. Tap New View to start.
+• A new look, with tabs for full disk views, regions and your own, and when to expect the next image
 • Touch and hold a view in the list to see it larger, put it on your widgets, or edit or delete your own
 • Pictures in the app are brought up to date whenever you come back to it, and when you pull down
 • If a live image isn't available, SpaceEye now tells you that an image from an earlier day is shown instead
@@ -113,8 +117,9 @@ Special thanks to NOAA STAR and the Regional and Mesoscale Meteorology Branch (R
 2. Every widget, its own view of Earth. *Small, medium and large.*
 3. A glance at the planet from your Lock Screen. *Round and wide widgets, under the clock.*
 4. 19 views from 5 weather satellites. *The whole planet, or the region you live in.*
-5. Zoom in on storms from space. *The latest image of every view, up close.*
-6. Earth on your nightstand. *Made for StandBy, while your iPhone charges.*
+5. Make a view of your own. *Crop any part of the Earth for your widgets.*
+6. Zoom in on storms from space. *The latest image of every view, up close.*
+7. Earth on your nightstand. *Made for StandBy, while your iPhone charges.*
 
 ## Chinese, Simplified
 
@@ -129,13 +134,13 @@ SpaceEye：卫星云图
 ### Subtitle (30), shared with the Mac
 
 ```
-来自太空的实时地球影像
+实时地球壁纸与小组件
 ```
 
 ### Keywords (100)
 
 ```
-小组件,桌面小组件,锁屏小组件,地球小组件,太空小组件,锁屏,主屏幕,待机显示,卫星图,气象云图,气象,天气,台风,飓风,风暴,宇宙,星球,地球仪,壁纸,地球壁纸,葵花卫星,NOAA,GOES
+太空,桌面小组件,锁屏小组件,地球小组件,太空小组件,锁屏,主屏幕,待机显示,卫星图,气象云图,气象,天气,台风,飓风,风暴,宇宙,星球,地球仪,地球壁纸,葵花卫星,NOAA,GOES
 ```
 
 ### Promotional text (170)
@@ -187,13 +192,14 @@ SpaceEye Mac 版可将同样的视图设为桌面壁纸。
 SpaceEye 没有 App 内购买，源代码在 GitHub 上向所有人开放。
 
 致谢
-特别感谢 NOAA STAR 以及 NOAA/NESDIS 区域与中尺度气象处（RAMMB，位于科罗拉多州立大学）提供卫星图像。包含经修改的 EUMETSAT Meteosat 数据 2026。
+特别感谢 NOAA STAR 以及 NOAA/NESDIS 区域与中尺度气象处（RAMMB，位于科罗拉多州立大学）提供卫星图像。包含经修改的 EUMETSAT Meteosat 数据 2027。
 ```
 
 ### What's new in 3.1.0 (4000)
 
 ```
-• 创建你自己的视图：将任意全盘视图裁剪为你想看的地球区域，并显示在小组件上。轻点 + 即可开始。
+• 创建你自己的视图：将任意全盘视图裁剪为你想看的地球区域，并显示在小组件上。轻点“新建视图”即可开始。
+• 全新外观：全盘、区域和自定义视图分别有各自的标签页，并显示下一张图像何时更新
 • 在列表中按住视图，即可查看大图、将其显示在小组件上，或编辑、删除你自己的视图
 • 每次回到 App 或下拉时，图片都会更新到最新
 • 当无法获取实时图像时，SpaceEye 会提示当前显示的是之前某天的图像
@@ -207,8 +213,9 @@ SpaceEye 没有 App 内购买，源代码在 GitHub 上向所有人开放。
 2. 每个小组件，都有自己的视角。*小号、中号、大号，随意组合。*
 3. 抬眼就能看见地球。*圆形和长条形小组件，就在时钟下方。*
 4. 5 颗气象卫星，19 个视图。*整个地球，或某一片区域。*
-5. 从太空放大看风暴。*近看每个视图的最新图像。*
-6. 床头的一颗地球。*为待机显示而生，充电时也好看。*
+5. 创建你自己的视图。*裁剪任意区域，放进小组件。*
+6. 从太空放大看风暴。*近看每个视图的最新图像。*
+7. 床头的一颗地球。*为待机显示而生，充电时也好看。*
 
 ## Notes for App Review
 
@@ -219,7 +226,7 @@ To try it:
 1. Open the app. The welcome page leads to a guide to adding the widget, or tap "Choose a View First" to see all views.
 2. Add the SpaceEye widget to the Home Screen or the Lock Screen. It downloads the latest image by itself.
 3. Tap a view in the app, then "Show on My Widgets", to change what the widgets show. Touch and hold a widget and tap Edit Widget to give it a view of its own.
-4. Tap + in the app to make a view from part of a full disk image.
+4. Tap New View in the app to make a view from part of a full disk image.
 
 Photos album mode (Settings > Photos Album Mode) is optional and off by default. It asks for full access to the photo library only when it is turned on, because it creates an album, saves each new satellite image to it, and moves the older images it saved itself to a second album. It never deletes a photo without iOS asking the user. It is the only feature that uses background fetch and notifications.
 

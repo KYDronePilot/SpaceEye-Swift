@@ -121,6 +121,16 @@
         }
       }
     },
+    "All" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全部"
+          }
+        }
+      }
+    },
     "Always up to date" : {
       "localizations" : {
         "zh-Hans" : {
@@ -157,6 +167,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "打开之前请了解"
+          }
+        }
+      }
+    },
+    "Can't get new images" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法获取新图像"
           }
         }
       }
@@ -287,6 +307,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "由 Michael Galliers 制作"
+          }
+        }
+      }
+    },
+    "Crop any full disk view to the part of the Earth you want on your widgets." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将任意全盘视图裁剪为你想在小组件上显示的地球区域。"
+          }
+        }
+      }
+    },
+    "Custom" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自定义"
           }
         }
       }
@@ -481,6 +521,16 @@
         }
       }
     },
+    "Full Disk" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全盘"
+          }
+        }
+      }
+    },
     "Home Screen" : {
       "localizations" : {
         "zh-Hans" : {
@@ -581,6 +631,16 @@
         }
       }
     },
+    "Live" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "实时"
+          }
+        }
+      }
+    },
     "Live Earth" : {
       "localizations" : {
         "zh-Hans" : {
@@ -597,6 +657,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "来自气象卫星的实时地球影像，\n就在你的主屏幕和锁定屏幕上。"
+          }
+        }
+      }
+    },
+    "Loading the latest image…" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在载入最新图像…"
           }
         }
       }
@@ -771,6 +841,36 @@
         }
       }
     },
+    "next image any moment" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下一张图像即将更新"
+          }
+        }
+      }
+    },
+    "next image in ~%lld min" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "约 %lld 分钟后更新"
+          }
+        }
+      }
+    },
+    "No Custom Views Yet" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "还没有自定义视图"
+          }
+        }
+      }
+    },
     "Not Now" : {
       "localizations" : {
         "zh-Hans" : {
@@ -897,6 +997,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "要显示的区域"
+          }
+        }
+      }
+    },
+    "Regions" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "区域"
           }
         }
       }
@@ -1294,6 +1404,16 @@
         }
       }
     },
+    "The next image is late" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下一张图像延迟"
+          }
+        }
+      }
+    },
     "The older way to show the Earth, as the wallpaper of the Lock Screen. It fills your photo library with images, so widgets are the better choice." : {
       "localizations" : {
         "zh-Hans" : {
@@ -1514,6 +1634,16 @@
         }
       }
     },
+    "Views to Show" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要显示的视图"
+          }
+        }
+      }
+    },
     "Wallpaper" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1610,16 +1740,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你的照片图库中有 %lld 张不再使用的卫星图像，可以将其删除。"
-          }
-        }
-      }
-    },
-    "Your Views" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "你的视图"
           }
         }
       }

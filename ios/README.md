@@ -28,6 +28,8 @@ later.
 - An optional caption with the name of the view and the time the image was taken
 - Backup images are marked as such: when a live image isn't available, the server sends one from the
   same time on an earlier day
+- The gallery looks like the Mac app's: tabs for all views, full disks, regions and your own, and a
+  bar that says how the view on your widgets is doing and when to expect its next image
 - The latest image of every view in the app, to zoom in on
 - Touch and hold a view in the list for a larger picture, and to put it on the widgets, or to edit
   or delete one of your own

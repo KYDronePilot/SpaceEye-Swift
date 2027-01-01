@@ -11,9 +11,10 @@ How the fields work together:
   and its first three lines are all that shows before "more".
 - The promotional text can be changed at any time without a new version.
 
-The name and the subtitle are shared with the [iPhone version](ios/app_store_info.md), and change
-for both when its first version goes on sale. The keywords of a version can't be changed once it is
-in review. Those of 3.0.1 go with the new name, which no longer has "wallpaper" and "desktop".
+The name and the subtitle are shared with the [iPhone version](ios/app_store_info.md), so they have
+to fit both. The keywords of a version can't be changed once it is in review. Those of 3.0.1 were
+written for the subtitle before this one, and have "wallpaper" in them: the next version can use that
+room for "space".
 
 ## English (U.S.)
 
@@ -26,7 +27,7 @@ SpaceEye: Satellite Imagery
 ### Subtitle (30)
 
 ```
-Live Earth Views from Space
+Live Earth Wallpaper & Widgets
 ```
 
 ### Keywords (100)
@@ -119,7 +120,7 @@ SpaceEye：卫星云图
 ### Subtitle (30)
 
 ```
-来自太空的实时地球影像
+实时地球壁纸与小组件
 ```
 
 ### Keywords (100)

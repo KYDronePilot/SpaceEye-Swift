@@ -80,9 +80,30 @@ final class ImageLoader {
     }
 }
 
+/// The pictures of the gallery as they were last shown, so they are there at once when the gallery
+/// lists other views and then these again.
+@MainActor
+private enum RecentPictures {
+    private static let cache = NSCache<NSString, UIImage>()
+
+    private static func key(_ view: EarthView) -> NSString {
+        let crop = view.galleryCrop.map { "\($0.x) \($0.y) \($0.width) \($0.height)" } ?? ""
+        return "\(view.gallerySource?.url ?? "") \(crop)" as NSString
+    }
+
+    static subscript(view: EarthView) -> UIImage? {
+        get { cache.object(forKey: key(view)) }
+        set {
+            if let newValue { cache.setObject(newValue, forKey: key(view)) }
+        }
+    }
+}
+
 /// The latest image of a view, on black, for the gallery.
 struct SourceImage: View {
     let view: EarthView
+    /// Space to leave above and below a picture of the whole planet
+    var wholePlanetInset: CGFloat = 0
 
     /// What the image is loaded again for
     private struct Request: Equatable {
@@ -95,13 +116,16 @@ struct SourceImage: View {
 
     @State private var loader = ImageLoader()
 
+    private var image: UIImage? { loader.image ?? RecentPictures[view] }
+
     var body: some View {
         Color.black
             .overlay {
-                if let image = loader.image {
+                if let image {
                     Image(uiImage: image)
                         .resizable()
                         .aspectRatio(contentMode: view.scaling == .fit ? .fit : .fill)
+                        .padding(.vertical, view.scaling == .fit ? wholePlanetInset : 0)
                         .transition(.opacity)
                 } else if loader.failed {
                     Image(systemName: "wifi.slash")
@@ -116,7 +140,8 @@ struct SourceImage: View {
                     BackupBadge().padding(7)
                 }
             }
-            .animation(.easeOut(duration: 0.2), value: loader.image == nil)
+            .animation(.easeOut(duration: 0.2), value: image == nil)
+            .onChange(of: loader.image) { _, image in RecentPictures[view] = image }
             .task(id: Request(source: view.gallerySource, crop: view.galleryCrop, refreshCount: model.refreshCount)) {
                 await loader.load(
                     view.gallerySource, crop: view.galleryCrop, maxPixelSize: EarthView.galleryPixelSize.width
@@ -129,7 +154,7 @@ struct SourceImage: View {
 struct BackupBadge: View {
     var body: some View {
         Text("Backup image")
-            .font(.caption2.weight(.semibold))
+            .font(.caption.weight(.semibold))
             .foregroundStyle(.black)
             .padding(.horizontal, 7)
             .padding(.vertical, 3)

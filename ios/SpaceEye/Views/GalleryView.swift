@@ -2,8 +2,8 @@
 //  GalleryView.swift
 //  SpaceEye
 //
-//  The views of the Earth to choose from: the ones the person has made, then
-//  the rest by satellite.
+//  The views of the Earth to choose from, with the one that is on the widgets
+//  marked. It looks like the gallery of the Mac app.
 //
 
 import SwiftUI
@@ -18,6 +18,9 @@ struct GalleryView: View {
     /// ID of the custom view that is about to be deleted, if that is confirmed
     @State private var viewToDelete: Int?
 
+    /// ID of everything in the list, for scrolling to the top of it
+    private static let top = "top"
+
     private enum EditorPage: Identifiable {
         /// A new view, from the full disk view that is given or else the one on the widgets
         case new(sourceViewID: Int?)
@@ -31,41 +34,46 @@ struct GalleryView: View {
         }
     }
 
+    private var views: [EarthView] {
+        model.galleryViews.filter(model.filter.includes)
+    }
+
     var body: some View {
-        ScrollView {
-            // Nothing in here is lazy. A LazyVStack or LazyVGrid guesses the height of what is out of
-            // sight, and guesses again when a refresh ends. That change of height stops the list on
-            // its way back up, and leaves it hanging where it was pulled to.
-            VStack(alignment: .leading, spacing: 28) {
-                if let hint = model.widgetHints.shown {
-                    WidgetHintCard(hint: hint) {
-                        showsWidgetGuide = true
-                    } close: {
-                        withAnimation { model.closeWidgetHint() }
+        ScrollViewReader { proxy in
+            ScrollView {
+                VStack(spacing: 16) {
+                    if let hint = model.widgetHints.shown {
+                        WidgetHintCard(hint: hint) {
+                            showsWidgetGuide = true
+                        } close: {
+                            withAnimation { model.closeWidgetHint() }
+                        }
+                    }
+                    if views.isEmpty {
+                        noViews
+                    } else {
+                        TwoColumns {
+                            ForEach(views) { card($0) }
+                        }
                     }
                 }
-                let customViews = model.customEarthViews
-                if !customViews.isEmpty {
-                    section(Text("Your Views"), views: customViews)
-                }
-                ForEach(model.config.earthViews, id: \.satellite.id) { satellite, views in
-                    section(Text(verbatim: satellite.name), views: views)
-                }
+                .padding(.horizontal, 16)
+                // Room for the ring around a view in the first row
+                .padding(.top, 8)
+                .padding(.bottom, 20)
+                .id(Self.top)
             }
-            .padding(.horizontal, 16)
-            .padding(.top, 8)
-            .padding(.bottom, 32)
+            .onChange(of: model.filter) { proxy.scrollTo(Self.top, anchor: .top) }
         }
         .background(Color.black)
+        .topBar { filterPicker }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            StatusBar { editorPage = .new(sourceViewID: nil) }
+        }
         .navigationTitle("SpaceEye")
+        .toolbarTitleDisplayMode(.inlineLarge)
         .toolbar {
-            ToolbarItemGroup(placement: .topBarTrailing) {
-                Button {
-                    editorPage = .new(sourceViewID: nil)
-                } label: {
-                    Label("New View", systemImage: "plus")
-                }
-                .disabled(model.config.fullDiskViews.isEmpty)
+            ToolbarItem(placement: .topBarTrailing) {
                 Button {
                     showsSettings = true
                 } label: {
@@ -106,23 +114,30 @@ struct GalleryView: View {
         }
     }
 
-    private func section(_ title: Text, views: [EarthView]) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-            title
-                .font(.title3.weight(.semibold))
-            VStack(spacing: 16) {
-                ForEach(Array(stride(from: 0, to: views.count, by: 2)), id: \.self) { index in
-                    HStack(alignment: .top, spacing: 12) {
-                        card(views[index])
-                        if index + 1 < views.count {
-                            card(views[index + 1])
-                        } else {
-                            Color.clear.frame(height: 0)
-                        }
-                    }
-                }
-            }
+    /// The choice of which views to list.
+    private var filterPicker: some View {
+        @Bindable var model = model
+        return Picker("Views to Show", selection: $model.filter) {
+            ForEach(GalleryFilter.allCases) { Text($0.title).tag($0) }
         }
+        .pickerStyle(.segmented)
+        .padding(.horizontal, 16)
+        .padding(.top, 4)
+        .padding(.bottom, 8)
+    }
+
+    /// Takes the place of the views where there are none.
+    private var noViews: some View {
+        ContentUnavailableView {
+            Label("No Custom Views Yet", systemImage: "crop")
+        } description: {
+            Text("Crop any full disk view to the part of the Earth you want on your widgets.")
+        } actions: {
+            Button("New View") { editorPage = .new(sourceViewID: nil) }
+                .buttonStyle(.borderedProminent)
+                .disabled(model.config.fullDiskViews.isEmpty)
+        }
+        .padding(.top, 60)
     }
 
     private func card(_ view: EarthView) -> some View {
@@ -140,8 +155,6 @@ struct GalleryView: View {
             of: view.custom,
             isPresented: Binding { viewToDelete == view.id } set: { if !$0 { viewToDelete = nil } }
         )
-        // Where a card is can change, when a custom view is deleted
-        .id(view.id)
     }
 
     /// What can be done with a view without opening it. All of it is on the page of the view too.
@@ -180,37 +193,82 @@ struct GalleryView: View {
     }
 }
 
-/// A view of the Earth in the gallery.
+/// A view of the Earth in the gallery: its picture, with its name written over the bottom of it.
 private struct ViewCard: View {
     let view: EarthView
     let isSelected: Bool
 
+    private static let cornerRadius: CGFloat = 14
+
+    private var shape: RoundedRectangle {
+        RoundedRectangle(cornerRadius: Self.cornerRadius, style: .continuous)
+    }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            SourceImage(view: view)
-                .aspectRatio(EarthView.galleryPixelSize, contentMode: .fit)
-                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                .overlay {
-                    RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .strokeBorder(isSelected ? Color.accentColor : Color.white.opacity(0.12), lineWidth: isSelected ? 3 : 1)
+        SourceImage(view: view, wholePlanetInset: 5)
+            .aspectRatio(EarthView.galleryPixelSize, contentMode: .fit)
+            .overlay(alignment: .bottom) { name }
+            .clipShape(shape)
+            .overlay { shape.strokeBorder(Color.white.opacity(0.14)) }
+            .overlay(alignment: .topTrailing) {
+                if isSelected { checkmark.padding(8) }
+            }
+            .overlay {
+                if isSelected {
+                    RoundedRectangle(cornerRadius: Self.cornerRadius + 3.5, style: .continuous)
+                        .stroke(Color.accentColor, lineWidth: 3)
+                        .padding(-3.5)
                 }
-                .overlay(alignment: .topTrailing) {
-                    if isSelected {
-                        Image(systemName: "checkmark.circle.fill")
-                            .symbolRenderingMode(.palette)
-                            .foregroundStyle(.white, Color.accentColor)
-                            .font(.title3)
-                            .padding(6)
-                    }
-                }
-            Text(view.name)
-                .font(.subheadline.weight(.medium))
+            }
+            .contentShape(shape)
+            .contentShape(.contextMenuPreview, shape)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text(verbatim: "\(view.satelliteName), \(view.name)"))
+            .accessibilityValue(isSelected ? Text("On your widgets") : Text(verbatim: ""))
+            .accessibilityAddTraits(.isButton)
+    }
+
+    private var name: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(verbatim: view.satelliteName)
+                .font(.footnote.weight(.medium))
+                .opacity(0.85)
                 .lineLimit(1)
+            // A long name takes two lines, rather than being made too small to read
+            Text(verbatim: view.name)
+                .font(.subheadline.weight(.semibold))
+                .lineLimit(2)
+                .fixedSize(horizontal: false, vertical: true)
         }
-        .contentShape(Rectangle())
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(view.name)
-        .accessibilityValue(isSelected ? Text("On your widgets") : Text(verbatim: ""))
-        .accessibilityAddTraits(.isButton)
+        .multilineTextAlignment(.leading)
+        // Larger than this, it would cover the picture
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+        .foregroundStyle(.white)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(EdgeInsets(top: 24, leading: 10, bottom: 8, trailing: 8))
+        .background(
+            LinearGradient(colors: [.black.opacity(0), .black.opacity(0.74)], startPoint: .top, endPoint: .bottom)
+        )
+    }
+
+    private var checkmark: some View {
+        Image(systemName: "checkmark")
+            .font(.system(size: 11, weight: .bold))
+            .foregroundStyle(.white)
+            .frame(width: 22, height: 22)
+            .background(Color.accentColor, in: Circle())
+            .shadow(color: .black.opacity(0.4), radius: 2, y: 1)
+    }
+}
+
+private extension View {
+    /// Keep something above the list, which scrolls away under it.
+    @ViewBuilder
+    func topBar(@ViewBuilder content: () -> some View) -> some View {
+        if #available(iOS 26, *) {
+            safeAreaBar(edge: .top, spacing: 0, content: content)
+        } else {
+            safeAreaInset(edge: .top, spacing: 0) { content().background(Color.black) }
+        }
     }
 }

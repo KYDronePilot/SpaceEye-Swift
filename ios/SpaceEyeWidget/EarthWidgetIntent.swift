@@ -64,7 +64,7 @@ struct ViewEntityQuery: EntityQuery {
             .compactMap { config.earthView(withID: $0.id, customViews: customViews) }
             .map { IntentItem(ViewEntity($0)) }
         if !customItems.isEmpty {
-            sections.append(IntentItemSection("Your Views", items: customItems))
+            sections.append(IntentItemSection("Custom", items: customItems))
         }
         for (satellite, views) in config.earthViews where !views.isEmpty {
             sections.append(IntentItemSection("\(satellite.name)", items: views.map { IntentItem(ViewEntity($0)) }))

@@ -103,26 +103,39 @@ struct EarthWidgetView: View {
         }
     }
 
+    private var satelliteAndTime: some View {
+        HStack(spacing: 3) {
+            Text(entry.satelliteName)
+            if entry.imageDate != nil {
+                Text(verbatim: "·")
+                time
+            }
+        }
+    }
+
     private var caption: some View {
         VStack(alignment: .leading, spacing: 0) {
             if entry.image == nil {
                 Text("Waiting for the first image")
             } else {
-                Text(entry.viewName).fontWeight(.semibold)
-                HStack(spacing: 3) {
-                    Text(entry.satelliteName)
-                    if entry.imageDate != nil {
-                        Text(verbatim: "·")
-                        time
-                    }
+                // A long name takes two lines, rather than being made too small to read
+                Text(entry.viewName)
+                    .fontWeight(.semibold)
+                    .lineLimit(2)
+                // The date of an older image leaves no room for the satellite on a small widget
+                ViewThatFits(in: .horizontal) {
+                    satelliteAndTime
+                    satelliteAndTime.font(.caption2)
+                    time
                 }
-                .opacity(0.8)
+                .lineLimit(1)
+                .opacity(0.85)
             }
         }
-        .font(.caption2)
+        .font(.footnote)
         .foregroundStyle(.white)
-        .lineLimit(1)
-        .minimumScaleFactor(0.8)
+        // Down to 11 points, the smallest that Apple advises
+        .minimumScaleFactor(0.85)
         .shadow(color: .black, radius: 2)
         .padding(.horizontal, 12)
         .padding(.vertical, 9)
