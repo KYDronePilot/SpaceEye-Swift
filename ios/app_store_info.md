@@ -239,6 +239,6 @@ The images come from NOAA and the RAMMB/CIRA group at Colorado State University,
 | --- | --- |
 | Version | 3.1.0 |
 | Copyright | 2026 Michael Galliers |
-| Support URL | https://github.com/KYDronePilot/SpaceEye-Swift/issues |
+| Support URL | https://github.com/KYDronePilot/SpaceEye/issues |
 | Marketing URL | https://spaceeye.app |
 | Price | Free, shared with the Mac |
