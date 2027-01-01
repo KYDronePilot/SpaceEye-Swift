@@ -14,6 +14,8 @@ struct SpaceEyeApp: App {
 
     init() {
         LegacyAlbum.shared.prepareNotifications()
+        // The chosen tab is blue, as in the Mac app
+        UISegmentedControl.appearance().selectedSegmentTintColor = UIColor(named: "AccentColor")
     }
 
     var body: some Scene {

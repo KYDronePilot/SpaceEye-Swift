@@ -99,7 +99,8 @@ Special thanks to NOAA STAR and the Regional and Mesoscale Meteorology Branch (R
 ### What's new in 3.1.0 (4000)
 
 ```
-• Make your own views: crop any full disk view to the part of the Earth you want, and put it on your widgets. Tap + to start.
+• Make your own views: crop any full disk view to the part of the Earth you want, and put it on your widgets. Tap New View to start.
+• A new look, with tabs for full disk views, regions and your own, and when to expect the next image
 • Touch and hold a view in the list to see it larger, put it on your widgets, or edit or delete your own
 • Pictures in the app are brought up to date whenever you come back to it, and when you pull down
 • If a live image isn't available, SpaceEye now tells you that an image from an earlier day is shown instead
@@ -193,7 +194,8 @@ SpaceEye 没有 App 内购买，源代码在 GitHub 上向所有人开放。
 ### What's new in 3.1.0 (4000)
 
 ```
-• 创建你自己的视图：将任意全盘视图裁剪为你想看的地球区域，并显示在小组件上。轻点 + 即可开始。
+• 创建你自己的视图：将任意全盘视图裁剪为你想看的地球区域，并显示在小组件上。轻点“新建视图”即可开始。
+• 全新外观：全盘、区域和自定义视图分别有各自的标签页，并显示下一张图像何时更新
 • 在列表中按住视图，即可查看大图、将其显示在小组件上，或编辑、删除你自己的视图
 • 每次回到 App 或下拉时，图片都会更新到最新
 • 当无法获取实时图像时，SpaceEye 会提示当前显示的是之前某天的图像
@@ -219,7 +221,7 @@ To try it:
 1. Open the app. The welcome page leads to a guide to adding the widget, or tap "Choose a View First" to see all views.
 2. Add the SpaceEye widget to the Home Screen or the Lock Screen. It downloads the latest image by itself.
 3. Tap a view in the app, then "Show on My Widgets", to change what the widgets show. Touch and hold a widget and tap Edit Widget to give it a view of its own.
-4. Tap + in the app to make a view from part of a full disk image.
+4. Tap New View in the app to make a view from part of a full disk image.
 
 Photos album mode (Settings > Photos Album Mode) is optional and off by default. It asks for full access to the photo library only when it is turned on, because it creates an album, saves each new satellite image to it, and moves the older images it saved itself to a second album. It never deletes a photo without iOS asking the user. It is the only feature that uses background fetch and notifications.
 

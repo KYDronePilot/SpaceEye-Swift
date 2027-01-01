@@ -24,6 +24,16 @@
         }
       }
     },
+    "Custom" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自定义"
+          }
+        }
+      }
+    },
     "Earth View" : {
       "localizations" : {
         "zh-Hans" : {
@@ -80,16 +90,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在等待第一张图像"
-          }
-        }
-      }
-    },
-    "Your Views" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "你的视图"
           }
         }
       }

@@ -69,12 +69,8 @@ struct CustomViewEditor: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 22) {
-                    // A new view is given its name when it is made
-                    if editing != nil {
-                        nameField
-                    }
-                    satellitePicker
+                VStack(alignment: .leading, spacing: 18) {
+                    choices
                     cropArea
                     if let image {
                         previews(of: image)
@@ -137,6 +133,19 @@ struct CustomViewEditor: View {
         }
     }
 
+    /// What the view is of, and its name. A new view is given its name when it is made.
+    private var choices: some View {
+        VStack(spacing: 0) {
+            if editing != nil {
+                nameField.frame(minHeight: 44)
+                Divider()
+            }
+            satellitePicker.frame(minHeight: 44)
+        }
+        .padding(.horizontal, 16)
+        .background(Color.white.opacity(0.07), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+    }
+
     private var satellitePicker: some View {
         HStack {
             Text("Satellite")
@@ -151,7 +160,7 @@ struct CustomViewEditor: View {
     }
 
     private var cropArea: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(spacing: 10) {
             Color.black
                 .aspectRatio(source?.source.aspectRatio ?? 1, contentMode: .fit)
                 .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
@@ -170,6 +179,7 @@ struct CustomViewEditor: View {
             Text("Drag the rectangle to move it, or its handles to resize it.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
         }
     }
 

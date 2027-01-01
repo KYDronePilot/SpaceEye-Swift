@@ -25,6 +25,9 @@ final class AppModel {
     /// The view widgets show, unless they are set to another one
     private(set) var selectedViewID: Int
 
+    /// Which views the gallery lists. Kept for as long as the app is running.
+    var filter = GalleryFilter.all
+
     /// The views that are open on top of the gallery, by ID
     var path: [Int] = []
 
@@ -77,6 +80,11 @@ final class AppModel {
         customViews.compactMap { config.earthView(withID: $0.id, customViews: customViews) }
     }
 
+    /// All views, in the order the gallery lists them: by satellite, then the custom ones.
+    var galleryViews: [EarthView] {
+        config.earthViews.flatMap(\.views) + customEarthViews
+    }
+
     func earthView(withID id: Int) -> EarthView? {
         config.earthView(withID: id, customViews: customViews)
     }
@@ -101,6 +109,8 @@ final class AppModel {
     func addCustomView(name: String, sourceViewID: Int, crop: CropRegion) {
         let view = CustomViewStore.add(name: name, sourceViewID: sourceViewID, crop: crop)
         customViews = CustomViewStore.all()
+        // It is there to see when its page is closed
+        filter = .custom
         path = [view.id]
     }
 
@@ -140,13 +150,18 @@ final class AppModel {
     /// Look for newer views and newer images of them, because the person asked to.
     func refresh() async {
         await refreshConfig(maxAge: 0)
-        let sources = (config.earthViews.flatMap(\.views) + customEarthViews).compactMap(\.gallerySource)
+        let sources = galleryViews.compactMap(\.gallerySource)
         await withTaskGroup(of: Void.self) { group in
             for source in sources {
                 group.addTask { _ = try? await ImageStore.update(source) }
             }
         }
         // Has the pictures read again. The ones that couldn't be downloaded are tried once more.
+        refreshCount += 1
+    }
+
+    /// There is a new image of the chosen view, so there are likely to be new ones of others.
+    func imagesArrived() {
         refreshCount += 1
     }
 

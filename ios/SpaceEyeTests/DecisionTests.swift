@@ -3,7 +3,8 @@
 //  SpaceEyeTests
 //
 //  When a widget looks for its next image, when a review is asked for, what is
-//  said about the widget, and which view someone new starts with.
+//  said about the widget and about its image, and which view someone new starts
+//  with.
 //
 
 import XCTest
@@ -146,6 +147,65 @@ final class WidgetHintsTests: XCTestCase {
         XCTAssertNil(later.shown)
         later.update(widgetCount: 1)
         XCTAssertEqual(later.shown, .added)
+    }
+}
+
+final class ViewStatusTests: XCTestCase {
+    private let now = Date(timeIntervalSinceReferenceDate: 800_000_000)
+
+    /// - Parameter published: How many minutes ago the image was published
+    private func status(published: Double?, isBackup: Bool? = false, hasFailed: Bool = false) -> ViewStatus {
+        let image = StoredImage.Meta(
+            etag: nil, lastModified: published.map { now.addingTimeInterval(-$0 * 60) }, imageTaken: nil,
+            isBackup: isBackup, checked: now
+        )
+        return ViewStatus(image: image, interval: 20 * 60, hasFailed: hasFailed, now: now)
+    }
+
+    func testSaysWhenTheNextImageIsDue() {
+        XCTAssertEqual(status(published: 7.5).kind, .live)
+        XCTAssertEqual(status(published: 7.5).nextImage, "next image in ~13 min")
+        XCTAssertEqual(status(published: 19.9).nextImage, "next image in ~1 min")
+        XCTAssertEqual(status(published: 20).nextImage, "next image any moment")
+        XCTAssertEqual(status(published: 45).nextImage, "next image any moment")
+        // The clock of the iPhone is behind
+        XCTAssertEqual(status(published: -300).nextImage, "next image in ~20 min")
+    }
+
+    func testDoesNotCallAnOldImageLive() {
+        XCTAssertEqual(status(published: 79).kind, .live)
+        XCTAssertEqual(status(published: 81).kind, .late)
+        XCTAssertNil(status(published: 81).nextImage)
+        XCTAssertEqual(status(published: 5, hasFailed: true).kind, .offline)
+        XCTAssertNil(status(published: 5, hasFailed: true).nextImage)
+    }
+
+    func testTellsABackupImageApart() {
+        XCTAssertEqual(status(published: 5, isBackup: true).kind, .backup)
+        XCTAssertEqual(status(published: 500, isBackup: true).kind, .backup)
+        // Downloaded by version 3.0, which didn't keep it
+        XCTAssertEqual(status(published: 5, isBackup: nil).kind, .live)
+    }
+
+    func testSaysNoMoreThanItKnows() {
+        XCTAssertEqual(status(published: nil).kind, .live)
+        XCTAssertNil(status(published: nil).nextImage)
+        XCTAssertEqual(ViewStatus(image: nil, interval: 1200, hasFailed: false, now: now).kind, .loading)
+        XCTAssertEqual(ViewStatus(image: nil, interval: 1200, hasFailed: true, now: now).kind, .offline)
+    }
+}
+
+final class GalleryFilterTests: XCTestCase {
+    func testEveryViewIsListedUnderAllAndOneOther() {
+        let custom = CustomView(id: CustomViewStore.firstID, name: "Home", sourceViewID: 0, crop: .centered())
+        let views = Fixtures.config.earthViews.flatMap(\.views)
+            + [Fixtures.config.earthView(withID: custom.id, customViews: [custom])].compactMap { $0 }
+        func ids(_ filter: GalleryFilter) -> [Int] { views.filter(filter.includes).map(\.id) }
+        XCTAssertEqual(ids(.all), views.map(\.id))
+        XCTAssertEqual(ids(.fullDisk), [0, 5, 9, 11, 12])
+        XCTAssertEqual(ids(.regions), [1])
+        // Not under Full Disk, though that is what it is cropped from
+        XCTAssertEqual(ids(.custom), [custom.id])
     }
 }
 
