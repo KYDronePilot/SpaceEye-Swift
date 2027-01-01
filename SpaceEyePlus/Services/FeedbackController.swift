@@ -6,6 +6,7 @@
 //  starting the app when they log in.
 //
 
+import AppKit
 import Foundation
 import os
 import ServiceManagement
@@ -18,6 +19,9 @@ import StoreKit
 /// window itself: whether and when a prompt appears is up to macOS.
 @MainActor
 final class FeedbackController {
+    /// The process of macOS that shows the review prompt
+    private static let reviewPromptBundleIdentifier = "com.apple.storeuid"
+
     private let log = Logger.app("feedback")
 
     /// Tells whether the window is open
@@ -81,6 +85,11 @@ final class FeedbackController {
             return
         }
         log.info("Requesting an App Store review")
+        // Since macOS 14, an app only comes to the front if the active one lets it. The prompt
+        // is shown by another process, and would open behind the windows of other apps.
+        if #available(macOS 14.0, *) {
+            NSApp.yieldActivation(toApplicationWithBundleIdentifier: Self.reviewPromptBundleIdentifier)
+        }
         SKStoreReviewController.requestReview()
         var feedback = AppConfigStore.feedback
         feedback.lastReviewRequestTime = Date().timeIntervalSince1970 * 1000
