@@ -207,20 +207,7 @@ struct CustomViewEditor: View {
 
     private var deleteButton: some View {
         Button("Delete View", role: .destructive) { asksToDelete = true }
-            .confirmationDialog(
-                "Delete “\(editing?.name ?? "")”?", isPresented: $asksToDelete, titleVisibility: .visible
-            ) {
-                Button("Delete View", role: .destructive) {
-                    if let editing {
-                        dismiss()
-                        model.deleteCustomView(editing)
-                    }
-                }
-            } message: {
-                Text(model.selectedViewID == editing?.id
-                    ? "Your widgets will go back to the full disk view from the same satellite."
-                    : "Widgets that are set to it will show the view chosen in SpaceEye.")
-            }
+            .confirmsDeletion(of: editing, isPresented: $asksToDelete) { dismiss() }
             .frame(maxWidth: .infinity)
     }
 

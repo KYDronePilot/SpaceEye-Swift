@@ -31,6 +31,9 @@ final class AppModel {
     /// How many SpaceEye widgets there are on the Home Screen and the Lock Screen (nil until known)
     private(set) var widgetCount: Int?
 
+    /// What the gallery says about the widget
+    private(set) var widgetHints = WidgetHints.load()
+
     /// Whether the welcome page, shown the first time the app is opened, is up
     var showsWelcome: Bool
 
@@ -152,8 +155,16 @@ final class AppModel {
             let count = (try? result.get())?.filter { $0.kind == Self.widgetKind }.count
             Task { @MainActor in
                 self.widgetCount = count
+                guard let count else { return }
+                withAnimation { self.widgetHints.update(widgetCount: count) }
+                self.widgetHints.save()
             }
         }
+    }
+
+    func closeWidgetHint() {
+        widgetHints.close()
+        widgetHints.save()
     }
 
     /// The app came to the front.
@@ -177,6 +188,8 @@ final class AppModel {
 
     func enteredBackground() {
         wasInBackground = true
+        // Only if the gallery was in sight
+        if path.isEmpty, !isBusy { widgetHints.wasSeen() }
     }
 
     // MARK: - Asking for a review

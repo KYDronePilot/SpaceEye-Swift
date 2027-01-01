@@ -2,8 +2,8 @@
 //  DecisionTests.swift
 //  SpaceEyeTests
 //
-//  When a widget looks for its next image, when a review is asked for, and
-//  which view someone new starts with.
+//  When a widget looks for its next image, when a review is asked for, what is
+//  said about the widget, and which view someone new starts with.
 //
 
 import XCTest
@@ -85,6 +85,67 @@ final class ReviewHistoryTests: XCTestCase {
         history.recordRequest(at: day(1), version: "3.1.0")
         history.save(to: defaults)
         XCTAssertEqual(ReviewHistory.load(from: defaults), history)
+    }
+}
+
+final class WidgetHintsTests: XCTestCase {
+    func testSaysHowToAddTheWidgetUntilThereIsOne() {
+        var hints = WidgetHints()
+        XCTAssertNil(hints.shown)
+        hints.update(widgetCount: 0)
+        XCTAssertEqual(hints.shown, .add)
+        hints.wasSeen()
+        hints.update(widgetCount: 0)
+        XCTAssertEqual(hints.shown, .add)
+    }
+
+    func testSaysOnceThatTheWidgetWasAdded() {
+        var hints = WidgetHints()
+        hints.update(widgetCount: 0)
+        hints.update(widgetCount: 1)
+        XCTAssertEqual(hints.shown, .added)
+        // Such as after a look at the Control Center
+        hints.update(widgetCount: 1)
+        XCTAssertEqual(hints.shown, .added)
+        hints.wasSeen()
+        XCTAssertNil(hints.shown)
+        hints.update(widgetCount: 2)
+        XCTAssertNil(hints.shown)
+    }
+
+    func testSaysNothingToSomeoneWhoHasAWidgetAlready() {
+        var hints = WidgetHints()
+        hints.update(widgetCount: 1)
+        XCTAssertNil(hints.shown)
+    }
+
+    func testStaysClosed() {
+        let defaults = Fixtures.defaults()
+        var hints = WidgetHints()
+        hints.update(widgetCount: 0)
+        hints.close()
+        XCTAssertNil(hints.shown)
+        hints.save(to: defaults)
+
+        var later = WidgetHints.load(from: defaults)
+        later.update(widgetCount: 0)
+        XCTAssertNil(later.shown)
+        // It still says that it worked
+        later.update(widgetCount: 1)
+        XCTAssertEqual(later.shown, .added)
+        later.close()
+        XCTAssertNil(later.shown)
+    }
+
+    func testNoticesAWidgetAddedWhileTheAppWasClosed() {
+        let defaults = Fixtures.defaults()
+        var hints = WidgetHints()
+        hints.update(widgetCount: 0)
+        hints.save(to: defaults)
+        var later = WidgetHints.load(from: defaults)
+        XCTAssertNil(later.shown)
+        later.update(widgetCount: 1)
+        XCTAssertEqual(later.shown, .added)
     }
 }
 

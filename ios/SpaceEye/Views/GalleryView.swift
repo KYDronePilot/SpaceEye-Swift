@@ -13,7 +13,23 @@ struct GalleryView: View {
 
     @State private var showsSettings = false
     @State private var showsWidgetGuide = false
-    @State private var showsNewView = false
+    /// What the page for making or changing a custom view is open for
+    @State private var editorPage: EditorPage?
+    /// ID of the custom view that is about to be deleted, if that is confirmed
+    @State private var viewToDelete: Int?
+
+    private enum EditorPage: Identifiable {
+        /// A new view, from the full disk view that is given or else the one on the widgets
+        case new(sourceViewID: Int?)
+        case edit(CustomView)
+
+        var id: Int {
+            switch self {
+            case .new: return -1
+            case .edit(let view): return view.id
+            }
+        }
+    }
 
     var body: some View {
         ScrollView {
@@ -21,8 +37,12 @@ struct GalleryView: View {
             // sight, and guesses again when a refresh ends. That change of height stops the list on
             // its way back up, and leaves it hanging where it was pulled to.
             VStack(alignment: .leading, spacing: 28) {
-                if model.widgetCount == 0 {
-                    AddWidgetCard { showsWidgetGuide = true }
+                if let hint = model.widgetHints.shown {
+                    WidgetHintCard(hint: hint) {
+                        showsWidgetGuide = true
+                    } close: {
+                        withAnimation { model.closeWidgetHint() }
+                    }
                 }
                 let customViews = model.customEarthViews
                 if !customViews.isEmpty {
@@ -41,7 +61,7 @@ struct GalleryView: View {
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
                 Button {
-                    showsNewView = true
+                    editorPage = .new(sourceViewID: nil)
                 } label: {
                     Label("New View", systemImage: "plus")
                 }
@@ -60,9 +80,14 @@ struct GalleryView: View {
             SettingsView()
                 .holdsReviewPrompt()
         }
-        .sheet(isPresented: $showsNewView) {
-            CustomViewEditor()
-                .holdsReviewPrompt()
+        .sheet(item: $editorPage) { page in
+            Group {
+                switch page {
+                case .new(let sourceViewID): CustomViewEditor(sourceViewID: sourceViewID)
+                case .edit(let view): CustomViewEditor(editing: view)
+                }
+            }
+            .holdsReviewPrompt()
         }
         .sheet(isPresented: $showsWidgetGuide) {
             NavigationStack {
@@ -74,6 +99,10 @@ struct GalleryView: View {
                     }
             }
             .holdsReviewPrompt()
+        }
+        // Back from adding the widget, the guide makes way for the word that it worked
+        .onChange(of: model.widgetHints.shown) { _, hint in
+            if hint == .added { showsWidgetGuide = false }
         }
     }
 
@@ -101,8 +130,53 @@ struct GalleryView: View {
             ViewCard(view: view, isSelected: view.id == model.selectedViewID)
         }
         .buttonStyle(.plain)
+        .contextMenu {
+            actions(for: view)
+        } preview: {
+            ViewPeek(view: view)
+                .environment(model)
+        }
+        .confirmsDeletion(
+            of: view.custom,
+            isPresented: Binding { viewToDelete == view.id } set: { if !$0 { viewToDelete = nil } }
+        )
         // Where a card is can change, when a custom view is deleted
         .id(view.id)
+    }
+
+    /// What can be done with a view without opening it. All of it is on the page of the view too.
+    @ViewBuilder
+    private func actions(for view: EarthView) -> some View {
+        if view.id == model.selectedViewID {
+            Button {} label: {
+                Label("On Your Widgets", systemImage: "checkmark")
+            }
+            .disabled(true)
+        } else {
+            Button {
+                withAnimation { model.select(view.id) }
+            } label: {
+                Label("Show on My Widgets", systemImage: "square.grid.2x2")
+            }
+        }
+        if let custom = view.custom {
+            Button {
+                editorPage = .edit(custom)
+            } label: {
+                Label("Edit", systemImage: "pencil")
+            }
+            Button(role: .destructive) {
+                viewToDelete = custom.id
+            } label: {
+                Label("Delete", systemImage: "trash")
+            }
+        } else if view.source.isFullDisk {
+            Button {
+                editorPage = .new(sourceViewID: view.id)
+            } label: {
+                Label("Make a View of Your Own", systemImage: "crop")
+            }
+        }
     }
 }
 
@@ -138,35 +212,5 @@ private struct ViewCard: View {
         .accessibilityLabel(view.name)
         .accessibilityValue(isSelected ? Text("On your widgets") : Text(verbatim: ""))
         .accessibilityAddTraits(.isButton)
-    }
-}
-
-/// Shown at the top of the gallery until there is a SpaceEye widget.
-private struct AddWidgetCard: View {
-    let action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            HStack(spacing: 14) {
-                Image(systemName: "square.grid.2x2.fill")
-                    .font(.title2)
-                    .foregroundStyle(Color.accentColor)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Add the SpaceEye widget")
-                        .font(.headline)
-                    Text("See the Earth on your Home Screen and Lock Screen, always up to date.")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .multilineTextAlignment(.leading)
-                }
-                Spacer(minLength: 0)
-                Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.tertiary)
-            }
-            .padding(16)
-            .background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-        }
-        .buttonStyle(.plain)
     }
 }

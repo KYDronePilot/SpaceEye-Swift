@@ -100,6 +100,7 @@ Special thanks to NOAA STAR and the Regional and Mesoscale Meteorology Branch (R
 
 ```
 • Make your own views: crop any full disk view to the part of the Earth you want, and put it on your widgets. Tap + to start.
+• Touch and hold a view in the list to see it larger, put it on your widgets, or edit or delete your own
 • Pictures in the app are brought up to date whenever you come back to it, and when you pull down
 • If a live image isn't available, SpaceEye now tells you that an image from an earlier day is shown instead
 • Widgets recover sooner when an image can't be downloaded
@@ -193,6 +194,7 @@ SpaceEye 没有 App 内购买，源代码在 GitHub 上向所有人开放。
 
 ```
 • 创建你自己的视图：将任意全盘视图裁剪为你想看的地球区域，并显示在小组件上。轻点 + 即可开始。
+• 在列表中按住视图，即可查看大图、将其显示在小组件上，或编辑、删除你自己的视图
 • 每次回到 App 或下拉时，图片都会更新到最新
 • 当无法获取实时图像时，SpaceEye 会提示当前显示的是之前某天的图像
 • 图像下载失败后，小组件能更快恢复
