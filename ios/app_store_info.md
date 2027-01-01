@@ -16,8 +16,11 @@ How the words were chosen:
 - The name and the subtitle have to be true of both versions. "Satellite imagery" is what both show,
   and what people search for: the store suggests it, and doesn't suggest "satellite wallpaper".
   "卫星云图" (satellite cloud imagery) is the Chinese term for it that people search for.
-- The app is a widget, and the shared name and subtitle don't say so. "widget" leads the keywords.
-- "wallpaper" is in the keywords for Photos album mode, which puts the Earth on the Lock Screen.
+- The subtitle says what the app is on each: a wallpaper on the Mac, widgets on the iPhone. Every open
+  source widget app that was looked at has "widget" in its name or subtitle.
+- "widget" is in the keywords all the same. Apple only says that a word covers its plural, not that
+  "widgets" covers "widget". It is the one exception to the rule above.
+- "wallpaper" is true of the iPhone as well: Photos album mode puts the Earth on the Lock Screen.
 - "earth widget", "space widget", "satellite widget", "planet widget", "standby widget" and "goes
   satellite" have few strong apps to compete with. "weather" and "lock screen widget" belong to
   apps with a million ratings: they are there for the longer searches they are part of.
@@ -35,13 +38,13 @@ SpaceEye: Satellite Imagery
 ### Subtitle (30), shared with the Mac
 
 ```
-Live Earth Views from Space
+Live Earth Wallpaper & Widgets
 ```
 
 ### Keywords (100)
 
 ```
-widget,weather,wallpaper,planet,globe,lock,screen,standby,storm,hurricane,cloud,noaa,goes,himawari
+widget,space,weather,planet,globe,lock,screen,standby,storm,hurricane,cloud,noaa,goes,himawari
 ```
 
 ### Promotional text (170)
@@ -114,8 +117,9 @@ Special thanks to NOAA STAR and the Regional and Mesoscale Meteorology Branch (R
 2. Every widget, its own view of Earth. *Small, medium and large.*
 3. A glance at the planet from your Lock Screen. *Round and wide widgets, under the clock.*
 4. 19 views from 5 weather satellites. *The whole planet, or the region you live in.*
-5. Zoom in on storms from space. *The latest image of every view, up close.*
-6. Earth on your nightstand. *Made for StandBy, while your iPhone charges.*
+5. Make a view of your own. *Crop any part of the Earth for your widgets.*
+6. Zoom in on storms from space. *The latest image of every view, up close.*
+7. Earth on your nightstand. *Made for StandBy, while your iPhone charges.*
 
 ## Chinese, Simplified
 
@@ -130,13 +134,13 @@ SpaceEye：卫星云图
 ### Subtitle (30), shared with the Mac
 
 ```
-来自太空的实时地球影像
+实时地球壁纸与小组件
 ```
 
 ### Keywords (100)
 
 ```
-小组件,桌面小组件,锁屏小组件,地球小组件,太空小组件,锁屏,主屏幕,待机显示,卫星图,气象云图,气象,天气,台风,飓风,风暴,宇宙,星球,地球仪,壁纸,地球壁纸,葵花卫星,NOAA,GOES
+太空,桌面小组件,锁屏小组件,地球小组件,太空小组件,锁屏,主屏幕,待机显示,卫星图,气象云图,气象,天气,台风,飓风,风暴,宇宙,星球,地球仪,地球壁纸,葵花卫星,NOAA,GOES
 ```
 
 ### Promotional text (170)
@@ -209,8 +213,9 @@ SpaceEye 没有 App 内购买，源代码在 GitHub 上向所有人开放。
 2. 每个小组件，都有自己的视角。*小号、中号、大号，随意组合。*
 3. 抬眼就能看见地球。*圆形和长条形小组件，就在时钟下方。*
 4. 5 颗气象卫星，19 个视图。*整个地球，或某一片区域。*
-5. 从太空放大看风暴。*近看每个视图的最新图像。*
-6. 床头的一颗地球。*为待机显示而生，充电时也好看。*
+5. 创建你自己的视图。*裁剪任意区域，放进小组件。*
+6. 从太空放大看风暴。*近看每个视图的最新图像。*
+7. 床头的一颗地球。*为待机显示而生，充电时也好看。*
 
 ## Notes for App Review
 
