@@ -1,6 +1,16 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "A live image is currently unavailable, so one from an earlier day is shown instead." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目前无法获取实时图像，因此显示的是之前某天的图像。"
+          }
+        }
+      }
+    },
     "A new image about every %lld minutes" : {
       "localizations" : {
         "zh-Hans" : {
@@ -17,6 +27,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "大约每 15 到 20 分钟就有一张新图像。"
+          }
+        }
+      }
+    },
+    "A widget shows some more around the rectangle where it has another shape." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果小组件的形状与矩形不同，会多显示一些矩形周围的区域。"
           }
         }
       }
@@ -121,6 +141,16 @@
         }
       }
     },
+    "Backup image" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "备份图像"
+          }
+        }
+      }
+    },
     "Before You Turn It On" : {
       "localizations" : {
         "zh-Hans" : {
@@ -181,6 +211,16 @@
         }
       }
     },
+    "Close" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关闭"
+          }
+        }
+      }
+    },
     "Close the list, then tap **Done** or the **checkmark**." : {
       "localizations" : {
         "zh-Hans" : {
@@ -227,6 +267,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "无法载入图像"
+          }
+        }
+      }
+    },
+    "Create" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "创建"
           }
         }
       }
@@ -281,12 +331,52 @@
         }
       }
     },
+    "Delete View" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "删除视图"
+          }
+        }
+      }
+    },
+    "Delete “%@”?" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "删除“%@”？"
+          }
+        }
+      }
+    },
+    "Don't see SpaceEye? Restart your iPhone, then look again." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有看到 SpaceEye？请重新启动 iPhone，然后再查看。"
+          }
+        }
+      }
+    },
     "Done" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "完成"
+          }
+        }
+      }
+    },
+    "Drag the rectangle to move it, or its handles to resize it." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拖移矩形以移动，或拖移控制点以调整大小。"
           }
         }
       }
@@ -327,6 +417,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "编辑页面"
+          }
+        }
+      }
+    },
+    "Edit View" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "编辑视图"
           }
         }
       }
@@ -387,6 +487,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "主屏幕"
+          }
+        }
+      }
+    },
+    "How It Looks on Widgets" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "小组件显示效果"
           }
         }
       }
@@ -511,6 +621,36 @@
         }
       }
     },
+    "Make a View of Your Own" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "创建自己的视图"
+          }
+        }
+      }
+    },
+    "Make Larger" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "放大区域"
+          }
+        }
+      }
+    },
+    "Make Smaller" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "缩小区域"
+          }
+        }
+      }
+    },
     "MONDAY" : {
       "localizations" : {
         "zh-Hans" : {
@@ -531,6 +671,66 @@
         }
       }
     },
+    "Move Down" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下移"
+          }
+        }
+      }
+    },
+    "Move Left" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "左移"
+          }
+        }
+      }
+    },
+    "Move Right" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "右移"
+          }
+        }
+      }
+    },
+    "Move Up" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上移"
+          }
+        }
+      }
+    },
+    "Name" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "名称"
+          }
+        }
+      }
+    },
+    "Name Your View" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "为视图命名"
+          }
+        }
+      }
+    },
     "Never" : {
       "localizations" : {
         "zh-Hans" : {
@@ -547,6 +747,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "只有当 iOS 在后台运行 SpaceEye 时才会有新图像，而何时运行由 iOS 自行决定。墙纸可能会滞后数小时。"
+          }
+        }
+      }
+    },
+    "New View" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新建视图"
           }
         }
       }
@@ -667,6 +877,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在 iPhone 锁定并充电时将其横向放置，待机显示随即出现。"
+          }
+        }
+      }
+    },
+    "Rate SpaceEye" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "为 SpaceEye 评分"
+          }
+        }
+      }
+    },
+    "Region to Show" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要显示的区域"
+          }
+        }
+      }
+    },
+    "Satellite" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "卫星"
+          }
+        }
+      }
+    },
+    "Save" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "存储"
           }
         }
       }
@@ -1164,6 +1414,16 @@
         }
       }
     },
+    "Try Again" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重试"
+          }
+        }
+      }
+    },
     "Unlock it, then touch and hold one of the two widgets." : {
       "localizations" : {
         "zh-Hans" : {
@@ -1284,6 +1544,16 @@
         }
       }
     },
+    "Widget added" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "小组件已添加"
+          }
+        }
+      }
+    },
     "Widgets" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1324,12 +1594,42 @@
         }
       }
     },
+    "Widgets that are set to it will show the view chosen in SpaceEye." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设为此视图的小组件将显示在 SpaceEye 中选择的视图。"
+          }
+        }
+      }
+    },
     "You have %lld unused satellite images in your photo library that can be deleted." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "你的照片图库中有 %lld 张不再使用的卫星图像，可以将其删除。"
+          }
+        }
+      }
+    },
+    "Your Views" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的视图"
+          }
+        }
+      }
+    },
+    "Your widgets will go back to the full disk view from the same satellite." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的小组件将恢复为同一卫星的全盘视图。"
           }
         }
       }

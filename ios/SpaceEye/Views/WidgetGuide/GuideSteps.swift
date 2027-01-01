@@ -72,6 +72,11 @@ struct GuideStep {
         }
     }
 
+    /// iOS can take its time to offer the widgets of an app that was just installed. Starting it
+    /// again is what gets them into the list.
+    private static let missingFromList: LocalizedStringResource =
+        "Don't see SpaceEye? Restart your iPhone, then look again."
+
     private static func homeScreen(_ system: GuideSystem) -> [GuideStep] {
         let edit: LocalizedStringResource
         if system.hasSymbolButtons {
@@ -89,7 +94,7 @@ struct GuideStep {
                     : nil
             ),
             GuideStep(scene: .homeEdit, text: edit),
-            GuideStep(scene: .homeSearch, text: "Search for **SpaceEye** and tap it."),
+            GuideStep(scene: .homeSearch, text: "Search for **SpaceEye** and tap it.", note: missingFromList),
             GuideStep(scene: .homeSize, text: "Swipe to the size you want, then tap **Add Widget**."),
             GuideStep(
                 scene: .homeDone,
@@ -118,7 +123,9 @@ struct GuideStep {
                     : "Tap **Add Widgets**, below the clock.",
                 note: "If there are widgets already, tap those. There is room for four small widgets, or two wide ones."
             ),
-            GuideStep(scene: .lockChoose, text: "Tap **SpaceEye** in the list, then the widget you want."),
+            GuideStep(
+                scene: .lockChoose, text: "Tap **SpaceEye** in the list, then the widget you want.", note: missingFromList
+            ),
             GuideStep(
                 scene: .lockDone,
                 text: system.hasSymbolButtons
@@ -141,7 +148,8 @@ struct GuideStep {
                     text: "Unlock it, touch and hold the screen, swipe to a face with widgets, and tap **Customize**."
                 ),
                 GuideStep(
-                    scene: .standByAdd, text: "Tap a widget or the **+** button, and choose **SpaceEye**."
+                    scene: .standByAdd, text: "Tap a widget or the **+** button, and choose **SpaceEye**.",
+                    note: missingFromList
                 ),
                 GuideStep(scene: .standByDone, text: "Tap the **checkmark**."),
             ]
@@ -153,7 +161,8 @@ struct GuideStep {
                 note: "If StandBy shows a clock or photos, swipe left or right to get to the widgets."
             ),
             GuideStep(
-                scene: .standByAdd, text: "Tap the **+** button, search for **SpaceEye**, and tap **Add Widget**."
+                scene: .standByAdd, text: "Tap the **+** button, search for **SpaceEye**, and tap **Add Widget**.",
+                note: missingFromList
             ),
             GuideStep(
                 scene: .standByDone,

@@ -11,38 +11,73 @@ import SwiftUI
 struct ViewDetailView: View {
     let viewID: Int
 
+    /// What the image is loaded again for
+    private struct Request: Equatable {
+        let source: ImageSource?
+        let crop: CropRegion?
+        let refreshCount: Int
+        let attempt: Int
+    }
+
     @Environment(AppModel.self) private var model
     @Environment(\.displayScale) private var displayScale
 
     @State private var loader = ImageLoader()
+    /// How many times the person has asked to try again
+    @State private var attempt = 0
+    /// The full disk view a custom view is being made from
+    @State private var newViewSource: EarthView?
+    @State private var editedView: CustomView?
 
     var body: some View {
-        if let (satellite, view) = model.config.satelliteAndView(withViewId: viewID) {
-            content(satellite: satellite, view: view)
+        if let view = model.earthView(withID: viewID) {
+            content(view)
         } else {
             ContentUnavailableView("This view is no longer available", systemImage: "globe")
         }
     }
 
-    private func content(satellite: Satellite, view: SatelliteView) -> some View {
+    private func content(_ view: EarthView) -> some View {
         GeometryReader { proxy in
             let pixelWidth = proxy.size.width * displayScale
+            let source = view.imageSource(forPixelSize: CGSize(width: pixelWidth, height: pixelWidth), scaling: .fit)
             VStack(spacing: 0) {
                 image
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .task(id: view.id) {
-                        let source = view.imageSource(
-                            forPixelSize: CGSize(width: pixelWidth, height: pixelWidth),
-                            maxDimension: 3000, scaling: .fit
-                        )
-                        await loader.load(source, maxPixelSize: 3000)
+                    .task(id: Request(
+                        source: source, crop: view.crop, refreshCount: model.refreshCount, attempt: attempt
+                    )) {
+                        await loader.load(source, crop: view.crop, maxPixelSize: 3000)
                     }
-                details(satellite: satellite, view: view)
+                details(view)
             }
         }
         .background(Color.black)
-        .navigationTitle(view.localizedName)
+        .navigationTitle(view.name)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            if let custom = view.custom {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Edit") { editedView = custom }
+                }
+            } else if view.source.isFullDisk {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        newViewSource = view
+                    } label: {
+                        Label("Make a View of Your Own", systemImage: "crop")
+                    }
+                }
+            }
+        }
+        .sheet(item: $newViewSource) { source in
+            CustomViewEditor(sourceViewID: source.id)
+                .holdsReviewPrompt()
+        }
+        .sheet(item: $editedView) { custom in
+            CustomViewEditor(editing: custom)
+                .holdsReviewPrompt()
+        }
     }
 
     @ViewBuilder
@@ -50,28 +85,41 @@ struct ViewDetailView: View {
         if let image = loader.image {
             ZoomableImage(image: image)
         } else if loader.failed {
-            ContentUnavailableView(
-                "Couldn't load the image", systemImage: "wifi.slash",
-                description: Text("Check your connection and try again.")
-            )
+            ContentUnavailableView {
+                Label("Couldn't load the image", systemImage: "wifi.slash")
+            } description: {
+                Text("Check your connection and try again.")
+            } actions: {
+                Button("Try Again") { attempt += 1 }
+                    .buttonStyle(.bordered)
+            }
         } else {
             ProgressView()
         }
     }
 
-    private func details(satellite: Satellite, view: SatelliteView) -> some View {
+    private func details(_ view: EarthView) -> some View {
         let isSelected = model.selectedViewID == view.id
         return VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 4) {
-                Text(satellite.name)
+                Text(view.satelliteName)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
-                Text(view.localizedName)
+                Text(view.name)
                     .font(.title2.weight(.semibold))
                 Text(status(for: view))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .padding(.top, 2)
+                if loader.stored?.isBackup == true {
+                    Label(
+                        "A live image is currently unavailable, so one from an earlier day is shown instead.",
+                        systemImage: "clock.arrow.circlepath"
+                    )
+                    .font(.footnote)
+                    .foregroundStyle(.orange)
+                    .padding(.top, 2)
+                }
             }
             .fixedSize(horizontal: false, vertical: true)
 
@@ -101,7 +149,7 @@ struct ViewDetailView: View {
     }
 
     /// When the image is from, and how often there is a new one.
-    private func status(for view: SatelliteView) -> String {
+    private func status(for view: EarthView) -> String {
         let minutes = Int((view.updateInterval / 60).rounded())
         guard let date = loader.stored?.imageDate else {
             return String(localized: "A new image about every \(minutes) minutes")

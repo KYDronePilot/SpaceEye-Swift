@@ -161,10 +161,8 @@ final class LegacyAlbum {
         defer { isUpdating = false }
         do {
             let config = await SatelliteConfigStore.current()
-            guard let (_, view) = config.resolve(viewID: SharedSettings.selectedViewID),
-                  let source = view.imageSource(
-                      forPixelSize: CGSize(width: Self.maxWidth, height: Self.maxWidth), maxDimension: 3000
-                  )
+            guard let view = config.resolve(viewID: SharedSettings.selectedViewID),
+                  let source = view.imageSource(forPixelSize: CGSize(width: Self.maxWidth, height: Self.maxWidth))
             else {
                 throw LegacyAlbumError.noImage
             }
@@ -177,12 +175,15 @@ final class LegacyAlbum {
             // doesn't leave a photo behind each time. The file changes when the image does.
             let attributes = try? FileManager.default.attributesOfItem(atPath: stored.fileURL.path)
             let modified = (attributes?[.modificationDate] as? Date)?.timeIntervalSince1970 ?? 0
-            let signature = "\(source.url)|\(modified)|\(scaleMode.rawValue)|\(albums.album.localIdentifier)"
+            var signature = "\(source.url)|\(modified)|\(scaleMode.rawValue)|\(albums.album.localIdentifier)"
+            if let crop = view.crop {
+                signature += "|\(crop.x),\(crop.y),\(crop.width),\(crop.height)"
+            }
             let albumIsEmpty = PHAsset.fetchAssets(in: albums.album, options: nil).count == 0
             if albumIsEmpty || signature != defaults.string(forKey: Keys.lastSaved) {
                 let scaleMode = scaleMode
                 let fileURL = try await Task.detached {
-                    try Self.fileToSave(stored.fileURL, scaleMode: scaleMode)
+                    try Self.fileToSave(stored.fileURL, crop: view.crop, scaleMode: scaleMode)
                 }.value
                 try await Self.add(fileURL, to: albums)
                 defaults.set(signature, forKey: Keys.lastSaved)
@@ -305,17 +306,22 @@ final class LegacyAlbum {
     }
 
     /// Make the file that is added to the album from a downloaded image.
-    private nonisolated static func fileToSave(_ fileURL: URL, scaleMode: LegacyScaleMode) throws -> URL {
-        guard scaleMode == .fit else { return fileURL }
-        guard let image = ImageStore.image(at: fileURL, maxPixelSize: maxWidth), let cgImage = image.cgImage else {
+    private nonisolated static func fileToSave(
+        _ fileURL: URL, crop: CropRegion?, scaleMode: LegacyScaleMode
+    ) throws -> URL {
+        if scaleMode == .fill, crop == nil { return fileURL }
+        guard let image = ImageStore.image(at: fileURL, crop: crop, maxPixelSize: maxWidth), let cgImage = image.cgImage
+        else {
             throw LegacyAlbumError.noImage
         }
-        // A canvas in the shape of an iPhone screen, with the image in the middle of it. The
+        // To fit, a canvas in the shape of an iPhone screen, with the image in the middle of it. The
         // screen can't be asked for its shape in the background, and this suits every iPhone
         // with a notch or a Dynamic Island.
         let width = CGFloat(cgImage.width)
         let height = CGFloat(cgImage.height)
-        let canvas = CGSize(width: width, height: max(height, (width * 19.5 / 9).rounded()))
+        let canvas = CGSize(
+            width: width, height: scaleMode == .fill ? height : max(height, (width * 19.5 / 9).rounded())
+        )
         let format = UIGraphicsImageRendererFormat()
         format.scale = 1
         format.opaque = true

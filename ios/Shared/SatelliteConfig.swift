@@ -63,6 +63,11 @@ struct SatelliteView: Codable, Equatable, Identifiable {
         Bundle.main.localizedString(forKey: name, value: name, table: "Shared")
     }
 
+    /// Whether the view is of the whole side of the Earth the satellite sees
+    var isFullDisk: Bool {
+        name.trimmingCharacters(in: .whitespaces).caseInsensitiveCompare("Full Disk") == .orderedSame
+    }
+
     /// How images of this view are meant to be shown
     var scaling: ScalingOption { imageSources.first?.defaultScaling ?? .fill }
 
@@ -110,7 +115,7 @@ struct Satellite: Codable, Equatable, Identifiable {
 struct RootSatelliteConfig: Codable, Equatable {
     var satellites: [Satellite]
 
-    /// The view shown until another one is chosen: GOES-East Full Disk
+    /// The view shown when none has been chosen: GOES-East Full Disk
     static let defaultViewID = 0
 
     /// Find a view, and the satellite it is from, by the ID of the view.
@@ -121,18 +126,5 @@ struct RootSatelliteConfig: Codable, Equatable {
             }
         }
         return nil
-    }
-
-    /// The view to show for a chosen view ID. A view that was never chosen, or is no longer in
-    /// the config, becomes the default view, and failing that the first one.
-    func resolve(viewID: Int?) -> (satellite: Satellite, view: SatelliteView)? {
-        if let viewID, let match = satelliteAndView(withViewId: viewID) {
-            return match
-        }
-        if let match = satelliteAndView(withViewId: Self.defaultViewID) {
-            return match
-        }
-        guard let satellite = satellites.first(where: { !$0.views.isEmpty }) else { return nil }
-        return (satellite, satellite.views[0])
     }
 }

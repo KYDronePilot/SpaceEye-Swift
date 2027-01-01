@@ -14,6 +14,8 @@ struct SettingsView: View {
 
     private static let supportURL = URL(string: "https://forms.gle/6WA47thjkqQPFKTp6")!
     private static let sourceURL = URL(string: "https://github.com/KYDronePilot/SpaceEye-Swift")!
+    /// The page of the App Store for writing a review
+    private static let reviewURL = URL(string: "https://apps.apple.com/app/id1539851747?action=write-review")!
     /// The same address the App Store has for the app
     private static let privacyURL = URL(string: "https://github.com/KYDronePilot/SpaceEye#privacy")!
 
@@ -37,7 +39,7 @@ struct SettingsView: View {
                     }
                     if let selected = model.selected {
                         LabeledContent("Widgets show") {
-                            Text(verbatim: "\(selected.satellite.name) \(selected.view.localizedName)")
+                            Text(verbatim: "\(selected.satelliteName) \(selected.name)")
                         }
                     }
                 } header: {
@@ -67,6 +69,9 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    Link(destination: Self.reviewURL) {
+                        Label("Rate SpaceEye", systemImage: "star")
+                    }
                     Link(destination: Self.supportURL) {
                         Label("Contact Support", systemImage: "envelope")
                     }

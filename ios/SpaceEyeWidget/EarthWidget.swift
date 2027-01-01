@@ -95,7 +95,11 @@ struct EarthWidgetView: View {
     @ViewBuilder
     private var time: some View {
         if let imageDate = entry.imageDate {
-            Text(imageDate, style: .time)
+            if entry.isFromEarlierDay {
+                Text(imageDate, format: .dateTime.month(.abbreviated).day().hour().minute())
+            } else {
+                Text(imageDate, style: .time)
+            }
         }
     }
 
@@ -118,6 +122,7 @@ struct EarthWidgetView: View {
         .font(.caption2)
         .foregroundStyle(.white)
         .lineLimit(1)
+        .minimumScaleFactor(0.8)
         .shadow(color: .black, radius: 2)
         .padding(.horizontal, 12)
         .padding(.vertical, 9)

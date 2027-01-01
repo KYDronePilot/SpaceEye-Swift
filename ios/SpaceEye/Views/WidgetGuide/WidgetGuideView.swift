@@ -48,13 +48,13 @@ struct WidgetGuideView: View {
 
             controls
         }
-        .environment(\.guideEarth, GuideEarth(image: earth.image, scaling: model.selected?.view.scaling ?? .fit))
+        .environment(\.guideEarth, GuideEarth(image: earth.image, scaling: model.selected?.scaling ?? .fit))
         .background(Color.black)
         .navigationTitle("Add the Widget")
         .navigationBarTitleDisplayMode(.inline)
         .onChange(of: place) { step = 0 }
         .task(id: model.selectedViewID) {
-            await earth.load(model.selected?.view.guideSource, maxPixelSize: 900)
+            await earth.load(model.selected?.guideSource, crop: model.selected?.crop, maxPixelSize: 900)
         }
     }
 
@@ -165,13 +165,13 @@ private struct GuidePage: View {
     }
 }
 
-private extension SatelliteView {
+private extension EarthView {
     /// The image for the widgets in the mockups: the one the widgets have already downloaded, or
     /// else the thumbnail
     var guideSource: ImageSource? {
-        let sharp = imageSource(forPixelSize: CGSize(width: 900, height: 900), maxDimension: 3000)
+        let sharp = imageSource(forPixelSize: CGSize(width: 900, height: 900))
         if let sharp, ImageStore.stored(sharp) != nil { return sharp }
-        return thumbnail
+        return gallerySource
     }
 }
 
